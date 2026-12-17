@@ -1,18 +1,25 @@
 -- Make the hero image: window pictures standing on a mirror surface (a dark floor with their reflection).
 -- Run with Lua 5.3 and wxLua:
---   lua mirror.lua <out.png> <main window.png> [<second window.png>] [width]
+--   lua mirror.lua <out.png> <main window.png> [<second window.png>] [width] [second size]
 -- The main window stands on the floor at the left; the second (the waveform viewer) stands beside it, overlapping
 -- its right part, in front. width: the width of the result (default 1900); the pictures are scaled to fit.
+-- second size: the second window's size against its picture (0.6: 60 %; default 1).
 require("wx")
 
-local out,mainFile,secondFile,width = arg[1],arg[2],arg[3],tonumber(arg[4]) or 1900
+local out,mainFile,secondFile,width,secondSize = arg[1],arg[2],arg[3],tonumber(arg[4]) or 1900,tonumber(arg[5]) or 1
 if tonumber(secondFile) then secondFile,width = nil,tonumber(secondFile) end
 assert(out and mainFile,"lua mirror.lua <out.png> <main window.png> [<second window.png>] [width]")
 
 local main = wx.wxImage(mainFile)
 assert(main:IsOk(),"cannot read "..mainFile)
 local second = secondFile and wx.wxImage(secondFile)
-if second then assert(second:IsOk(),"cannot read "..secondFile) end
+if second then
+	assert(second:IsOk(),"cannot read "..secondFile)
+	if secondSize ~= 1 then
+		second = second:Scale(math.floor(second:GetWidth()*secondSize),math.floor(second:GetHeight()*secondSize),
+			wx.wxIMAGE_QUALITY_HIGH)
+	end
+end
 
 -- the layout: margins, the main window, the second window overlapping its right part by a third of its width
 local M = 60

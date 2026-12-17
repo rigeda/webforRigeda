@@ -1,74 +1,201 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <link href="https://fonts.googleapis.com/css?family=Heebo|Titillium+Web&display=swap" rel="stylesheet"> 
-    <link href="https://fonts.googleapis.com/css?family=DM+Sans&display=swap" rel="stylesheet"> 
-    <title>Rigeda</title>
-    <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rigeda: the schematic editor you can make your own</title>
+<meta name="description" content="rigeda is a cross-platform, fully customizable, open source schematic editor in Lua: plugins, libraries with their own code, ngspice and switched capacitor simulation, waveforms, and an MCP server for AI.">
+<meta property="og:title" content="rigeda: the schematic editor you can make your own">
+<meta property="og:description" content="A cross-platform, fully customizable, open source schematic editor in Lua.">
+<meta property="og:image" content="images/hero.png">
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- Home -->
-    <section class="home" id="home">
-            <a href="logo"><img src="" alt=""></a>
-        <nav>
-            <li class="heading"><a class="active" href="#home">Introduction</a></li>
-            <button class="menu"><i class="fas fa-bars"></i></button>
-        <div class="innernav">
-            <button class="close"><i class="fas fa-times i"></i></button>
-            <li class="heading"><a href="#about">Road Map</a></li>
-            <li class="heading"><a href="#demo">Components</a></li>
-            <!--<li class="heading"><a href="#install">Install</a></li>
-            <li class="heading"><a href="https://github.com/Deepak123bharat/lua-gl/wiki" target="_blank">Docs</a></li>
-            <li class="heading"><a href="https://github.com/rigeda/lua-gl" target="_blank">Src</a></li>-->
-        </div>
-    </nav> 
-    <div class="homeinner">
-        <div class="top">
-            <h1 class="heading">Introduction</h1>
-            <p>Rigeda is collection of tools and methodologies to create a set of modern, open source, easily accessible tools for IC design, especially Analog</p>
-            <a href="#about">Learn More</a>
-        </div>
-       
-    </div>
-    </section>  
-    
-    <!-- About -->
-    <section class="about mod" id="about">
-        <h2 class="heading">Road Map</h2>
-        <p>
-            Rigeda is in its very early stage of development but growing fast. The major milestones we are targetting are listed below:
-			<ol>
-			<li>Finish <a href="https://lua-gl.rigeda.org">Lua-GL</a></li>
-			<li>Create schematic editor starting from the Lua-GL demo application</li>
-			<li>Create a waveform viewer by either using code from existing waveform viewer like GTKWave,Gwave,Kjwaves</li>
-			<li>Integrate Lua API in Klayout to make seamless integration of the whole tool suite</li><p> Lua would be the cohesive extension language common to all tools in Rigeda. Lua is a perfect language for extensibility and modularity of the tools since it is easy to learn by non programmers and extremely powerful and flexible to be used in amazing software like NMAP, Wireshark, VLC, etc.</p>
-			<li>Add methodology and API to record design flow for Machine Learning</li>
-			<li>Make 1st release</li>
-			<li>Create marketplace for plugins</li>
-			<li>Add documentation and spreadsheet plugins</li>
-			<li>Release 1st Machine Learning model for certain topologies</li>
-			</ol>
-        </p>
-    </section>
 
-    <!-- Demo -->
-    <section class="demo" id="demo">
-        <h3 class="heading">Components</h3>
-        <h3 class="heading"><a href="https://lua-gl.rigeda.org" target="_blank">lua-gl</a></h3>
-        
-    </section>
+<header class="topbar">
+<nav class="wrap nav" aria-label="Main">
+<a class="brand" href="#top"><img src="images/icon64.png" alt="" width="32" height="32">rigeda</a>
+<div class="navlinks">
+<a href="#features">Features</a>
+<a href="#simulate">Simulation</a>
+<a href="#plugins">Plugins</a>
+<a href="#docs">Docs</a>
+<a href="#roadmap">Roadmap</a>
+<a href="https://github.com/rigeda/rigeda">GitHub</a>
+</div>
+<a class="button primary small" href="#download">Download</a>
+</nav>
+</header>
 
-   
-    <!-- Footer -->
-    <section class="footer">
-        Copyright <i class="fas fa-copyright i"></i> Rigeda 2020 - All Right Reserved
-    </section>
-    <script src="js/jquery-3.4.1.min.js"></script>
-    <script src="js/all.min.js"></script>
-    <script src="js/solid.min.js"></script>
-    <script src="js/main.js"></script>
+<main id="top">
+
+<section class="hero">
+<div class="wrap hero-text">
+<p class="eyebrow">Open source · MIT · Windows and Linux</p>
+<h1>The schematic editor you can make your own.</h1>
+<p class="lead">rigeda is a cross-platform, fully customizable schematic editor. Its plugins, its libraries and the way it looks are Lua you can read and change. It simulates with ngspice and switched capacitor analysis, shows the waveforms, and an AI can drive it too.</p>
+<div class="actions">
+<a class="button primary" href="#download">Get rigeda</a>
+<a class="button ghost" href="#docs">Read the docs</a>
+<a class="button ghost" href="https://github.com/rigeda/rigeda">GitHub</a>
+</div>
+<p class="version">Version 1.2026.12.16.01</p>
+</div>
+<div class="wrap hero-shot">
+<img src="images/hero.png" width="2400" height="1512" alt="rigeda's schematic editor showing a switched capacitor biquad filter, and its waveform viewer showing a 40 kHz input sine and the filtered output, both stepping with the 1 MHz clock">
+</div>
+</section>
+
+<section id="features" class="wrap section">
+<p class="eyebrow accent">Fully customizable</p>
+<h2 class="big">Nothing is fixed. Everything past the drawing core is a plugin or a library you can change.</h2>
+<div class="cards">
+<div class="card"><div class="mark">Lua</div><h3>Plugins in Lua</h3><p>Menus, side pages, tools, checks, netlisters and simulators are plugins. Add one with the plugin manager, or try code live in the Lua terminal.</p></div>
+<div class="card"><div class="mark">lib</div><h3>Libraries with their own code</h3><p>A component is a folder: its symbol, its schematic, its models and datasheets. The library's code says what its parts mean and how they go into a netlist.</p></div>
+<div class="card"><div class="mark">net</div><h3>Your look</h3><p>Colors, dark and light schemes, and net styles: wires drawn by their names, buses wider, your power nets in their own color.</p></div>
+<div class="card"><div class="mark">MCP</div><h3>Ready for AI</h3><p>A built-in MCP server lets Claude Code and other AI clients read and edit schematics and run simulations, with your undo history intact.</p></div>
+</div>
+</section>
+
+<section id="simulate" class="wrap split">
+<div class="split-text">
+<h2>Simulate, then look at the waveforms</h2>
+<p>Press F9 and ngspice runs in the background while you keep working. The switchcap plugin analyses switched capacitor circuits from their charges, clock phase by clock phase: AC responses and transients, from the same schematic.</p>
+<p>The waveform viewer has cursors, zoom and measurements, and everything in it is scriptable from the Lua terminal: <code>waves.measure("out", "rms")</code>.</p>
+<a class="more" href="https://github.com/rigeda/rigeda#simulate">Simulating →</a>
+</div>
+<pre class="code dark">-- the Lua terminal
+waves.add("out")
+waves.cursor(1, 1e-3)
+waves.measure("out", "freq")   --> 1583
+waves.value("in", "rms")
+waves.zoom(0, 2e-3)</pre>
+</section>
+
+<section id="plugins" class="wrap split">
+<div class="split-text">
+<h2>Plugins are a few lines of Lua</h2>
+<p>A plugin adds menus, side pages, tools and new methods on rigeda's own classes. The project manager, the netlister, the simulators, the waveform viewer and the AI server are all plugins, so you can read how they work and write your own. Long work runs in the background with <code>rigeda.jobs</code>.</p>
+<a class="more" href="https://github.com/rigeda/rigeda#plugins">Writing plugins →</a>
+</div>
+<pre class="code navy">-- plugins/hello/init.lua
+local P = {_VERSION = "1.0", requires = {}}
+
+function P.init(rigeda, settings)
+  rigeda.gui.addMenu("&amp;Tools", "Count parts", function()
+    local sch = rigeda.schematic()
+    rigeda.report("info", #sch:instances().." parts")
+  end)
+end
+
+return P</pre>
+</section>
+
+<section class="wrap split reverse">
+<pre class="code light">* rigeda netlist of Test1/Test
+.subckt adc D7 D6 D5 D4 D3 D2 D1 D0
+...
+.ends adc
+R1 _autoN2 N1 1k
+R2 _autoN2 N2 1k
+...
+R10 _autoN2 N10 1k
+XU1 N7 N6 N5 N4 N3 N2 N1 N0 adc</pre>
+<div class="split-text">
+<h2>Buses, arrays and blocks, straight to SPICE</h2>
+<p>Name a wire D[7:0] and it is a bus; tap it with a label to pick a signal. Give a part the reference R[1:10] and it is ten parts. Any schematic can be a block with bus ports, placed by its symbol or as it is. The netlister writes it all out, and libraries say in their own code how their parts are netlisted.</p>
+<a class="more" href="https://github.com/rigeda/rigeda#draw-a-schematic">Buses and hierarchy →</a>
+</div>
+</section>
+
+<section class="wrap split">
+<div class="split-text">
+<h2>Let an AI draw with you</h2>
+<p>rigeda runs an MCP server on your computer. Connect Claude Code or any MCP client with one command and it can read the schematic, place and wire parts, label nets, simulate, read the waveforms and take a picture of what it drew. Every change is one undo step, and only this computer can connect.</p>
+<a class="more" href="https://github.com/rigeda/rigeda#control-rigeda-from-claude-code-mcp">Connecting an AI →</a>
+</div>
+<pre class="code dark"><span class="prompt">$</span> claude mcp add --transport http rigeda \
+    http://127.0.0.1:8765/mcp \
+    --header "Authorization: Bearer [TOKEN]"
+
+Tools: status  get_schematic  place  wire  label
+       simulate  simulate_switchcap  get_signal
+       netlist  screenshot ...</pre>
+</section>
+
+<section class="band">
+<div class="wrap section">
+<h2>Who it is for</h2>
+<div class="cols">
+<div><h3>Makers and hobbyists</h3><p>Draw a circuit, simulate it in ngspice and change anything that gets in your way.</p></div>
+<div><h3>Students and teachers</h3><p>Free, small and readable: a schematic editor you can study, script and extend in class.</p></div>
+<div><h3>Analog and IC designers</h3><p>Hierarchy, buses and arrays, switched capacitor analysis, and your own netlist formats and checks in plugins.</p></div>
+</div>
+</div>
+</section>
+
+<section id="docs" class="wrap section">
+<h2>Documentation</h2>
+<div class="guides">
+<a href="https://github.com/rigeda/rigeda#run-rigeda"><strong>Getting started</strong><span>Install rigeda, open a project and draw your first schematic.</span></a>
+<a href="https://github.com/rigeda/rigeda#draw-a-schematic"><strong>User guide</strong><span>Placing, wiring, labels, buses and arrays, properties, saving and printing.</span></a>
+<a href="https://github.com/rigeda/rigeda#components-symbols-and-schematics"><strong>Components and libraries</strong><span>Parts, blocks and top level schematics, and what a library's code does.</span></a>
+<a href="https://github.com/rigeda/rigeda#plugins"><strong>Writing plugins</strong><span>The plugin manager, the plugins rigeda ships and background jobs.</span></a>
+<a href="https://github.com/rigeda/rigeda#use-the-api-lua-terminal-or-plugins"><strong>The Lua API</strong><span>Projects, schematics, instances and nets, from plugins or the terminal.</span></a>
+<a href="https://github.com/rigeda/rigeda#control-rigeda-from-claude-code-mcp"><strong>Connecting an AI</strong><span>The MCP server: connect Claude Code, the tools and the admin token.</span></a>
+</div>
+</section>
+
+<section id="roadmap" class="wrap split top">
+<div class="split-text">
+<h2>Built on open source</h2>
+<p>rigeda draws with <a href="https://github.com/rigeda/lua-gl">lua-gl</a>, our own MIT licensed library for drawing tools like schematic editors, on <a href="https://github.com/pkulchenko/wxlua">wxLua</a> and <a href="https://www.lua.org">Lua</a>. Switched capacitor analysis comes from <a href="https://github.com/rigeda/switchcap">switchcap</a>.</p>
+</div>
+<div class="roadmap">
+<h2>Roadmap</h2>
+<ul>
+<li><span class="state done">DONE</span>lua-gl: the drawing library under rigeda</li>
+<li><span class="state done">DONE</span>Schematic editor: hierarchy, buses, arrays, net styles, print to scale</li>
+<li><span class="state done">DONE</span>Plugins, the Lua API and the ngspice netlister</li>
+<li><span class="state done">DONE</span>Simulation with ngspice, in the background</li>
+<li><span class="state done">DONE</span>A waveform viewer you can script from Lua</li>
+<li><span class="state done">DONE</span>Switched capacitor analysis, with its own library</li>
+<li><span class="state done">DONE</span>MCP server for AI clients</li>
+<li><span class="state next">NEXT</span>Installers for Windows and Linux</li>
+<li><span class="state next">NEXT</span>Plots placed on the schematic, attached to nets as probes</li>
+<li><span class="state later">LATER</span>A calculator for results: measurements and post processing</li>
+<li><span class="state later">LATER</span>A hierarchy editor: which view of each block each simulation uses</li>
+<li><span class="state later">LATER</span>Layout: Lua bridging to KLayout</li>
+</ul>
+</div>
+</section>
+
+<section id="download" class="download">
+<div class="wrap section">
+<h2>Get rigeda</h2>
+<div class="cards">
+<div class="card dark"><h3>Windows</h3><p>An installer with a Start menu entry is on the way. Until then, run it from source.</p><span class="button ghost">Coming soon</span></div>
+<div class="card dark"><h3>Linux</h3><p>A package is on the way. Until then, run it from source.</p><span class="button ghost">Coming soon</span></div>
+<div class="card dark"><h3>From source</h3><p>Lua 5.3 with wxLua and lua-gl, then run <code>src/main.lua</code>. Every platform wxLua runs on.</p><a class="button primary" href="https://github.com/rigeda/rigeda#run-rigeda">github.com/rigeda/rigeda</a></div>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer class="footer">
+<div class="wrap foot">
+<span class="grow">© 2026 Rigeda · MIT License</span>
+<a href="https://github.com/rigeda/rigeda">GitHub</a>
+<a href="https://github.com/rigeda/lua-gl">lua-gl</a>
+<a href="https://github.com/rigeda/switchcap">switchcap</a>
+<a href="https://github.com/rigeda/rigeda/issues">Report an issue</a>
+</div>
+</footer>
+
 </body>
 </html>

@@ -1,0 +1,40 @@
+/* the documentation pages (docs/*.html, made by LuaTiddly from wiki/rigeda.html) */
+.docs { display: flex; gap: 40px; align-items: flex-start; padding-top: 40px; padding-bottom: 64px; }
+.docnav { flex: 0 0 220px; position: sticky; top: 84px; display: flex; flex-direction: column; gap: 2px; font-size: 15px; }
+.docnav a { color: var(--muted); text-decoration: none; padding: 6px 12px; border-radius: 8px; }
+.docnav a:hover { color: var(--ink); background: #FFFFFF; }
+.docnav a.here { color: var(--ink); background: #FFFFFF; border: 1px solid var(--card-line); font-weight: 600; }
+
+.doc { flex: 1 1 auto; min-width: 0; max-width: 860px; font-size: 16px; line-height: 1.65; }
+.doctitle { margin: 0; font-size: 40px; font-weight: 800; letter-spacing: -1px; }
+.docdate { color: var(--muted); font-size: 14px; margin: 6px 0 20px; }
+.doc h1, .doc h2, .doc h3, .doc h4 { margin: 34px 0 10px; line-height: 1.2; }
+.doc h1 { font-size: 28px; letter-spacing: -0.5px; padding-top: 18px; border-top: 1px solid var(--card-line); }
+.doc h2 { font-size: 21px; }
+.doc h3 { font-size: 18px; }
+.doc h1 div, .doc h2 div, .doc h3 div, .doc h4 div { display: inline; margin-left: 10px; font-size: 13px !important; font-weight: 500; letter-spacing: 0; }
+.doc h1 div a, .doc h2 div a, .doc h3 div a, .doc h4 div a { color: var(--muted); text-decoration: none; }
+.doc a.anchor { position: relative; top: -80px; }
+.doc ul, .doc ol { padding-left: 26px; margin: 8px 0; }
+.doc li { margin: 4px 0; }
+.doc code { background: #ECEAE3; padding: 1px 5px; border-radius: 5px; }
+.doc pre { background: var(--navy); color: #DCE7F0; padding: 16px 20px; border-radius: 12px; overflow-x: auto; font-family: "JetBrains Mono", Consolas, monospace; font-size: 14px; line-height: 1.55; margin: 10px 0; }
+.doc pre code { background: none; padding: 0; }
+.doc table { border-collapse: collapse; margin: 12px 0; font-size: 15px; background: #FFFFFF; display: block; overflow-x: auto; }
+.doc th, .doc td { border: 1px solid var(--card-line); padding: 8px 12px; text-align: left; vertical-align: top; }
+.doc th { background: #EFEDE6; font-weight: 600; }
+.doc hr { border: none; border-top: 1px solid var(--card-line); margin: 32px 0 12px; }
+
+/* the "On This Page" box */
+.doc .dcTOC { float: right; width: 280px; margin: 0 0 20px 28px; background: #FFFFFF; border: 1px solid var(--card-line); border-radius: 12px; padding: 14px 18px; font-size: 14px; line-height: 1.5; }
+.doc .dcTOC h3 { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); }
+.doc .dcTOC ul { list-style: none; padding-left: 12px; margin: 2px 0; }
+.doc .dcTOC > div > ul { padding-left: 0; }
+.doc .dcTOC a { text-decoration: none; }
+
+@media (max-width: 900px) {
+	.docs { flex-direction: column; gap: 20px; padding-top: 24px; }
+	.docnav { position: static; flex-basis: auto; flex-direction: row; flex-wrap: wrap; }
+	.doc .dcTOC { float: none; width: auto; margin: 0 0 20px; }
+	.doctitle { font-size: 32px; }
+}

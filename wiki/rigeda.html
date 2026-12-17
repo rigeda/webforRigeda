@@ -6841,7 +6841,7 @@ onclick=&quot;
 	'$2'!='$'+'2'?'$2':tip;
 }}&gt;&gt;</pre>
 </div>
-<div title="Getting started" creator="Milind" modifier="Milind" created="202612172043" modified="202612172043" tags="Published rigeda excludeWikiWords" changecount="1">
+<div title="Getting started" creator="Milind" modifier="Milind" created="202612172043" modified="202612172226" tags="Published rigeda excludeWikiWords" changecount="2">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 Install rigeda, start it, and make your first project.
@@ -6851,7 +6851,7 @@ Install rigeda, start it, and make your first project.
 # Start it:&lt;html&gt;&lt;pre&gt;lua &amp;lt;rigeda folder&amp;gt;/src/main.lua [-c &amp;lt;config file&amp;gt;] [project folder]&lt;/pre&gt;&lt;/html&gt;
 # A splash screen shows the version and what is loading. It closes when the main window is up (or on a click).
 
-The version is {{{major.year.month.day.build}}} ({{{1.2026.12.16.01}}}). The log, {{{rigeda.log}}}, is written in the folder rigeda is started from.
+The version is {{{major.year.month.day.build}}} ({{{1.2026.12.16.01}}}). The log, {{{rigeda.log}}}, is written in the folder rigeda is started from; the log panel under the drawing shows it (see [[The log|User guide]]).
 
 !! The configuration
 
@@ -6883,10 +6883,10 @@ The application's libraries (basic and sheets, and the ones you add to them) are
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="User guide" creator="Milind" modifier="Milind" created="202612172043" modified="202612172043" tags="Published rigeda excludeWikiWords" changecount="1">
+<div title="User guide" creator="Milind" modifier="Milind" created="202612172043" modified="202612172226" tags="Published rigeda excludeWikiWords" changecount="2">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
-Placing parts, wiring, net names, buses and arrays, properties, saving and printing.
+Placing parts, wiring, net names, buses and arrays, properties, saving and printing, the log.
 
 ! Draw a schematic
 !! Place a part
@@ -6952,6 +6952,17 @@ A pin's wire gives every copy the same signal, or each copy its own signal when 
 
 Printing uses the Light colors (white paper). Set {{{print.colors = &quot;screen&quot;}}} in the configuration to print the screen's colors.
 
+! The log
+The log panel under the drawing shows what rigeda reports, what is printed ({{{print}}} in plugins and the Lua terminal) and the simulators' output as they run (ngspice's lines, switchcap's start and end), each line with its time, level and source. Errors are red, warnings orange, debug lines grey.
+
+# Show or hide it: View &gt; Log panel, or the button on the right bar.
+# Show only some levels: tick or untick ''Errors'', ''Warnings'', ''Info'', ''Debug''.
+# Find lines: type in ''Find'' (any case; the source counts, so {{{ngspice}}} shows ngspice's lines).
+# ''Record'' sets the lowest level kept, in the panel and in {{{rigeda.log}}} (DEBUG shows the simulators' progress too). It is saved in your user file.
+# ''Clear'' empties the panel ({{{rigeda.log}}} keeps its lines), ''Copy'' copies the selected text or every line shown, ''Save...'' writes the lines shown to a text file.
+
+{{{rigeda.log}}} gets rigeda's own lines only. The configuration's {{{log}}} sets the level, how many lines the panel keeps ({{{lines}}}, 5000) and whether it is shown ({{{panel}}}) and its height. From Lua: {{{rigeda.log.add(&quot;WARN&quot;, &quot;text&quot;, &quot;myplugin&quot;)}}} adds a line, &lt;html&gt;&lt;code&gt;rigeda.log.entries{levels = {ERROR = true}}&lt;/code&gt;&lt;/html&gt; gives the lines kept, {{{rigeda.log.setLevel(&quot;DEBUG&quot;)}}}.
+
 ! Keys and mouse
 |!Mouse / key|! |
 |click, Ctrl+click|select (a part is selected whole), add to or remove from the selection|
@@ -6991,7 +7002,7 @@ Edit &gt; Preferences:
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="Components and libraries" creator="Milind" modifier="Milind" created="202612172043" modified="202612172043" tags="Published rigeda excludeWikiWords" changecount="1">
+<div title="Components and libraries" creator="Milind" modifier="Milind" created="202612172043" modified="202612172226" tags="Published rigeda excludeWikiWords" changecount="2">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 Parts, blocks and top level schematics, and what a library's code does.
@@ -7084,7 +7095,7 @@ Every part has a blocking rectangle over its body (View &gt; Show blocking recta
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="Simulation" creator="Milind" modifier="Milind" created="202612172043" modified="202612172043" tags="Published rigeda excludeWikiWords" changecount="1">
+<div title="Simulation" creator="Milind" modifier="Milind" created="202612172043" modified="202612172227" tags="Published rigeda excludeWikiWords" changecount="2">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 ngspice in the background, the waveform viewer, and switched capacitor circuits.
@@ -7125,7 +7136,7 @@ The switchcap plugin and library ([[rigeda/switchcap|https://github.com/rigeda/s
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="Writing plugins" creator="Milind" modifier="Milind" created="202612172043" modified="202612172043" tags="Published rigeda excludeWikiWords" changecount="1">
+<div title="Writing plugins" creator="Milind" modifier="Milind" created="202612172043" modified="202612172227" tags="Published rigeda excludeWikiWords" changecount="2">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 The plugin manager, the plugins rigeda ships, and long work in the background.
@@ -7171,13 +7182,13 @@ local job = rigeda.jobs.start{
 }
 }}}
 
-&lt;html&gt;&lt;code&gt;rigeda.jobs.process{name =, command =, onDone =}&lt;/code&gt;&lt;/html&gt; runs a program the same way. Tools &gt; Stop background jobs stops them.
+&lt;html&gt;&lt;code&gt;rigeda.jobs.process{name =, command =, onDone =}&lt;/code&gt;&lt;/html&gt; runs a program the same way. Tools &gt; Stop background jobs stops them. Give it {{{output = &lt;a file the program writes&gt;}}} and its lines go to the log panel as they are written (and to {{{onOutput = function(job, line)}}}). A job's start, end and progress are in the log too.
 
 ----
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="The Lua API" creator="Milind" modifier="Milind" created="202612172043" modified="202612172043" tags="Published rigeda excludeWikiWords" changecount="1">
+<div title="The Lua API" creator="Milind" modifier="Milind" created="202612172043" modified="202612172227" tags="Published rigeda excludeWikiWords" changecount="2">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 Projects, schematics, instances and nets, from plugins or the Lua terminal.
@@ -7204,7 +7215,7 @@ rigeda.Instance.hello = function(inst) return &quot;I am &quot;..inst.ref end   
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="Connecting an AI" creator="Milind" modifier="Milind" created="202612172043" modified="202612172043" tags="Published rigeda excludeWikiWords" changecount="1">
+<div title="Connecting an AI" creator="Milind" modifier="Milind" created="202612172043" modified="202612172227" tags="Published rigeda excludeWikiWords" changecount="2">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 The MCP server: connect Claude Code, the tools and the admin token.
@@ -7221,7 +7232,7 @@ Tools &gt; MCP server also has a Start/Stop button and the list of calls. A simu
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="Tests and layout" creator="Milind" modifier="Milind" created="202612172043" modified="202612172043" tags="Published rigeda excludeWikiWords" changecount="1">
+<div title="Tests and layout" creator="Milind" modifier="Milind" created="202612172043" modified="202612172227" tags="Published rigeda excludeWikiWords" changecount="2">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 The automatic tests, how to run and add them, and where things are in the repository.
@@ -7230,7 +7241,7 @@ The automatic tests, how to run and add them, and where things are in the reposi
 !! Where they are
 
 |!File|!What it is|
-|{{{test/run.lua}}}|all the automatic tests: 61 groups, about 1150 checks, headless (no window)|
+|{{{test/run.lua}}}|all the automatic tests: 62 groups, about 1170 checks, headless (no window)|
 |{{{test/checkglobals.lua}}}|finds globals in the modules that would be nil when they run|
 |{{{test/libs/basic}}}|the small library the tests use (made by {{{test/makelib.lua}}})|
 |{{{test/projects/RLC}}}|a project to open by hand: a series RLC circuit with a step input|
@@ -7241,7 +7252,7 @@ The switchcap plugin has its own tests in its repository ({{{switchcap/rigeda/te
 !! Run them
 
 # Open a terminal in the {{{test}}} folder.
-# Run {{{lua run.lua}}}. It takes about 10 seconds. Each group prints its name ({{{== netlister: hierarchy}}}); a check that fails prints {{{FAIL [group] what was checked (got ..., expected ...)}}} and the line in {{{run.lua}}}. The last line is the count: {{{1147 passed, 0 failed}}}.
+# Run {{{lua run.lua}}}. It takes about 10 seconds. Each group prints its name ({{{== netlister: hierarchy}}}); a check that fails prints {{{FAIL [group] what was checked (got ..., expected ...)}}} and the line in {{{run.lua}}}. The last line is the count: {{{1170 passed, 0 failed}}}.
 # Run {{{lua checkglobals.lua}}}: it should print {{{0 problem(s)}}}. (It uses the {{{luac}}} next to {{{lua}}}; give another as its argument.)
 # Go back to the rigeda folder and run {{{luacheck src plugins tools test}}}: it should print {{{0 warnings / 0 errors}}}.
 
@@ -7253,7 +7264,7 @@ What they need:
 
 !! What they cover
 
-* ''Core:'' net names, files, data, the configuration, plugins and their reload, background jobs, events, projects, schematics, hierarchy, undo, placement, library updates, labels and ports, buses, net styles, copy and paste, instance texts, library code, the paper and printing to scale.
+* ''Core:'' net names, files, data, the configuration, plugins and their reload, background jobs, the log, events, projects, schematics, hierarchy, undo, placement, library updates, labels and ports, buses, net styles, copy and paste, instance texts, library code, the paper and printing to scale.
 * ''Editing with the mouse:'' the editor, dragging wires, moving, the selection rectangle, clicks down the group tree, panning, pin graphics, the wire routers and blocking rectangles.
 * ''Libraries:'' the basic and sheets libraries, a library opened as a project, symbols made from a schematic's ports.
 * ''Plugins:'' the project manager (its functions, the application's libraries, component settings), properties, the netlister (templates, ngspice, buses, transistors, hierarchy, bus ports, arrays), ngspice, the waveforms plot, the MCP server.
@@ -7271,7 +7282,7 @@ What they need:
 config.lua               the application's configuration
 src/main.lua             the application
 src/rigeda.lua           the core API (require(&quot;rigeda&quot;))
-src/rigeda/              core modules; wxgui.lua is the main window, jobs.lua the background jobs
+src/rigeda/              core modules; wxgui.lua is the main window, jobs.lua the background jobs, log.lua the log
 plugins/&lt;name&gt;/init.lua  plugins
 libs/basic, libs/sheets  the libraries
 src/rigeda/images/       toolbar icons; appicon*.png and .ico, the app icon
@@ -7288,11 +7299,11 @@ MIT (see {{{LICENSE}}}). lua-gl, which rigeda is built on, is MIT too.
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="Documentation" creator="Milind" modifier="Milind" created="202612172043" modified="202612172043" tags="Published rigeda excludeWikiWords" changecount="1">
+<div title="Documentation" creator="Milind" modifier="Milind" created="202612172043" modified="202612172227" tags="Published rigeda excludeWikiWords" changecount="2">
 <pre>rigeda's documentation, a page per subject:
 
 * [[Getting started]]: Install rigeda, start it, and make your first project.
-* [[User guide]]: Placing parts, wiring, net names, buses and arrays, properties, saving and printing.
+* [[User guide]]: Placing parts, wiring, net names, buses and arrays, properties, saving and printing, the log.
 * [[Components and libraries]]: Parts, blocks and top level schematics, and what a library's code does.
 * [[Simulation]]: ngspice in the background, the waveform viewer, and switched capacitor circuits.
 * [[Writing plugins]]: The plugin manager, the plugins rigeda ships, and long work in the background.

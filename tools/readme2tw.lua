@@ -13,8 +13,8 @@ local TAGS = "Published rigeda excludeWikiWords"
 local PAGES = {
 	{title = "Getting started", sections = {"Run rigeda", "Make a project"},
 		intro = "Install rigeda, start it, and make your first project."},
-	{title = "User guide", sections = {"Draw a schematic", "Keys and mouse", "Preferences"},
-		intro = "Placing parts, wiring, net names, buses and arrays, properties, saving and printing."},
+	{title = "User guide", sections = {"Draw a schematic", "The log", "Keys and mouse", "Preferences"},
+		intro = "Placing parts, wiring, net names, buses and arrays, properties, saving and printing, the log."},
 	{title = "Components and libraries", sections = {"Components, symbols and schematics",
 		"Make a part (a component with a symbol)", "Make a block (a component with a schematic and a symbol)",
 		"Keep files with a component", "Edit a library", "Libraries"},

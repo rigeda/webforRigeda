@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing plugins · rigeda documentation</title>
+<meta name="keywords" content="rigeda">
+<link rel="canonical" href="https://rigeda.github.io/webforRigeda/docs/Writing_plugins.html">
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+
+<header class="topbar">
+<nav class="wrap nav" aria-label="Main">
+<a class="brand" href="../index.html"><img src="../images/icon64.png" alt="" width="32" height="32">rigeda</a>
+<div class="navlinks">
+<a href="../index.html#features">Features</a>
+<a href="../index.html#simulate">Simulation</a>
+<a href="../index.html#plugins">Plugins</a>
+<a href="Documentation.html">Docs</a>
+<a href="../index.html#roadmap">Roadmap</a>
+<a href="https://github.com/rigeda/rigeda">GitHub</a>
+</div>
+<a class="button primary small" href="../index.html#download">Download</a>
+</nav>
+</header>
+
+<div class="wrap docs">
+<nav class="docnav" aria-label="Documentation">
+<a href="Documentation.html">Documentation</a>
+<a href="Getting_started.html">Getting started</a>
+<a href="User_guide.html">User guide</a>
+<a href="Components_and_libraries.html">Components and libraries</a>
+<a href="Simulation.html">Simulation</a>
+<a href="Writing_plugins.html">Writing plugins</a>
+<a href="The_Lua_API.html">The Lua API</a>
+<a href="Connecting_an_AI.html">Connecting an AI</a>
+<a href="Tests_and_layout.html">Tests and layout</a>
+</nav>
+<main class="doc">
+<h1 class="doctitle">Writing plugins</h1>
+<p class="docdate">Updated 17 December 2026</p>
+<div id="tiddler"><div class="dcTOC"><a name="dcTOC" class="anchor"></a><h3>On This Page</h3><div><ul><li><span><a href="#L1"> Plugins</a></span><ul><li><span><a href="#L2"> Add, change or reload a plugin</a></span></li><li><span><a href="#L3"> The plugins</a></span></li><li><span><a href="#L4"> Long work in a plugin</a></span></li></ul></li></ul></div></div><br><br>The plugin manager, the plugins rigeda ships, and long work in the background.<br><br><h1><a name="L1" class="anchor"></a> Plugins<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><h2><a name="L2" class="anchor"></a> Add, change or reload a plugin<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h2><br><ol><li> Open Plugins &gt; Plugin manager (also on the right bar).</li><li> <strong>Add</strong> a plugin folder, or select a plugin to see its details.</li><li> <strong>Enable/Disable</strong>, <strong>Up/Down</strong> (the load order), <strong>Remove</strong>.</li><li> <strong>Settings</strong>: edit them and apply; the plugin reloads with them.</li><li> <strong>Reload</strong> reads a plugin's code again after you change it (the plugins that need it reload too). From the Lua terminal: <code>rigeda.plugins.reload(name)</code>.</li></ol><br><h2><a name="L3" class="anchor"></a> The plugins<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h2><br><table class="twtable"><tbody><tr class="evenRow"><th>Plugin</th><th>What it does</th></tr><tr class="oddRow"><td>projectmanager</td><td>The Project manager window (Ctrl+M): projects, libraries, components, search, preview, placing. Numbering: Tools &gt; Annotate (numbers the <code>R?</code> parts), Annotate all, Check references.</td></tr><tr class="evenRow"><td>properties</td><td>The Properties page: the selected part's properties, or the selected wire's net (its name, signals, buses and pins; editing the name renames its labels).</td></tr><tr class="oddRow"><td>netlister</td><td>Tools &gt; Netlist (ngspice) writes <code>&lt;schematic&gt;.cir</code>; Tools &gt; Show the netlist. Blocks become <code>.subckt</code>s. Reports unnumbered or repeated references, unconnected pins, missing values and wrong bus widths.</td></tr><tr class="evenRow"><td>ngspice</td><td>Tools &gt; Simulate (F9), in the background. Other plugins get the results with the <code>simulationDone</code> event.</td></tr><tr class="oddRow"><td>waves</td><td>The waveform viewer and <code>rigeda.waves</code>.</td></tr><tr class="evenRow"><td>mcpserver</td><td>The MCP server for Claude Code and other AI clients.</td></tr><tr class="oddRow"><td>instances</td><td>The Instances page: one line per part (reference, component, properties). Also an example of a plugin.</td></tr></tbody></table><br><h2><a name="L4" class="anchor"></a> Long work in a plugin<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h2><br>A plugin runs long work in the background with <code>rigeda.jobs</code>, so the window stays usable:<br><br><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre>local job = rigeda.jobs.start{
+	name = "my analysis",                -- shown in the status bar
+	body = [[                            -- Lua source, run in a thread with (progress, args...)
+		local progress, n = ...
+		local sum = 0
+		for i = 1, n do
+			if i % 1000 == 0 then progress(i .. " of " .. n) end
+			sum = sum + i
+		end
+		return sum
+	]],
+	args = {1e6},                        -- plain data only: it is copied into the thread
+	onDone = function(job, ok, result) print(ok, result) end,
+}
+</pre></div></div><br><span><code>rigeda.jobs.process{name =, command =, onDone =}</code></span> runs a program the same way. Tools &gt; Stop background jobs stops them.<br><br><hr>Made from rigeda's <a class="externalLink" href="https://github.com/rigeda/rigeda#readme" title="External link to https://github.com/rigeda/rigeda#readme" target="_blank">README</a>. Back to <a title="Documentation - Milind, 12/17/2026, 12:43:00 PM" href="https://rigeda.github.io/webforRigeda/docs/Documentation.html">the documentation</a>.<br></div>
+</main>
+</div>
+
+<footer class="footer">
+<div class="wrap foot">
+<span class="grow">© 2026 Rigeda · MIT License</span>
+<a href="https://github.com/rigeda/rigeda">GitHub</a>
+<a href="https://github.com/rigeda/lua-gl">lua-gl</a>
+<a href="https://github.com/rigeda/switchcap">switchcap</a>
+<a href="https://github.com/rigeda/rigeda/issues">Report an issue</a>
+</div>
+</footer>
+
+<script>
+// Mark this page in the documentation list
+(function () {
+	var page = location.pathname.split("/").pop() || "Documentation.html";
+	var links = document.querySelectorAll(".docnav a");
+	for (var i = 0; i < links.length; i++) {
+		if (links[i].getAttribute("href") === page) { links[i].className = "here"; }
+	}
+})();
+</script>
+</body>
+</html>

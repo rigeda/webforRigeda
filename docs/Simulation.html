@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation · rigeda documentation</title>
+<meta name="keywords" content="rigeda">
+<link rel="canonical" href="https://rigeda.github.io/webforRigeda/docs/Simulation.html">
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/docs.css">
+</head>
+<body>
+
+<header class="topbar">
+<nav class="wrap nav" aria-label="Main">
+<a class="brand" href="../index.html"><img src="../images/icon64.png" alt="" width="32" height="32">rigeda</a>
+<div class="navlinks">
+<a href="../index.html#features">Features</a>
+<a href="../index.html#simulate">Simulation</a>
+<a href="../index.html#plugins">Plugins</a>
+<a href="Documentation.html">Docs</a>
+<a href="../index.html#roadmap">Roadmap</a>
+<a href="https://github.com/rigeda/rigeda">GitHub</a>
+</div>
+<a class="button primary small" href="../index.html#download">Download</a>
+</nav>
+</header>
+
+<div class="wrap docs">
+<nav class="docnav" aria-label="Documentation">
+<a href="Documentation.html">Documentation</a>
+<a href="Getting_started.html">Getting started</a>
+<a href="User_guide.html">User guide</a>
+<a href="Components_and_libraries.html">Components and libraries</a>
+<a href="Simulation.html">Simulation</a>
+<a href="Writing_plugins.html">Writing plugins</a>
+<a href="The_Lua_API.html">The Lua API</a>
+<a href="Connecting_an_AI.html">Connecting an AI</a>
+<a href="Tests_and_layout.html">Tests and layout</a>
+</nav>
+<main class="doc">
+<h1 class="doctitle">Simulation</h1>
+<p class="docdate">Updated 17 December 2026</p>
+<div id="tiddler"><div class="dcTOC"><a name="dcTOC" class="anchor"></a><h3>On This Page</h3><div><ul><li><span><a href="#L1"> Simulate</a></span><ul><li><span><a href="#L2"> ngspice</a></span></li><li><span><a href="#L3"> Look at the waveforms</a></span></li><li><span><a href="#L4"> Switched capacitor circuits</a></span></li></ul></li></ul></div></div><br><br>ngspice in the background, the waveform viewer, and switched capacitor circuits.<br><br><h1><a name="L1" class="anchor"></a> Simulate<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><h2><a name="L2" class="anchor"></a> ngspice<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h2><br><ol><li> Install ngspice. If <code>ngspice_con</code> is not on the PATH: Plugins &gt; Plugin manager &gt; ngspice &gt; Settings, and set <code>ngspice</code> to the program (or its folder).</li><li> Place a <strong>SPICE</strong> part (basic library) and set its TEXT to an analysis, such as <code>.tran 10u 3m</code> or <code>.ac dec 20 1 1meg</code>.</li><li> Press F9 (Tools &gt; Simulate). The simulation runs in the background: the status bar shows it, and Tools &gt; Stop background jobs ends it.</li><li> The waveform viewer opens with the results.</li></ol><br>The netlist, results and log go to <code>sim/</code> in the schematic's folder. ngspice's errors and warnings are reported.<br><br><h2><a name="L3" class="anchor"></a> Look at the waveforms<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h2><br><ol><li> Tools &gt; Waveforms opens the viewer (it opens by itself after a simulation).</li><li> Tick the signals to show and choose the plot (transient, AC ...). Clicking a wire in the schematic adds its net.</li><li> Click to put cursor 1, Shift+click for cursor 2: the readout shows each signal's values and the difference.</li><li> Drag to zoom into a range; the wheel zooms around the mouse; double click shows all.</li><li> <strong>Measure...</strong> adds a measurement: max, min, peak-to-peak, average, rms, period, frequency, the value at a time, a crossing.</li></ol><br>AC results are in dB on a log frequency axis. Everything also works from the Lua terminal (Ctrl+T) through <code>rigeda.waves</code>:<br><br><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre>waves.add("out")
+waves.cursor(1, 1e-3)
+waves.measure("out", "rms")
+waves.value("in", "freq")
+waves.zoom(0, 2e-3)
+</pre></div></div><br><h2><a name="L4" class="anchor"></a> Switched capacitor circuits<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h2><br>The switchcap plugin and library (<a class="externalLink" href="https://github.com/rigeda/switchcap" title="External link to https://github.com/rigeda/switchcap" target="_blank">rigeda/switchcap</a>) analyse switched capacitor circuits from their charges, AC and transient. See its <code>rigeda/README.md</code>.<br><br><hr>Made from rigeda's <a class="externalLink" href="https://github.com/rigeda/rigeda#readme" title="External link to https://github.com/rigeda/rigeda#readme" target="_blank">README</a>. Back to <a title="Documentation - Milind, 12/17/2026, 12:43:00 PM" href="https://rigeda.github.io/webforRigeda/docs/Documentation.html">the documentation</a>.<br></div>
+</main>
+</div>
+
+<footer class="footer">
+<div class="wrap foot">
+<span class="grow">© 2026 Rigeda · MIT License</span>
+<a href="https://github.com/rigeda/rigeda">GitHub</a>
+<a href="https://github.com/rigeda/lua-gl">lua-gl</a>
+<a href="https://github.com/rigeda/switchcap">switchcap</a>
+<a href="https://github.com/rigeda/rigeda/issues">Report an issue</a>
+</div>
+</footer>
+
+<script>
+// Mark this page in the documentation list
+(function () {
+	var page = location.pathname.split("/").pop() || "Documentation.html";
+	var links = document.querySelectorAll(".docnav a");
+	for (var i = 0; i < links.length; i++) {
+		if (links[i].getAttribute("href") === page) { links[i].className = "here"; }
+	}
+})();
+</script>
+</body>
+</html>

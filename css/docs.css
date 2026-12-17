@@ -6,7 +6,7 @@
 .docnav a.here { color: var(--ink); background: #FFFFFF; border: 1px solid var(--card-line); font-weight: 600; }
 
 .doc { flex: 1 1 auto; min-width: 0; max-width: 860px; font-size: 16px; line-height: 1.65; }
-.doctitle { margin: 0; font-size: 40px; font-weight: 800; letter-spacing: -1px; }
+.doc .doctitle { margin: 0; padding-top: 0; border-top: none; font-size: 40px; font-weight: 800; letter-spacing: -1px; }
 .docdate { color: var(--muted); font-size: 14px; margin: 6px 0 20px; }
 .doc h1, .doc h2, .doc h3, .doc h4 { margin: 34px 0 10px; line-height: 1.2; }
 .doc h1 { font-size: 28px; letter-spacing: -0.5px; padding-top: 18px; border-top: 1px solid var(--card-line); }

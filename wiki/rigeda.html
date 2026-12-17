@@ -6841,6 +6841,468 @@ onclick=&quot;
 	'$2'!='$'+'2'?'$2':tip;
 }}&gt;&gt;</pre>
 </div>
+<div title="Getting started" creator="Milind" modifier="Milind" created="202612172043" modified="202612172043" tags="Published rigeda excludeWikiWords" changecount="1">
+<pre>&lt;&lt;showtoc&gt;&gt;
+
+Install rigeda, start it, and make your first project.
+
+! Run rigeda
+# Install Lua 5.3 with wxLua, LuaTerminal, LuaLogging, lfs, tableUtils, submodsearcher and lua-gl on the package path (folders beside this one). For background simulations add Lanes ({{{lanes.lua}}} and {{{lanes_core}}}).
+# Start it:&lt;html&gt;&lt;pre&gt;lua &amp;lt;rigeda folder&amp;gt;/src/main.lua [-c &amp;lt;config file&amp;gt;] [project folder]&lt;/pre&gt;&lt;/html&gt;
+# A splash screen shows the version and what is loading. It closes when the main window is up (or on a click).
+
+The version is {{{major.year.month.day.build}}} ({{{1.2026.12.16.01}}}). The log, {{{rigeda.log}}}, is written in the folder rigeda is started from.
+
+!! The configuration
+
+rigeda reads the first of these files:
+
+# the file given with {{{-c}}};
+# {{{config.lua}}} in the folder rigeda is started from;
+# {{{config.lua}}} in the rigeda folder (the shipped one).
+
+It lists the plugins to load (in order, with their settings), the colors, the grid, the text style and the print scale. Paths in it are relative to its own folder, else to the rigeda folder.
+
+Your own changes go to the user file {{{&lt;home&gt;/.rigeda/config.lua}}}, which overrides the keys it has. rigeda writes it for you: the plugin list (Plugin manager), the colors and net styles (Preferences), the application's libraries (Project manager) and the libraries you trust. Set {{{splash = false}}} there to leave out the splash screen.
+
+! Make a project
+# Open the project manager: Tools &gt; Project manager (Ctrl+M). It also opens at start.
+# Click ''New project'', choose a folder and give the project a name.
+# Click ''New schematic'' and give it a name. It opens in the main window.
+# To use another library: click ''Add a library'', choose its folder, give it a name and choose &quot;this project&quot;. Then choose whether its path is kept relative or absolute, and whether its components are linked (read from the library) or embedded (copied into the project).
+
+The application's libraries (basic and sheets, and the ones you add to them) are listed in the Libraries tab, with or without a project. Placing a part from one adds the library to the project.
+
+''Add a library for every project:''
+
+# Click ''Add a library'', choose its folder and give it a name.
+# With a project open, choose &quot;the application's libraries&quot;. (Without a project it goes there anyway.)
+# To take it out again: right click it &gt; Remove from the application's libraries. Its folder stays.
+
+----
+Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
+</pre>
+</div>
+<div title="User guide" creator="Milind" modifier="Milind" created="202612172043" modified="202612172043" tags="Published rigeda excludeWikiWords" changecount="1">
+<pre>&lt;&lt;showtoc&gt;&gt;
+
+Placing parts, wiring, net names, buses and arrays, properties, saving and printing.
+
+! Draw a schematic
+!! Place a part
+
+# In the project manager, find the part: the Libraries tab, or Search.
+# Double click it (or select it and click ''Place''). It follows the mouse.
+# Press R to rotate it, H or V to flip it.
+# Click to put it down.
+
+A placed part gets a reference like {{{R?}}}. Type the reference in the Properties page, or number them all with Tools &gt; Annotate.
+
+!! Draw a wire
+
+# Press W (or click the wire tool on the left bar).
+# Click to start, on a pin or anywhere.
+# Click to bend.
+# Click on a pin or a wire to end it (or right click).
+# Press Esc to leave the wire tool.
+
+The button under the wire tool picks the router: manual, manual orthogonal, guided orthogonal or auto. The guided and auto routers keep wires off the parts' bodies.
+
+!! Name a net
+
+# Press L (Draw &gt; Net label).
+# Type the name.
+# Click on the wire.
+
+Wires with the same name are connected, wherever they are. A net without a label gets a name like {{{_autoN2}}}; that number can change, a label keeps a name. To see or change a net's name, click its wire: the Properties page shows the net.
+
+!! Make a bus
+
+# Put a label with a bus name on a wire: {{{D[7:0]}}} (the signals D7 ... D0) or &lt;html&gt;&lt;code&gt;{CLK, RST, D[3:0]}&lt;/code&gt;&lt;/html&gt;.
+# To take one signal out, draw a wire from the bus and label it with the signal's name, such as {{{D3}}}.
+
+A wire from the bus without a label carries the whole bus. {{{D[3]}}} and {{{D3}}} are the same signal. Buses are drawn wider and blue (Edit &gt; Preferences &gt; Net styles).
+
+!! Make an array of parts
+
+# Give a part a reference that is a range, such as {{{R[1:10]}}}.
+# It is ten parts in the netlist, R1 ... R10.
+
+A pin's wire gives every copy the same signal, or each copy its own signal when the wire is a bus that many times wider. Annotate leaves ranges alone.
+
+!! Change a part's properties
+
+# Click the part.
+# In the ''Properties'' page (side panel), edit a value.
+# Tick ''Show'' to put the property's text on the schematic. Change ''Format'' to change that text ({{{$(NAME)}}} is the value).
+# ''Add'' and ''Remove'' change this part's own properties.
+
+!! Other drawing
+
+* Shapes and text: the tools on the left bar (line, rectangle, ellipse, arc, sector, text, blocking rectangle). A tool stays on until Esc.
+* Their look: select them, then Edit &gt; Attributes (Ctrl+E): color, line width and style, fill, text size.
+* Move the selection: press M (wires stay and disconnect) or D (wires follow), then click to drop it.
+* A drawing sheet with a title block: place SheetA or SheetB from the sheets library. It fills in the project and schematic names and the dates; type the title, author and revision in its properties.
+
+!! Save and print
+
+# Save: Ctrl+S.
+# Print to scale: Ctrl+P. The paper and scale come from the configuration's {{{print}}} settings (a sheet sets its own paper).
+# Print fit to page: File &gt; Print fit to page.
+
+Printing uses the Light colors (white paper). Set {{{print.colors = &quot;screen&quot;}}} in the configuration to print the screen's colors.
+
+! Keys and mouse
+|!Mouse / key|! |
+|click, Ctrl+click|select (a part is selected whole), add to or remove from the selection|
+|click again on the selection|select the next part down: a part's graphics or a property text, then a shape; the deepest wraps to the whole|
+|press and move on an item|drag the selection (wires follow)|
+|press and move on empty space|selection rectangle (Ctrl adds to the selection)|
+|right click|the part's menu (Descend into a block, Delete, Update from library, plugin items)|
+|R, Shift+R, H, V|rotate, rotate back, flip (also while placing or dragging)|
+|Del|delete the selection (a property text alone: hide it)|
+|Ctrl+C, Ctrl+X, Ctrl+V|copy, cut, paste (the paste follows the mouse until a click; also into another schematic)|
+|Ctrl+G, Ctrl+Shift+G|group, ungroup|
+|Ctrl+E|attributes of the selection|
+|W|wire|
+|M, D|move (wires stay), drag (wires follow)|
+|L, P, T|net label, port (pin), text|
+|Esc|stop the operation, leave the tool, clear the selection|
+|Ctrl+Z, Ctrl+Y|undo, redo|
+|], [, F|zoom in, out, to fit|
+|arrow keys, Shift+arrows|pan by an eighth of the view, by half|
+|middle button drag|pan|
+|Ctrl+S, Ctrl+P, Ctrl+M, Ctrl+T|save, print, project manager, Lua terminal|
+|F9|simulate (ngspice)|
+
+The View menu has zoom, the grid, snap, the rulers (mm or inch; click their corner), the ruler origin, blocking rectangles, junctions (dots, squares or none), the side panel and the Lua terminal.
+
+! Preferences
+Edit &gt; Preferences:
+
+* ''Colors'': the drawing's colors, with Dark (the default) and Light schemes.
+* ''Net styles'': how wires look by their net's name.
+# Under ''Rules of'', choose the project or the application. For the project, tick &quot;The project has rules of its own&quot; (its rules come before the application's).
+# Fill in a rule: names (globs such as {{{D*}}} or {{{CLK?}}}), buses only or plain nets only, and a color, width and style.
+# Click ''Add'' for a new rule, or click a rule, change it and click ''Update''.
+* ''Nets'': the prefix of the automatic net names ({{{_autoN}}}).
+
+----
+Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
+</pre>
+</div>
+<div title="Components and libraries" creator="Milind" modifier="Milind" created="202612172043" modified="202612172043" tags="Published rigeda excludeWikiWords" changecount="1">
+<pre>&lt;&lt;showtoc&gt;&gt;
+
+Parts, blocks and top level schematics, and what a library's code does.
+
+! Components, symbols and schematics
+A ''component'' is a folder. Everything in it describes the same component:
+
+* {{{component.lua}}}: its description, reference prefix, properties, pins, and which file is placed (Component settings in the project manager edits it);
+* ''drawings'' ({{{.dia}}}), such as its symbol: shapes, texts and pins;
+* ''schematics'' ({{{.sch}}}): what it contains, with placed components, wires and net names;
+* any other files: a datasheet PDF, a SPICE model, a simulation spreadsheet, a Verilog model ...
+
+Any drawing or schematic of a component can be placed; the one in Component settings &gt; &quot;Placed as&quot; is placed by default. A placed file's pins are its ports: a symbol's pins, or a schematic's own ports.
+
+What the folder holds decides what a placed component is:
+
+|!The folder has|!It is|!Example|
+|a symbol (and netlist guidance)|a ''part'': its library gives its netlist line and model|a resistor, a transistor|
+|a schematic (placed as itself, or through a symbol)|a ''block'' (hierarchy): right click it &gt; Descend opens the schematic; the netlist makes it a {{{.subckt}}}|an amplifier stage used twice|
+|a schematic you open, not place|a ''top level schematic''|the whole circuit|
+
+''How the netlister decides'' (its setting {{{traversal}}}, per netlist mode, default {{{(placed)}}}, {{{schematic.sch}}}, {{{*.sch}}}): it goes through those files of the component's folder in order. The first one the component's netlist guidance covers gives the part's line; else the first schematic makes it a block. If nothing resolves, it reports it.
+
+''Libraries'' are folders of components plus the library's code ({{{library.lua}}}), which says what its components mean (see [[Libraries|Components and libraries]]). A ''project'' is a folder with its own library (its schematics and blocks) and the list of libraries it uses.
+
+! Make a part (a component with a symbol)
+# In the project manager, click ''New component'' (or right click a library &gt; New component).
+# Give it a name and a description. Its empty symbol opens in the main window.
+# Draw the symbol with the shapes of the left bar.
+# Put the pins: press P, type the first pin's name ({{{1}}}, or {{{A1}}}: a number at the end counts up), then click where each pin goes. Press R to turn the pin line before clicking; Draw &gt; Pin graphic changes the pin's look. Esc ends.
+# To rename a pin later: select it, then Edit &gt; Pin: rename.
+# Put texts that show the reference and properties: press T and type {{{$(ref)}}} or {{{$(VALUE)}}}.
+# Save (Ctrl+S).
+# In the project manager, right click the component &gt; ''Component settings...'':
+## Type its description and its reference prefix ({{{R}}} gives {{{R?}}}, then {{{R1}}} ...).
+## Add its properties: type a name ({{{VALUE}}}), a default value and a description, tick &quot;Shown on the schematic&quot; if it should show, then click ''Add''. Click a property to change it (then ''Update''), or Remove, Up, Down.
+## Pins: by default they are the symbol's pins, numbered in the order you put them. To give them other numbers or types, untick that box, click a pin, type its number and type, then ''Update pin''.
+## Click ''OK''. It is written to the component's {{{component.lua}}}.
+# Parts placed before take the changes with right click &gt; Update from library.
+
+For the netlist, add a {{{netlist.ngspice.lua}}} (see the netlister plugin).
+
+! Make a block (a component with a schematic and a symbol)
+# Click ''New schematic'' and draw the inside.
+# Put a port where each signal leaves the block: press P, type the port's name (it is the pin's name outside), then click on the wire's end.
+# Save.
+# In the project manager, right click the schematic &gt; ''Make a symbol for the schematic''. You get a box with a pin for each port. Change it as you like and save.
+# Place the block like any part. Right click it &gt; Descend to open its inside.
+
+A port {{{D[7:0]}}} is one pin on the symbol and the signals D7 ... D0 inside.
+
+! Keep files with a component
+# In the project manager, open the component in the tree: every file of its folder is listed, the placed one marked &quot;(placed)&quot;.
+# To add files (a datasheet, a model, a spreadsheet): right click the component &gt; ''Add a file...'' and choose them. They are copied into its folder.
+# Double click a drawing or schematic to open it in rigeda; double click any other file to open it in the system's program. Right click a file &gt; ''Open in the system's program'' works for every file.
+# To place a file other than the default (a second symbol, or the schematic itself): right click it &gt; ''Place this one''.
+# Right click the component &gt; ''Open the component's folder'' shows it in the system's file manager.
+
+! Edit a library
+# In the project manager, right click the library &gt; ''Edit the library as a project''.
+# Its components open as the project's: open a symbol, change it, save.
+# Open your project again when done.
+
+The basic and sheets libraries are made by {{{tools/makebasic.lua}}} and {{{tools/makesheets.lua}}}: running those again overwrites your changes.
+
+! Libraries
+A library is a folder of components plus its own code, {{{library.lua}}}. The core asks the library about its components (description, reference prefix, pins, properties, pin types) and tells it what happens to them (placed, right click, nets computed ...). What that means is up to the library:
+
+{{{
+-- libs/basic/library.lua (shortened)
+local lib = ...
+local kit = require(&quot;rigeda.libkit&quot;)          -- the standard reading of the component.lua fields
+local L = kit.standard(lib, {name = &quot;basic&quot;, pinTypes = {&quot;passive&quot;, &quot;input&quot;, ...}})
+function L.events.netsComputed(_, nets)       -- ground: the net of a GND pin is the net 0
+	...
+end
+return L
+}}}
+
+{{{rigeda.libkit}}} reads {{{description}}}, {{{prefix}}}, {{{pins}}} and {{{properties}}} from {{{component.lua}}}, gives placed parts their default values and the reference {{{&lt;prefix&gt;?}}}, and adds right click items from {{{menu.lua}}} files. A new project gets a {{{library.lua}}} that uses it.
+
+{{{library.lua}}} is code, so rigeda asks before running it the first time (libraries in the rigeda folder are trusted). Your answer is kept in the user file. A library you do not trust still places and connects, without what its code adds. All other files ({{{component.lua}}}, {{{project.lua}}}, schematics) are read as data only.
+
+* ''libs/basic'': R, C, L, D, V, I, E, F, G, H, GND (its net is the ground net {{{0}}}), NPN, PNP, NMOS, PMOS (4 pins), NMOS3, PMOS3 (bulk on the source) and SPICE (a directive line such as {{{.tran 1u 1m}}} or {{{.include models.lib}}}), all with ngspice netlist lines. D, NPN, PNP, NMOS and PMOS come with a default model; for real models set MODEL and add an {{{.include}}} with a SPICE part. Made by {{{tools/makebasic.lua}}}.
+* ''libs/sheets'': drawing sheets with zones and a title block, SheetA (ANSI A, 11 x 8.5 in) and SheetB (ANSI B, 17 x 11 in). Its code fills in the names and dates, puts the ruler origin on the paper's corner and sets the paper for printing. Made by {{{tools/makesheets.lua}}}.
+
+Every part has a blocking rectangle over its body (View &gt; Show blocking rectangles): the guided and auto routers keep wires off it.
+
+----
+Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
+</pre>
+</div>
+<div title="Simulation" creator="Milind" modifier="Milind" created="202612172043" modified="202612172043" tags="Published rigeda excludeWikiWords" changecount="1">
+<pre>&lt;&lt;showtoc&gt;&gt;
+
+ngspice in the background, the waveform viewer, and switched capacitor circuits.
+
+! Simulate
+!! ngspice
+
+# Install ngspice. If {{{ngspice_con}}} is not on the PATH: Plugins &gt; Plugin manager &gt; ngspice &gt; Settings, and set {{{ngspice}}} to the program (or its folder).
+# Place a ''SPICE'' part (basic library) and set its TEXT to an analysis, such as {{{.tran 10u 3m}}} or {{{.ac dec 20 1 1meg}}}.
+# Press F9 (Tools &gt; Simulate). The simulation runs in the background: the status bar shows it, and Tools &gt; Stop background jobs ends it.
+# The waveform viewer opens with the results.
+
+The netlist, results and log go to {{{sim/}}} in the schematic's folder. ngspice's errors and warnings are reported.
+
+!! Look at the waveforms
+
+# Tools &gt; Waveforms opens the viewer (it opens by itself after a simulation).
+# Tick the signals to show and choose the plot (transient, AC ...). Clicking a wire in the schematic adds its net.
+# Click to put cursor 1, Shift+click for cursor 2: the readout shows each signal's values and the difference.
+# Drag to zoom into a range; the wheel zooms around the mouse; double click shows all.
+# ''Measure...'' adds a measurement: max, min, peak-to-peak, average, rms, period, frequency, the value at a time, a crossing.
+
+AC results are in dB on a log frequency axis. Everything also works from the Lua terminal (Ctrl+T) through {{{rigeda.waves}}}:
+
+{{{
+waves.add(&quot;out&quot;)
+waves.cursor(1, 1e-3)
+waves.measure(&quot;out&quot;, &quot;rms&quot;)
+waves.value(&quot;in&quot;, &quot;freq&quot;)
+waves.zoom(0, 2e-3)
+}}}
+
+!! Switched capacitor circuits
+
+The switchcap plugin and library ([[rigeda/switchcap|https://github.com/rigeda/switchcap]]) analyse switched capacitor circuits from their charges, AC and transient. See its {{{rigeda/README.md}}}.
+
+----
+Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
+</pre>
+</div>
+<div title="Writing plugins" creator="Milind" modifier="Milind" created="202612172043" modified="202612172043" tags="Published rigeda excludeWikiWords" changecount="1">
+<pre>&lt;&lt;showtoc&gt;&gt;
+
+The plugin manager, the plugins rigeda ships, and long work in the background.
+
+! Plugins
+!! Add, change or reload a plugin
+
+# Open Plugins &gt; Plugin manager (also on the right bar).
+# ''Add'' a plugin folder, or select a plugin to see its details.
+# ''Enable/Disable'', ''Up/Down'' (the load order), ''Remove''.
+# ''Settings'': edit them and apply; the plugin reloads with them.
+# ''Reload'' reads a plugin's code again after you change it (the plugins that need it reload too). From the Lua terminal: {{{rigeda.plugins.reload(name)}}}.
+
+!! The plugins
+
+|!Plugin|!What it does|
+|projectmanager|The Project manager window (Ctrl+M): projects, libraries, components, search, preview, placing. Numbering: Tools &gt; Annotate (numbers the {{{R?}}} parts), Annotate all, Check references.|
+|properties|The Properties page: the selected part's properties, or the selected wire's net (its name, signals, buses and pins; editing the name renames its labels).|
+|netlister|Tools &gt; Netlist (ngspice) writes {{{&lt;schematic&gt;.cir}}}; Tools &gt; Show the netlist. Blocks become {{{.subckt}}}s. Reports unnumbered or repeated references, unconnected pins, missing values and wrong bus widths.|
+|ngspice|Tools &gt; Simulate (F9), in the background. Other plugins get the results with the {{{simulationDone}}} event.|
+|waves|The waveform viewer and {{{rigeda.waves}}}.|
+|mcpserver|The MCP server for Claude Code and other AI clients.|
+|instances|The Instances page: one line per part (reference, component, properties). Also an example of a plugin.|
+
+!! Long work in a plugin
+
+A plugin runs long work in the background with {{{rigeda.jobs}}}, so the window stays usable:
+
+{{{
+local job = rigeda.jobs.start{
+	name = &quot;my analysis&quot;,                -- shown in the status bar
+	body = [[                            -- Lua source, run in a thread with (progress, args...)
+		local progress, n = ...
+		local sum = 0
+		for i = 1, n do
+			if i % 1000 == 0 then progress(i .. &quot; of &quot; .. n) end
+			sum = sum + i
+		end
+		return sum
+	]],
+	args = {1e6},                        -- plain data only: it is copied into the thread
+	onDone = function(job, ok, result) print(ok, result) end,
+}
+}}}
+
+&lt;html&gt;&lt;code&gt;rigeda.jobs.process{name =, command =, onDone =}&lt;/code&gt;&lt;/html&gt; runs a program the same way. Tools &gt; Stop background jobs stops them.
+
+----
+Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
+</pre>
+</div>
+<div title="The Lua API" creator="Milind" modifier="Milind" created="202612172043" modified="202612172043" tags="Published rigeda excludeWikiWords" changecount="1">
+<pre>&lt;&lt;showtoc&gt;&gt;
+
+Projects, schematics, instances and nets, from plugins or the Lua terminal.
+
+! Use the API (Lua terminal or plugins)
+{{{
+prj = rigeda.openProject(&quot;C:/work/amp&quot;)
+prj:addLibrary{name = &quot;basic&quot;, path = &quot;C:/libs/basic&quot;, pathMode = &quot;relative&quot;, componentMode = &quot;embedded&quot;}
+prj:save()
+sch = rigeda.openSchematic(&quot;top&quot;)              -- a schematic component of the project
+r = sch:place(&quot;basic&quot;, &quot;R&quot;, nil, 100, 100)     -- library, component, representation, x, y
+r:setRef(&quot;R1&quot;); r:setProperty(&quot;VALUE&quot;, &quot;10k&quot;)
+sch:wire{0, 140, 100, 140}
+for _, n in ipairs(sch:nets()) do print(n:name(), #n.ports) end
+clip = sch:copy{instances = {r}}; sch:paste(clip, 300, 100)
+r:addText(&quot;TC=$(TC1)&quot;)                         -- show another property
+rigeda.plugins.get(&quot;projectmanager&quot;).annotate(sch)   -- numbering tool: references for R?, ...
+for _, p in ipairs(r:pins()) do print(p.number, p.name, p.type) end
+sch:save()
+rigeda.Instance.hello = function(inst) return &quot;I am &quot;..inst.ref end   -- plugins extend the classes directly
+}}}
+
+----
+Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
+</pre>
+</div>
+<div title="Connecting an AI" creator="Milind" modifier="Milind" created="202612172043" modified="202612172043" tags="Published rigeda excludeWikiWords" changecount="1">
+<pre>&lt;&lt;showtoc&gt;&gt;
+
+The MCP server: connect Claude Code, the tools and the admin token.
+
+! Control rigeda from Claude Code (MCP)
+# The mcpserver plugin starts a server on {{{http://127.0.0.1:8765/mcp}}} (this computer only) when rigeda starts.
+# Open Tools &gt; MCP server and copy the {{{claude mcp add ...}}} command.
+# Run the command in a terminal. Claude Code can now open schematics, place parts, wire, label, simulate (ngspice, or switchcap for switched capacitor circuits), read waveforms and take screenshots. Each change is one undo step.
+# The second command (the admin token) also gives {{{run_lua}}}: Lua with the whole API, files included. Use it only when you want that.
+
+Tools &gt; MCP server also has a Start/Stop button and the list of calls. A simulation asked over MCP runs in the background; the call is answered when it ends.
+
+----
+Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
+</pre>
+</div>
+<div title="Tests and layout" creator="Milind" modifier="Milind" created="202612172043" modified="202612172043" tags="Published rigeda excludeWikiWords" changecount="1">
+<pre>&lt;&lt;showtoc&gt;&gt;
+
+The automatic tests, how to run and add them, and where things are in the repository.
+
+! Tests
+!! Where they are
+
+|!File|!What it is|
+|{{{test/run.lua}}}|all the automatic tests: 61 groups, about 1150 checks, headless (no window)|
+|{{{test/checkglobals.lua}}}|finds globals in the modules that would be nil when they run|
+|{{{test/libs/basic}}}|the small library the tests use (made by {{{test/makelib.lua}}})|
+|{{{test/projects/RLC}}}|a project to open by hand: a series RLC circuit with a step input|
+|{{{test/out}}}|where the tests write their projects; deleted at the start of every run|
+
+The switchcap plugin has its own tests in its repository ({{{switchcap/rigeda/test.lua}}}).
+
+!! Run them
+
+# Open a terminal in the {{{test}}} folder.
+# Run {{{lua run.lua}}}. It takes about 10 seconds. Each group prints its name ({{{== netlister: hierarchy}}}); a check that fails prints {{{FAIL [group] what was checked (got ..., expected ...)}}} and the line in {{{run.lua}}}. The last line is the count: {{{1147 passed, 0 failed}}}.
+# Run {{{lua checkglobals.lua}}}: it should print {{{0 problem(s)}}}. (It uses the {{{luac}}} next to {{{lua}}}; give another as its argument.)
+# Go back to the rigeda folder and run {{{luacheck src plugins tools test}}}: it should print {{{0 warnings / 0 errors}}}.
+
+What they need:
+
+* the same modules as rigeda (no wx: the tests use lua-gl's headless backend);
+* ''Lanes'', for the background jobs group;
+* ''ngspice'', for the real simulation in the ngspice group: set the environment variable {{{NGSPICE}}} to {{{ngspice_con}}} (else that part is skipped with a message).
+
+!! What they cover
+
+* ''Core:'' net names, files, data, the configuration, plugins and their reload, background jobs, events, projects, schematics, hierarchy, undo, placement, library updates, labels and ports, buses, net styles, copy and paste, instance texts, library code, the paper and printing to scale.
+* ''Editing with the mouse:'' the editor, dragging wires, moving, the selection rectangle, clicks down the group tree, panning, pin graphics, the wire routers and blocking rectangles.
+* ''Libraries:'' the basic and sheets libraries, a library opened as a project, symbols made from a schematic's ports.
+* ''Plugins:'' the project manager (its functions, the application's libraries, component settings), properties, the netlister (templates, ngspice, buses, transistors, hierarchy, bus ports, arrays), ngspice, the waveforms plot, the MCP server.
+
+!! Add a test
+
+# Open {{{test/run.lua}}} and add a group before the last lines (the count):&lt;html&gt;&lt;pre&gt;test(&quot;my feature&quot;, function()&amp;#10;    stdProject()                                         -- the test project, with the shipped basic library as std&amp;#10;    local sch = freshSchematic(&quot;myfeature&quot;)              -- a new, empty schematic in it&amp;#10;    local r = assert(sch:place(&quot;std&quot;, &quot;R&quot;, nil, 0, 0))&amp;#10;    eq(r.ref, &quot;R?&quot;, &quot;a placed part gets the reference R?&quot;)   -- got, expected, what is checked&amp;#10;    check(#sch:instances() == 1, &quot;the part is in the schematic&quot;) -- true, what is checked&amp;#10;    sch.dirty = false                                    -- not saved: no question at the end&amp;#10;end)&lt;/pre&gt;&lt;/html&gt;
+# {{{check(condition, text)}}} and {{{eq(got, expected, text)}}} count a check; the text says what is checked. An error in the group is reported as {{{ERROR}}} and the next group runs.
+# Helpers in the file (they are local: use them in groups after the line that defines them): {{{stdProject()}}} (the test project with the shipped basic library as {{{std}}}), {{{freshSchematic(name)}}} (a new schematic in it), {{{loadPhase3Plugins()}}} (the properties, project manager and netlister plugins), {{{builder(sch, lib)}}} (place, label and ground parts in a few calls). Look at a group near yours.
+# Groups run in order and some use what an earlier group made (the project in {{{test/out}}}): add yours after them. (The test library {{{basic}}} is bare: its parts get no {{{R?}}} reference; {{{std}}} is the real basic library.)
+# Run {{{lua run.lua}}}, then {{{luacheck}}} as above.
+
+! Layout
+{{{
+config.lua               the application's configuration
+src/main.lua             the application
+src/rigeda.lua           the core API (require(&quot;rigeda&quot;))
+src/rigeda/              core modules; wxgui.lua is the main window, jobs.lua the background jobs
+plugins/&lt;name&gt;/init.lua  plugins
+libs/basic, libs/sheets  the libraries
+src/rigeda/images/       toolbar icons; appicon*.png and .ico, the app icon
+tools/                   makebasic.lua, makesheets.lua, symbols.lua (drawings from a short description), appicon.lua
+test/                    tests, the test library, test projects (test/projects/RLC)
+doc/Plan.md              the plan
+doc/Tasks.md             the task stack (what is next)
+}}}
+
+! License
+MIT (see {{{LICENSE}}}). lua-gl, which rigeda is built on, is MIT too.
+
+----
+Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
+</pre>
+</div>
+<div title="Documentation" creator="Milind" modifier="Milind" created="202612172043" modified="202612172043" tags="Published rigeda excludeWikiWords" changecount="1">
+<pre>rigeda's documentation, a page per subject:
+
+* [[Getting started]]: Install rigeda, start it, and make your first project.
+* [[User guide]]: Placing parts, wiring, net names, buses and arrays, properties, saving and printing.
+* [[Components and libraries]]: Parts, blocks and top level schematics, and what a library's code does.
+* [[Simulation]]: ngspice in the background, the waveform viewer, and switched capacitor circuits.
+* [[Writing plugins]]: The plugin manager, the plugins rigeda ships, and long work in the background.
+* [[The Lua API]]: Projects, schematics, instances and nets, from plugins or the Lua terminal.
+* [[Connecting an AI]]: The MCP server: connect Claude Code, the tools and the admin token.
+* [[Tests and layout]]: The automatic tests, how to run and add them, and where things are in the repository.
+
+The source is on [[GitHub|https://github.com/rigeda/rigeda]]; the design is in [[Plan.md|https://github.com/rigeda/rigeda/blob/master/doc/Plan.md]].
+</pre>
+</div>
 </div>
 <!--POST-STOREAREA-->
 <!--POST-BODY-START-->

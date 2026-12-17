@@ -7,9 +7,33 @@ which publishes the files as they are.
 | Path | What it is |
 |---|---|
 | `index.html`, `css/style.css` | the home page |
+| `docs/`, `css/docs.css` | the documentation pages, made by LuaTiddly from the wiki (do not edit them by hand) |
+| `wiki/rigeda.html` | the documentation wiki (TiddlyWiki Classic); its tiddlers tagged Published are the pages |
+| `tools/readme2tw.lua` | makes the documentation tiddlers from rigeda's README.md |
+| `tools/luatiddly/` | LuaTiddly's configuration and the page template for the docs |
 | `images/hero.png` | the hero image (how it is made: `images/hero-src/README.md`) |
 | `images/icon*.png`, `favicon.ico` | rigeda's icon |
-| `wiki/rigeda.html` | the documentation wiki (TiddlyWiki Classic), to be published with LuaTiddly |
 | `tools/mirror.lua` | makes the hero image from screenshots |
 
 To look at the site before pushing: open `index.html` in a browser.
+
+## Update the documentation
+
+1. If rigeda's README changed, make the pages from it (each is a `.tw2.txt` file, listed in `pages.txt`):
+   ```
+   lua tools/readme2tw.lua ../rigeda/README.md <a folder>
+   ```
+   and put them in the wiki, each with the title and tags `pages.txt` gives it:
+   ```
+   python -I tw_classic.py add --wiki wiki/rigeda.html --title "<title>" --tags "<tags>" --replace --text-file "<folder>/<title>.tw2.txt"
+   ```
+   (Or edit the tiddlers in the wiki itself. A tiddler tagged Published is a page; tag it excludeWikiWords too.
+   If the wiki is open in a browser, reload it before saving there.)
+2. Make the pages with LuaTiddly (Lua 5.3):
+   ```
+   lua <LuaTiddly>/Source/InternalC/LuaTiddly.lua tools/luatiddly/Config.lua
+   ```
+   It exports the Published tiddlers with headless Chrome, puts each in `tools/luatiddly/docpage.html`, and copies
+   the pages that are new or changed into `docs/` (the run's files are in `build/`, which git ignores).
+3. A new page also needs its link in the template's list (`docpage.html`) and on the home page.
+4. Commit and push.

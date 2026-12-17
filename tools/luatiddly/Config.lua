@@ -16,9 +16,8 @@ OUTDIR = SITE.."/build/output"	-- the pages are made in a fresh output, output(1
 ASSETDIR = SITE.."/wiki"		-- images and documents the tiddlers link are relative to the wiki
 TEMPLATE = SITE.."/tools/luatiddly/docpage.html"
 
--- Links between pages are made absolute with this. GitHub Pages sends rigeda.github.io/webforRigeda to the custom
--- domain once it is set, so these keep working; change it to https://rigeda.org/docs then.
-BASEURL = "https://rigeda.github.io/webforRigeda/docs"
+-- Links between pages are made absolute with this (the site is at rigeda.org, its custom domain).
+BASEURL = "https://rigeda.org/docs"
 
 DEFAULTTAGS = {"rigeda", "schematic editor", "Lua"}
 TAGS2EXCLUDE = {"Published", "excludeWikiWords"}

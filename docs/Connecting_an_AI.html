@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css?v=2026121701">
-<link rel="stylesheet" href="../css/docs.css?v=2026121701">
+<link rel="stylesheet" href="../css/docs.css?v=2026121801">
 </head>
 <body>
 
@@ -39,13 +39,14 @@
 <a href="Simulation.html">Simulation</a>
 <a href="Writing_plugins.html">Writing plugins</a>
 <a href="The_Lua_API.html">The Lua API</a>
+<a href="API_reference.html">API reference</a>
 <a href="Connecting_an_AI.html">Connecting an AI</a>
 <a href="Tests_and_layout.html">Tests and layout</a>
 </nav>
 <main class="doc">
 <h1 class="doctitle">Connecting an AI</h1>
 <p class="docdate">Updated 17 December 2026</p>
-<div id="tiddler"><div class="dcTOC"><a name="dcTOC" class="anchor"></a><h3>On This Page</h3><div><ul><li><span><a href="#L1"> Control rigeda from Claude Code (MCP)</a></span></li></ul></div></div><br><br>The MCP server: connect Claude Code, the tools and the admin token.<br><br><h1><a name="L1" class="anchor"></a> Control rigeda from Claude Code (MCP)<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><ol><li> The mcpserver plugin starts a server on <code>http://127.0.0.1:8765/mcp</code> (this computer only) when rigeda starts.</li><li> Open Tools &gt; MCP server and copy the <code>claude mcp add ...</code> command.</li><li> Run the command in a terminal. Claude Code can now open schematics, place parts, wire, label, simulate (ngspice, or switchcap for switched capacitor circuits), read waveforms and take screenshots. Each change is one undo step.</li><li> The second command (the admin token) also gives <code>run_lua</code>: Lua with the whole API, files included. Use it only when you want that.</li></ol><br>Tools &gt; MCP server also has a Start/Stop button and the list of calls. A simulation asked over MCP runs in the background; the call is answered when it ends.<br><br><hr>Made from rigeda's <a class="externalLink" href="https://github.com/rigeda/rigeda#readme" title="External link to https://github.com/rigeda/rigeda#readme" target="_blank">README</a>. Back to <a title="Documentation - Milind, 12/17/2026, 2:27:00 PM" href="https://rigeda.org/docs/Documentation.html">the documentation</a>.<br></div>
+<div id="tiddler"><div class="dcTOC"><a name="dcTOC" class="anchor"></a><h3>On This Page</h3><div><ul><li><span><a href="#L1"> Control rigeda from Claude Code (MCP)</a></span></li></ul></div></div><br><br>The MCP server: connect Claude Code, the tools and the admin token.<br><br><h1><a name="L1" class="anchor"></a> Control rigeda from Claude Code (MCP)<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><ol><li> The mcpserver plugin starts a server on <code>http://127.0.0.1:8765/mcp</code> (this computer only) when rigeda starts.</li><li> Open Tools &gt; MCP server and copy the <code>claude mcp add ...</code> command.</li><li> Run the command in a terminal. Claude Code can now open schematics, place parts, wire, label, simulate (ngspice, or switchcap for switched capacitor circuits), read waveforms and take screenshots. Each change is one undo step.</li><li> The second command (the admin token) also gives <code>run_lua</code>: Lua with the whole API, files included. Use it only when you want that.</li></ol><br>Tools &gt; MCP server also has a Start/Stop button and the list of calls. A simulation asked over MCP runs in the background; the call is answered when it ends.<br><br><hr>Made from rigeda's <a class="externalLink" href="https://github.com/rigeda/rigeda#readme" title="External link to https://github.com/rigeda/rigeda#readme" target="_blank">README</a>. Back to <a title="Documentation - Milind, 12/17/2026, 2:52:00 PM" href="https://rigeda.org/docs/Documentation.html">the documentation</a>.<br></div>
 </main>
 </div>
 

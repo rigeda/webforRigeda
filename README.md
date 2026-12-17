@@ -9,7 +9,7 @@ which publishes the files as they are.
 | `index.html`, `css/style.css` | the home page |
 | `docs/`, `css/docs.css` | the documentation pages, made by LuaTiddly from the wiki (do not edit them by hand) |
 | `wiki/rigeda.html` | the documentation wiki (TiddlyWiki Classic); its tiddlers tagged Published are the pages |
-| `tools/readme2tw.lua` | makes the documentation tiddlers from rigeda's README.md |
+| `tools/readme2tw.lua` | makes the documentation tiddlers from rigeda's README.md (rigeda's `tools/apidoc.lua` makes the API reference ones) |
 | `tools/luatiddly/` | LuaTiddly's configuration and the page template for the docs |
 | `images/hero.png` | the hero image (how it is made: `images/hero-src/README.md`) |
 | `images/icon*.png`, `favicon.ico` | rigeda's icon |
@@ -27,6 +27,9 @@ To look at the site before pushing: open `index.html` in a browser.
    ```
    python -I tw_classic.py add --wiki wiki/rigeda.html --title "<title>" --tags "<tags>" --replace --text-file "<folder>/<title>.tw2.txt"
    ```
+   The API reference pages come from rigeda's source the same way: from `rigeda/src`, run
+   `lua ../tools/apidoc.lua <a folder>` and put its pages in the wiki as above (they are made again each time: do not
+   edit them in the wiki).
    (Or edit the tiddlers in the wiki itself. A tiddler tagged Published is a page; tag it excludeWikiWords too.
    If the wiki is open in a browser, reload it before saving there.)
 2. Make the pages with LuaTiddly (Lua 5.3):

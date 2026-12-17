@@ -225,6 +225,8 @@ local idx = {"rigeda's documentation, a page per subject:", ""}
 for _, p in ipairs(PAGES) do
 	idx[#idx + 1] = "* [[" .. p.title .. "]]: " .. p.intro
 end
+idx[#idx + 1] = "* [[API reference]]: every function, class and event, from the source (help() in the Lua terminal "
+	.."shows the same)."
 idx[#idx + 1] = ""
 idx[#idx + 1] = "The source is on [[GitHub|https://github.com/rigeda/rigeda]]; the design is in "
 	.. "[[Plan.md|" .. GITHUB .. "doc/Plan.md]]."

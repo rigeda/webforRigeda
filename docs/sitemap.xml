@@ -1,6 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url>
+<loc>https://rigeda.org/docs/API_canvas.html</loc>
+</url>
+<url>
+<loc>https://rigeda.org/docs/API_classes.html</loc>
+</url>
+<url>
+<loc>https://rigeda.org/docs/API_core_and_modules.html</loc>
+</url>
+<url>
+<loc>https://rigeda.org/docs/API_events.html</loc>
+</url>
+<url>
+<loc>https://rigeda.org/docs/API_plugins.html</loc>
+</url>
+<url>
+<loc>https://rigeda.org/docs/API_reference.html</loc>
+</url>
+<url>
 <loc>https://rigeda.org/docs/Components_and_libraries.html</loc>
 </url>
 <url>

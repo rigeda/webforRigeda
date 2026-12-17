@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css?v=2026121701">
-<link rel="stylesheet" href="../css/docs.css?v=2026121701">
+<link rel="stylesheet" href="../css/docs.css?v=2026121801">
 </head>
 <body>
 
@@ -39,6 +39,7 @@
 <a href="Simulation.html">Simulation</a>
 <a href="Writing_plugins.html">Writing plugins</a>
 <a href="The_Lua_API.html">The Lua API</a>
+<a href="API_reference.html">API reference</a>
 <a href="Connecting_an_AI.html">Connecting an AI</a>
 <a href="Tests_and_layout.html">Tests and layout</a>
 </nav>
@@ -59,7 +60,7 @@
 	args = {1e6},                        -- plain data only: it is copied into the thread
 	onDone = function(job, ok, result) print(ok, result) end,
 }
-</pre></div></div><br><span><code>rigeda.jobs.process{name =, command =, onDone =}</code></span> runs a program the same way. Tools &gt; Stop background jobs stops them. Give it <code>output = &lt;a file the program writes&gt;</code> and its lines go to the log panel as they are written (and to <code>onOutput = function(job, line)</code>). A job's start, end and progress are in the log too.<br><br><hr>Made from rigeda's <a class="externalLink" href="https://github.com/rigeda/rigeda#readme" title="External link to https://github.com/rigeda/rigeda#readme" target="_blank">README</a>. Back to <a title="Documentation - Milind, 12/17/2026, 2:27:00 PM" href="https://rigeda.org/docs/Documentation.html">the documentation</a>.<br></div>
+</pre></div></div><br><span><code>rigeda.jobs.process{name =, command =, onDone =}</code></span> runs a program the same way. Tools &gt; Stop background jobs stops them. Give it <code>output = &lt;a file the program writes&gt;</code> and its lines go to the log panel as they are written (and to <code>onOutput = function(job, line)</code>). A job's start, end and progress are in the log too.<br><br><hr>Made from rigeda's <a class="externalLink" href="https://github.com/rigeda/rigeda#readme" title="External link to https://github.com/rigeda/rigeda#readme" target="_blank">README</a>. Back to <a title="Documentation - Milind, 12/17/2026, 2:52:00 PM" href="https://rigeda.org/docs/Documentation.html">the documentation</a>.<br></div>
 </main>
 </div>
 

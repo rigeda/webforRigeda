@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API events · rigeda documentation</title>
+<meta name="keywords" content="rigeda">
+<link rel="canonical" href="https://rigeda.org/docs/API_events.html">
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css?v=2026121701">
+<link rel="stylesheet" href="../css/docs.css?v=2026121801">
+</head>
+<body>
+
+<header class="topbar">
+<nav class="wrap nav" aria-label="Main">
+<a class="brand" href="../index.html"><img src="../images/icon64.png" alt="" width="32" height="32">rigeda</a>
+<div class="navlinks">
+<a href="../index.html#features">Features</a>
+<a href="../index.html#simulate">Simulation</a>
+<a href="../index.html#plugins">Plugins</a>
+<a href="Documentation.html">Docs</a>
+<a href="../index.html#roadmap">Roadmap</a>
+<a href="https://github.com/rigeda/rigeda">GitHub</a>
+</div>
+<a class="button primary small" href="../index.html#download">Download</a>
+</nav>
+</header>
+
+<div class="wrap docs">
+<nav class="docnav" aria-label="Documentation">
+<a href="Documentation.html">Documentation</a>
+<a href="Getting_started.html">Getting started</a>
+<a href="User_guide.html">User guide</a>
+<a href="Components_and_libraries.html">Components and libraries</a>
+<a href="Simulation.html">Simulation</a>
+<a href="Writing_plugins.html">Writing plugins</a>
+<a href="The_Lua_API.html">The Lua API</a>
+<a href="API_reference.html">API reference</a>
+<a href="Connecting_an_AI.html">Connecting an AI</a>
+<a href="Tests_and_layout.html">Tests and layout</a>
+</nav>
+<main class="doc">
+<h1 class="doctitle">API events</h1>
+<p class="docdate">Updated 17 December 2026</p>
+<div id="tiddler"><div class="dcTOC"><a name="dcTOC" class="anchor"></a><h3>On This Page</h3><div><ul><li><span><a href="#L1"> The events</a></span></li></ul></div></div><br><br>The events rigeda and its plugins send. Listen with rigeda.events.subscribe(name, function(...) end, owner); send your own with rigeda.events.emit(name, ...). In the Lua terminal: help("events"). The list is in src/rigeda/events.lua.<br><br><h1><a name="L1" class="anchor"></a> The events<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><span><div class="events"><div class="api"><code class="sig">projectOpened(project)</code></div><div class="api"><code class="sig">projectClosed(project)</code></div><div class="api"><code class="sig">schematicOpened(schematic)</code></div><div class="api"><code class="sig">schematicClosed(schematic)</code></div><div class="api"><code class="sig">saved(schematic)</code></div><div class="api"><code class="sig">saving(schematic)</code><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">before the file is written (schematic.modified is the new date)</pre></div></div></div><div class="api"><code class="sig">placed(schematic, instance)</code></div><div class="api"><code class="sig">deleted(schematic, instance)</code></div><div class="api"><code class="sig">schematicChanged(schematic)</code><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">after any change that can be undone, and after undo and redo</pre></div></div></div><div class="api"><code class="sig">canvasReset(cnvobj)</code><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">the canvas was erased and set up again</pre></div></div></div><div class="api"><code class="sig">selectionChanged(schematic, selection)</code><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">(the editor)</pre></div></div></div><div class="api"><code class="sig">propertyChanged(instance, name, old, new)</code></div><div class="api"><code class="sig">contextMenu(instance, items)</code><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">items can be changed: added, removed, reordered</pre></div></div></div><div class="api"><code class="sig">message(level, text)</code><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">level: "info", "warning", "error"</pre></div></div></div><div class="api"><code class="sig">propertyTextsChanged(instance)</code><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">an instance's property texts were added, removed or changed</pre></div></div></div><div class="api"><code class="sig">netsComputed(schematic, nets, buses)</code><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">the nets were worked out again (libraries name ground nets here)</pre></div></div></div><div class="api"><code class="sig">componentChanged(component)</code><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">its settings (component.lua) were changed</pre></div></div></div><div class="api"><code class="sig">editorMode(mode[, detail])</code><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">the editor's mode changed: "select", "wire", "draw" (shape), "pin" (name) ...</pre></div></div></div><div class="api"><code class="sig">pluginLoading(name)</code><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">a plugin is about to start</pre></div></div></div><div class="api"><code class="sig">appShown(frame)</code><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">the main window is up (the wx GUI)</pre></div></div></div><div class="api"><code class="sig">appClosing()</code><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">the main window is closing: jobs are stopped, then the plugins</pre></div></div></div><div class="api"><code class="sig">jobStarted(job)</code><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">rigeda.jobs</pre></div></div></div><div class="api"><code class="sig">jobProgress(job, text)</code><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">rigeda.jobs</pre></div></div></div><div class="api"><code class="sig">jobOutput(job, line)</code><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">rigeda.jobs</pre></div></div></div><div class="api"><code class="sig">jobDone(job, ok)</code><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">rigeda.jobs</pre></div></div></div><div class="api"><code class="sig">logged(entry)</code><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">a line was added to the log (rigeda.log): {n, time, level, source, text}</pre></div></div></div><div class="api"><code class="sig">logCleared()</code><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">the log's lines were cleared</pre></div></div></div><div class="api"><code class="sig">simulationDone(schematic, results)</code><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">a simulation ended (ngspice, switchcap): results.plots, results.problems</pre></div></div></div><div class="api"><code class="sig">libraryAdded(project, library)</code><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">the project manager added a library to the project</pre></div></div></div><div class="api"><code class="sig">libraryChanged(library)</code><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">the project manager changed a library's components</pre></div></div></div></div></span><br><br><hr>Back to <a title="API reference - Milind, 12/17/2026, 2:51:00 PM" href="https://rigeda.org/docs/API_reference.html">the API reference</a>.<br></div>
+</main>
+</div>
+
+<footer class="footer">
+<div class="wrap foot">
+<span class="grow">© 2026 Rigeda · MIT License</span>
+<a href="https://github.com/rigeda/rigeda">GitHub</a>
+<a href="https://github.com/rigeda/lua-gl">lua-gl</a>
+<a href="https://github.com/rigeda/switchcap">switchcap</a>
+<a href="https://github.com/rigeda/rigeda/issues">Report an issue</a>
+</div>
+</footer>
+
+<script>
+// Mark this page in the documentation list
+(function () {
+	var page = location.pathname.split("/").pop() || "Documentation.html";
+	var links = document.querySelectorAll(".docnav a");
+	for (var i = 0; i < links.length; i++) {
+		if (links[i].getAttribute("href") === page) { links[i].className = "here"; }
+	}
+})();
+</script>
+</body>
+</html>

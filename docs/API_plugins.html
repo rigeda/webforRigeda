@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API plugins · rigeda documentation</title>
+<meta name="keywords" content="rigeda">
+<link rel="canonical" href="https://rigeda.org/docs/API_plugins.html">
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css?v=2026121701">
+<link rel="stylesheet" href="../css/docs.css?v=2026121801">
+</head>
+<body>
+
+<header class="topbar">
+<nav class="wrap nav" aria-label="Main">
+<a class="brand" href="../index.html"><img src="../images/icon64.png" alt="" width="32" height="32">rigeda</a>
+<div class="navlinks">
+<a href="../index.html#features">Features</a>
+<a href="../index.html#simulate">Simulation</a>
+<a href="../index.html#plugins">Plugins</a>
+<a href="Documentation.html">Docs</a>
+<a href="../index.html#roadmap">Roadmap</a>
+<a href="https://github.com/rigeda/rigeda">GitHub</a>
+</div>
+<a class="button primary small" href="../index.html#download">Download</a>
+</nav>
+</header>
+
+<div class="wrap docs">
+<nav class="docnav" aria-label="Documentation">
+<a href="Documentation.html">Documentation</a>
+<a href="Getting_started.html">Getting started</a>
+<a href="User_guide.html">User guide</a>
+<a href="Components_and_libraries.html">Components and libraries</a>
+<a href="Simulation.html">Simulation</a>
+<a href="Writing_plugins.html">Writing plugins</a>
+<a href="The_Lua_API.html">The Lua API</a>
+<a href="API_reference.html">API reference</a>
+<a href="Connecting_an_AI.html">Connecting an AI</a>
+<a href="Tests_and_layout.html">Tests and layout</a>
+</nav>
+<main class="doc">
+<h1 class="doctitle">API plugins</h1>
+<p class="docdate">Updated 17 December 2026</p>
+<div id="tiddler"><div class="dcTOC"><a name="dcTOC" class="anchor"></a><h3>On This Page</h3><div><ul><li><span><a href="javascript:;" onclick="window.scrollToHeading('', ' plugin instances: rigeda.plugins.get(" instances")',="" event)"=""> plugin instances: rigeda.plugins.get("instances")</a></span></li><li><span><a href="javascript:;" onclick="window.scrollToHeading('', ' plugin mcpserver: rigeda.plugins.get(" mcpserver")',="" event)"=""> plugin mcpserver: rigeda.plugins.get("mcpserver")</a></span></li><li><span><a href="javascript:;" onclick="window.scrollToHeading('', ' plugin netlister: rigeda.plugins.get(" netlister")',="" event)"=""> plugin netlister: rigeda.plugins.get("netlister")</a></span></li><li><span><a href="javascript:;" onclick="window.scrollToHeading('', ' plugin ngspice: rigeda.plugins.get(" ngspice")',="" event)"=""> plugin ngspice: rigeda.plugins.get("ngspice")</a></span></li><li><span><a href="javascript:;" onclick="window.scrollToHeading('', ' plugin projectmanager: rigeda.plugins.get(" projectmanager")',="" event)"=""> plugin projectmanager: rigeda.plugins.get("projectmanager")</a></span></li><li><span><a href="javascript:;" onclick="window.scrollToHeading('', ' plugin properties: rigeda.plugins.get(" properties")',="" event)"=""> plugin properties: rigeda.plugins.get("properties")</a></span></li><li><span><a href="javascript:;" onclick="window.scrollToHeading('', ' plugin switchcap: rigeda.plugins.get(" switchcap")',="" event)"=""> plugin switchcap: rigeda.plugins.get("switchcap")</a></span></li><li><span><a href="javascript:;" onclick="window.scrollToHeading('', ' plugin waves: rigeda.plugins.get(" waves")',="" event)"=""> plugin waves: rigeda.plugins.get("waves")</a></span></li><li><span><a href="javascript:;" onclick="window.scrollToHeading('', ' plugin waves: rigeda.plugins.get(" waves").plot',="" event)"=""> plugin waves: rigeda.plugins.get("waves").Plot</a></span></li></ul></div></div><br><br>The functions the plugins rigeda ships (and switchcap) give: rigeda.plugins.get(name).&lt;function&gt;. In the Lua terminal: help("name") shows one, find("text") searches. Made from the source by rigeda's tools/apidoc.lua.<br><br><h1> plugin instances: rigeda.plugins.get("instances")<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><span><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="apihead">Instances plugin: the instances of the open schematic (a side page, Tools &gt; List instances, Describe on the right
+click). It is also an example of the plugin interface:
+ * extends a core class (Instance:describe)
+ * adds a menu item, a right click menu item and a side panel
+ * listens to core events</pre></div></div><div class="api"><code class="sig">instances.init(rigeda, settings)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/instances/init.lua#L16">plugins/instances/init.lua:16</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">The plugin's start: rigeda calls it when the plugin loads, with its settings. Adds Instance:describe()
+and the Instances page</pre></div></div></div></span><br><br><h1> plugin mcpserver: rigeda.plugins.get("mcpserver")<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><span><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="apihead">MCP server plugin: lets an AI client (Claude Code and other MCP clients) control rigeda. It serves the Model Context
+Protocol over HTTP (the "streamable HTTP" transport, JSON responses) at http://127.0.0.1:&lt;port&gt;/mcp, on this
+computer only. Every request needs the header "Authorization: Bearer &lt;token&gt;". There are two tokens, made once and
+kept in the plugin's settings: token gives the editing tools; adminToken gives them and run_lua too (a higher
+privilege: Lua with the whole API, files included). Requests are handled on the GUI thread (a timer looks at the
+socket), like menu commands, and each change is one undo step. A long tool (simulate) answers later: its work runs
+in the background (rigeda.jobs), the window stays live, and the client's request is answered when it ends.
+
+Claude Code:  claude mcp add --transport http rigeda http://127.0.0.1:&lt;port&gt;/mcp --header "Authorization: Bearer &lt;token&gt;"
+Tools &gt; MCP server shows the address, both commands, a Start/Stop button and the calls coming in.
+
+Settings: port (8765), autoStart (true: the server starts when the plugin loads), token, adminToken (made when
+missing).
+
+Plugin functions (rigeda.plugins.get("mcpserver")):
+  start([port]), stop(), running()   the server
+  handle(body[, admin])   a request body (JSON-RPC text) to the response body (nil for notifications only); admin:
+                     the request came with the admin token
+  call(name, args[, admin])   runs a tool: its MCP result {content = {...}, isError = }, or nil for no such tool. A
+                     tool that answers later gives a later object: later:wait() waits for its result
+  later(start)       what a tool's run returns to answer later: start(reply) begins the work; reply(content) or
+                     reply(nil, error text) answers, once
+  command([admin])   the claude mcp add command
+  tools              the tool definitions; P.log: the last calls {time, tool, ok, text}</pre></div></div><div class="api"><code class="sig">mcpserver.call(name, args, admin)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/mcpserver/init.lua#L545">plugins/mcpserver/init.lua:545</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">call(name, args[, admin])   runs a tool: its MCP result {content = {...}, isError = }, or nil for no such tool. A
+  tool that answers later gives a later object: later:wait() waits for its result</pre></div></div></div><div class="api"><code class="sig">mcpserver.command(admin)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/mcpserver/init.lua#L764">plugins/mcpserver/init.lua:764</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">command([admin])   the claude mcp add command</pre></div></div></div><div class="api"><code class="sig">mcpserver.handle(body, admin)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/mcpserver/init.lua#L626">plugins/mcpserver/init.lua:626</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">handle(body[, admin])   a request body (JSON-RPC text) to the response body (nil for notifications only); admin:
+  the request came with the admin token</pre></div></div></div><div class="api"><code class="sig">mcpserver.init(rigeda, s)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/mcpserver/init.lua#L906">plugins/mcpserver/init.lua:906</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">The plugin's start: rigeda calls it when the plugin loads, with its settings. Makes the tokens once and
+starts the server (unless settings.autoStart is false)</pre></div></div></div><div class="api"><code class="sig">mcpserver.later(start)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/mcpserver/init.lua#L509">plugins/mcpserver/init.lua:509</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">later(start)       what a tool's run returns to answer later: start(reply) begins the work; reply(content) or
+  reply(nil, error text) answers, once</pre></div></div></div><div class="api"><code class="sig">mcpserver.picture(s, whole, width, height)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/mcpserver/init.lua#L458">plugins/mcpserver/init.lua:458</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">A PNG of the schematic (wx): the whole drawing or the canvas's view, width x height pixels. Returns the bytes</pre></div></div></div><div class="api"><code class="sig">mcpserver.poll()</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/mcpserver/init.lua#L727">plugins/mcpserver/init.lua:727</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">Accept new connections and serve the complete requests (the timer calls it; tests call it directly)</pre></div></div></div><div class="api"><code class="sig">mcpserver.running()</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/mcpserver/init.lua#L755">plugins/mcpserver/init.lua:755</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">start([port]), stop(), running()   the server</pre></div></div></div><div class="api"><code class="sig">mcpserver.start(port)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/mcpserver/init.lua#L769">plugins/mcpserver/init.lua:769</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">start([port]), stop(), running()   the server</pre></div></div></div><div class="api"><code class="sig">mcpserver.stop()</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/mcpserver/init.lua#L797">plugins/mcpserver/init.lua:797</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">start([port]), stop(), running()   the server</pre></div></div></div><div class="api"><code class="sig">mcpserver.turn(inst, how)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/mcpserver/init.lua#L447">plugins/mcpserver/init.lua:447</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">Turn an instance as the editor does (the wires follow, its texts stay readable)</pre></div></div></div><div class="api"><code class="sig">mcpserver.unload()</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/mcpserver/init.lua#L894">plugins/mcpserver/init.lua:894</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">Unloaded or reloaded: the server stops and its window closes</pre></div></div></div><div class="api"><code class="sig">mcpserver.url()</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/mcpserver/init.lua#L760">plugins/mcpserver/init.lua:760</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">The server's address: http://127.0.0.1:&lt;port&gt;/mcp</pre></div></div></div></span><br><br><h1> plugin netlister: rigeda.plugins.get("netlister")<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><span><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="apihead">Netlister plugin: writes a netlist of a schematic and the blocks below it (doc/Plan.md 6 and 7).
+
+Each component's library gives its netlist guidance for a mode: Component:ask("netlist", mode) (the standard
+format reads the component's netlist.&lt;mode&gt;.lua). The guidance is a table:
+  template = "$(ref) %(1) %(2) $(VALUE)?( TC1=$(TC1))",  the instance's lines (several lines with \n)
+  top = {{priority = 10, text = ".include $(COMPDIR)/models.lib"}, ...},  lines for the top of the netlist
+  bottom = {{priority = 50, text = ".tran 1u 1m"}, ...},                    lines for the bottom
+  lua = function(inst, nets, out, ref) ... end,  (optional) nets: pin number (and name) -&gt; net name; ref: the
+        reference of the copy written (an array of instances calls it once per copy). It can add lines
+        with out:top(priority, text) and out:bottom(priority, text), and returns the instance's lines (a string or
+        an array of strings, written as they are) or nil to use the template
+Template language: $(NAME) the property NAME ($(ref), $(refnum) the number of the reference, $(COMPDIR) the
+component's folder); %(n) the net at pin n (number or name); ?( ... ) written only when every $() and %() directly
+in it has a value (an empty value is no value). Everything else is copied.
+
+The top lines of all instances are written first in priority order (lower first; the same line once), then the
+blocks, then the instances of the schematic, then the bottom lines and the mode's footer.
+What an instance is: the traversal list of the mode (setting traversal = {&lt;mode&gt; = {...}}; default
+{"(placed)", "schematic.sch", "*.sch"}) names files of the instance's component folder, in order: "(placed)" is the
+file it was
+placed with, other entries are file names or globs (* and ?; several matches: the first by name, with a warning).
+The first file that resolves is used: a file the component's netlist guidance covers (guidance.files: a list of
+file names or globs; without it the guidance covers the placed file) gives the instance's lines from the guidance;
+otherwise a schematic (.sch) makes the instance a block. Nothing resolving is reported. So a part (a symbol with
+guidance) is written from its guidance, and a block (a symbol, or a schematic placed as it is) from its schematic.
+Hierarchy: the block's schematic becomes a subcircuit
+(once, named after its component) with the schematic's ports as its pins in their order, and the instance a call
+of it with the nets at the block's ports of the same names. A port of several signals (D[7:0]) is that many pins
+of the subcircuit (D7 ... D0); the pin of the same name on the symbol takes a bus of the same width (its signals
+by position) or a wire without names between such pins. Inside a block, a net is written under the name of the
+block's port on it.
+Checks (reported, the netlist is still made): references without a number or repeated, instances without
+guidance, values a template needs that are missing, unconnected pins, block ports the symbol lacks, nets with
+several names (written under the first), two nets written under one name, names of different widths on one
+net, pins whose width differs from their wire's, block ports joined inside.
+An instance without ports and without guidance (a sheet frame) is left out quietly.
+Arrays of instances: a reference that is a range (R[1:10], U[3:0]) is written as that many copies (R1 ... R10),
+each with $(ref) its own reference. A pin of width w on n copies takes from its wire the same w signals for every
+copy, or n*w signals: a slice of w to each copy in order (the first copy of the range the first w signals).
+
+Modes: P.modes[name] = {ext=, header(title), footer(), comment(text), netName(name), subcktBegin(name, ports),
+subcktEnd(name), block(ref, nets, subckt)}. The first mode is ngspice.
+
+Plugin functions (rigeda.plugins.get("netlister")):
+  netlist([target[, mode]])        the text and the problems (an array of strings). target: a schematic, a
+                                   schematic representation or component (default: the open schematic)
+  write([target[, mode[, file]]])  writes the netlist (default file: &lt;component folder&gt;/&lt;name&gt;.&lt;ext&gt;); returns the
+                                   file and the problems
+  expand(template, value, net)     the template language: value(name) and net(pin) give strings or nil; returns
+                                   the text and the array of the missing $() and %()
+  resolve(inst, mode[, warn])      what an instance is for a mode (the traversal list): {guide=, file=} or
+                                   {sub = &lt;schematic representation&gt;, file=}, or nil and why</pre></div></div><div class="api"><code class="sig">netlister.expand(template, value, net)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/netlister/init.lua#L175">plugins/netlister/init.lua:175</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">expand(template, value, net)     the template language: value(name) and net(pin) give strings or nil; returns
+  the text and the array of the missing $() and %()</pre></div></div></div><div class="api"><code class="sig">netlister.init(rigeda, s)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/netlister/init.lua#L644">plugins/netlister/init.lua:644</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">The plugin's start: rigeda calls it when the plugin loads, with its settings. Adds Tools &gt; Netlist and
+Show the netlist for every mode</pre></div></div></div><div class="api"><code class="sig">netlister.netlist(target, modeName)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/netlister/init.lua#L234">plugins/netlister/init.lua:234</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">netlist([target[, mode]])        the text and the problems (an array of strings). target: a schematic, a
+  schematic representation or component (default: the open schematic)</pre></div></div></div><div class="api"><code class="sig">netlister.resolve(inst, modeName, warn)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/netlister/init.lua#L74">plugins/netlister/init.lua:74</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">What an instance resolves to for a mode: {guide = &lt;guidance&gt;, file = } or {sub = &lt;schematic representation&gt;,
+file = }, or nil and the problem. warn(text) reports a warning</pre></div></div></div><div class="api"><code class="sig">netlister.write(target, modeName, file)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/netlister/init.lua#L595">plugins/netlister/init.lua:595</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">write([target[, mode[, file]]])  writes the netlist (default file: &lt;component folder&gt;/&lt;name&gt;.&lt;ext&gt;); returns the
+  file and the problems</pre></div></div></div></span><br><br><h1> plugin ngspice: rigeda.plugins.get("ngspice")<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><span><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="apihead">ngspice plugin: simulates the open schematic with ngspice and reads the results (doc/Plan.md 20).
+Simulate writes the netlist (the netlister plugin; the analyses, .tran, .ac, .dc, .op ..., come from SPICE directive
+parts), runs ngspice in batch mode (ngspice_con -b -r &lt;raw&gt; -o &lt;log&gt; &lt;deck&gt;), reads the raw file and sends
+simulationDone(sch, results). The files go to the schematic's folder: sim/&lt;name&gt;.cir, .raw and .log. ngspice's
+errors and warnings (it ends without an error code even then) are reported from its log.
+
+Settings: ngspice = the ngspice_con program, or its folder (default: ngspice_con found on the PATH).
+
+Results: {deck=, raw=, log=, problems = {...}, plots = {plot, ...}} and results:plot([kind]) (the last plot, or the
+last of a kind: "tran", "ac", "dc", "op", "noise"). A plot: {title=, name=, kind=, complex=, points=,
+vars = {{name=, type=}, ...}, values = {[i] = the values of vars[i]}} with plot:get(signal) the values of a variable
+by its name or a net's name (out finds v(out); case does not matter; complex values are {re, im}) and the values
+of the x axis (the first variable).
+
+Plugin functions (rigeda.plugins.get("ngspice")):
+  simulate([sch])        runs a simulation and waits for it: the results, or nil and the problems
+  start([sch][, onDone]) runs a simulation in the background (a rigeda.jobs program job: the window stays live,
+                         Tools &gt; Stop background jobs kills ngspice): the job, or nil and the problems.
+                         onDone(results) or onDone(nil, problems) when it ends. Tools &gt; Simulate (F9) uses it
+  readRaw(text)          the plots of a raw file's text (ASCII or binary)
+  program()              the ngspice program used, or nil
+  last                   the last results</pre></div></div><div class="api"><code class="sig">ngspice.init(rigeda, s)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/ngspice/init.lua#L304">plugins/ngspice/init.lua:304</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">The plugin's start: rigeda calls it when the plugin loads, with its settings. Adds Tools &gt; Simulate (F9)</pre></div></div></div><div class="api"><code class="sig">ngspice.program()</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/ngspice/init.lua#L172">plugins/ngspice/init.lua:172</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">program()              the ngspice program used, or nil</pre></div></div></div><div class="api"><code class="sig">ngspice.readRaw(text)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/ngspice/init.lua#L144">plugins/ngspice/init.lua:144</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">readRaw(text)          the plots of a raw file's text (ASCII or binary)</pre></div></div></div><div class="api"><code class="sig">ngspice.simulate(sch)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/ngspice/init.lua#L251">plugins/ngspice/init.lua:251</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">simulate([sch])        runs a simulation and waits for it: the results, or nil and the problems</pre></div></div></div><div class="api"><code class="sig">ngspice.start(sch, onDone)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/ngspice/init.lua#L264">plugins/ngspice/init.lua:264</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">start([sch][, onDone]) runs a simulation in the background (a rigeda.jobs program job: the window stays live,
+  Tools &gt; Stop background jobs kills ngspice): the job, or nil and the problems.
+  onDone(results) or onDone(nil, problems) when it ends. Tools &gt; Simulate (F9) uses it</pre></div></div></div></span><br><br><h1> plugin projectmanager: rigeda.plugins.get("projectmanager")<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><span><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="apihead">Project manager plugin: a window of its own with the project and its libraries, in two tabs:
+  Project: the project's tree (its schematics and components) and below it the libraries it links components from
+           (a library whose components are embedded is not listed: its components are copied into the project);
+  Libraries: the libraries of the configuration (and the project's other ones) with their components.
+
+ * New and open projects (a library folder opens as a project too: right click a library &gt; Edit the library as a
+   project); the project's components (its schematics and blocks) and their representations: open a
+   schematic, or open a drawing (a symbol) to edit it with the drawing tools of the main window.
+ * The libraries of the project, with how they are kept (linked or embedded, relative or absolute path): add,
+   change, remove. The libraries of the settings (the application's libraries, there without a project too) that
+   the project does not have yet are offered: placing from one adds it to the project. Add library without a
+   project adds to the application's libraries; with a project it asks which (right click: remove from them).
+ * Every file of a component's folder is listed under it (the one placed marked): drawings and schematics open in
+   rigeda, any file opens in the system's program (right click), Add a file copies files in (datasheets, models).
+ * Search, a preview of the selected component (property texts with the default values), its pins and properties
+   (what its library's code says), Place. Right click a component &gt; Component settings: its description, reference
+   prefix, placed representation, properties and pins (the component.lua fields rigeda.libkit reads).
+ * Numbering, a convenience (the user normally gives references): Tools &gt; Annotate gives the instances without a
+   number one (R? -&gt; R3), Annotate all again renumbers all, Check references lists the repeated ones. A reference
+   set that another instance of the schematic has (typed, or pasted) is reported (settings.checkReferences).
+ * New schematic, new component (in the project or a library), a representation added to a component, a symbol
+   for a schematic (a drawing beside it, placed by default).
+
+Settings: libraries = {{name=, path=}, ...} (paths relative to the configuration file), openAtStart (true),
+  checkReferences (true).
+Plugin functions (rigeda.plugins.get("projectmanager")), usable without a window:
+  libraries()                      {{name=, path=, inProject=, library=}, ...}: the project's, then the offered ones
+  usedLibraries()                  the linked libraries of the project (the Project tab lists them)
+  components(libName)              the components of one of them
+  component(libName, compName)
+  addToProject(libName)            add an offered library to the project (and save the project)
+  addAppLibrary(libName, path)     add a library to the application's libraries (the settings; saved in the user
+                                   configuration): offered in every project, and without one
+  removeAppLibrary(libName)        take it out of them (its folder stays)
+  componentFields(comp)            the settings of a component as the dialog shows them: {description=, prefix=,
+                                   default=, properties = {...}, pins = {...} or false (they follow the ports)}
+  setComponentFields(comp, fields) write them to its component.lua (Component:setFields)
+  settingsDialog(comp[, parent])   the Component settings dialog (wx, not shown): {dlg=, controls=, buttons=,
+                                   ok = function() -&gt; true or nil,msg (checks and writes)}; right click a component
+                                   &gt; Component settings
+  appLibrary(libName)              its settings entry {name=, path=}, or nil
+  place(libName, compName[, rep])  place interactively (adds an offered library first)
+  newSchematic(name), newComponent(libName, name[, spec]), addSymbol(compName)   (project components)
+  annotate(sch[, opts])            references for the instances without a number; opts.all renumbers all, opts.only
+                                   = {inst, ...} numbers only those. One undo step. Returns the number set
+  repeatedReferences(sch)          {[ref] = {inst, ...}} of the references more than one instance has
+  sameReference(inst)              the other instances of the schematic with inst's reference
+  show()                           the window (wx)</pre></div></div><div class="api"><code class="sig">projectmanager.addAppLibrary(lname, path)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/projectmanager/init.lua#L97">plugins/projectmanager/init.lua:97</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">addAppLibrary(libName, path)     add a library to the application's libraries (the settings; saved in the user
+  configuration): offered in every project, and without one</pre></div></div></div><div class="api"><code class="sig">projectmanager.addSymbol(cname)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/projectmanager/init.lua#L496">plugins/projectmanager/init.lua:496</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">A symbol for a schematic of the project: a drawing beside the schematic, made the default representation.
+It is made from the schematic's ports (P.symbolDrawing) when it has some. Returns the representation (open it to
+change the symbol)</pre></div></div></div><div class="api"><code class="sig">projectmanager.addToProject(lname)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/projectmanager/init.lua#L373">plugins/projectmanager/init.lua:373</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">addToProject(libName)            add an offered library to the project (and save the project)</pre></div></div></div><div class="api"><code class="sig">projectmanager.annotate(sch, opts)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/projectmanager/init.lua#L199">plugins/projectmanager/init.lua:199</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">annotate(sch[, opts])            references for the instances without a number; opts.all renumbers all, opts.only
+  = {inst, ...} numbers only those. One undo step. Returns the number set</pre></div></div></div><div class="api"><code class="sig">projectmanager.appLibrary(lname)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/projectmanager/init.lua#L83">plugins/projectmanager/init.lua:83</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">The application's libraries: the settings' list (the plugin's entry in the configuration, saved in the user file)</pre></div></div></div><div class="api"><code class="sig">projectmanager.component(lname, cname)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/projectmanager/init.lua#L364">plugins/projectmanager/init.lua:364</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">component(libName, compName)</pre></div></div></div><div class="api"><code class="sig">projectmanager.componentFields(comp)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/projectmanager/init.lua#L549">plugins/projectmanager/init.lua:549</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">componentFields(comp)            the settings of a component as the dialog shows them: {description=, prefix=,
+  default=, properties = {...}, pins = {...} or false (they follow the ports)}</pre></div></div></div><div class="api"><code class="sig">projectmanager.components(lname)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/projectmanager/init.lua#L153">plugins/projectmanager/init.lua:153</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">components(libName)              the components of one of them</pre></div></div></div><div class="api"><code class="sig">projectmanager.init(rigeda, s)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/projectmanager/init.lua#L1367">plugins/projectmanager/init.lua:1367</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">The plugin's start: rigeda calls it when the plugin loads, with its settings. Adds the window, its menu
+items and tools, the numbering checks, and opens at start if settings.openAtStart</pre></div></div></div><div class="api"><code class="sig">projectmanager.libraries()</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/projectmanager/init.lua#L62">plugins/projectmanager/init.lua:62</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">libraries()                      {{name=, path=, inProject=, library=}, ...}: the project's, then the offered ones</pre></div></div></div><div class="api"><code class="sig">projectmanager.newComponent(lname, cname, spec)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/projectmanager/init.lua#L420">plugins/projectmanager/init.lua:420</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">newSchematic(name), newComponent(libName, name[, spec]), addSymbol(compName)   (project components)</pre></div></div></div><div class="api"><code class="sig">projectmanager.newSchematic(sname)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/projectmanager/init.lua#L408">plugins/projectmanager/init.lua:408</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">newSchematic(name), newComponent(libName, name[, spec]), addSymbol(compName)   (project components)</pre></div></div></div><div class="api"><code class="sig">projectmanager.offeredLibrary(l)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/projectmanager/init.lua#L168">plugins/projectmanager/init.lua:168</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">The library of an entry of the application's libraries ({name =, path =}), read once and kept: it is not
+in the project</pre></div></div></div><div class="api"><code class="sig">projectmanager.place(lname, cname, rep)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/projectmanager/init.lua#L400">plugins/projectmanager/init.lua:400</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">place(libName, compName[, rep])  place interactively (adds an offered library first)</pre></div></div></div><div class="api"><code class="sig">projectmanager.removeAppLibrary(lname)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/projectmanager/init.lua#L118">plugins/projectmanager/init.lua:118</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">removeAppLibrary(libName)        take it out of them (its folder stays)</pre></div></div></div><div class="api"><code class="sig">projectmanager.repeatedReferences(sch)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/projectmanager/init.lua#L323">plugins/projectmanager/init.lua:323</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">repeatedReferences(sch)          {[ref] = {inst, ...}} of the references more than one instance has</pre></div></div></div><div class="api"><code class="sig">projectmanager.sameReference(inst)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/projectmanager/init.lua#L311">plugins/projectmanager/init.lua:311</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">sameReference(inst)              the other instances of the schematic with inst's reference</pre></div></div></div><div class="api"><code class="sig">projectmanager.setComponentFields(comp, fields)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/projectmanager/init.lua#L560">plugins/projectmanager/init.lua:560</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">setComponentFields(comp, fields) write them to its component.lua (Component:setFields)</pre></div></div></div><div class="api"><code class="sig">projectmanager.settingsDialog(comp, parent)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/projectmanager/init.lua#L581">plugins/projectmanager/init.lua:581</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">settingsDialog(comp[, parent])   the Component settings dialog (wx, not shown): {dlg=, controls=, buttons=,
+  ok = function() -&gt; true or nil,msg (checks and writes)}; right click a component
+  &gt; Component settings</pre></div></div></div><div class="api"><code class="sig">projectmanager.show()</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/projectmanager/init.lua#L1336">plugins/projectmanager/init.lua:1336</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">show()                           the window (wx)</pre></div></div></div><div class="api"><code class="sig">projectmanager.symbolDrawing(ports, title)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/projectmanager/init.lua#L440">plugins/projectmanager/init.lua:440</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">The lua-gl drawing (save string) of a block symbol: a box with a pin for every port, {name=, x=} (x: where the port
+is in the schematic: ports left of the middle go on the left side, the others on the right), the pin names inside,
+$(ref) above and title below. Lines and ports are on the 10 grid</pre></div></div></div><div class="api"><code class="sig">projectmanager.unload()</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/projectmanager/init.lua#L1357">plugins/projectmanager/init.lua:1357</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">Unloaded or reloaded: its window closes</pre></div></div></div><div class="api"><code class="sig">projectmanager.usedLibraries()</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/projectmanager/init.lua#L135">plugins/projectmanager/init.lua:135</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">The libraries the project links its components from: those of the project (not the project itself) that are linked.
+A library whose components are embedded is not listed: its components are copied into the project</pre></div></div></div></span><br><br><h1> plugin properties: rigeda.plugins.get("properties")<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><span><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="apihead">Properties plugin: a panel with the properties of the selected instance (or of the selected wire's net). Each
+row is a property: its value, whether the instance shows it on the schematic, and the display format of the text
+that shows it ($(NAME) is the value).
+The rows are the reference, the properties the component defines (as its library's code defines them) and
+the other properties of the instance. Every change is one undo step.
+
+Plugin functions (rigeda.plugins.get("properties")), usable without a window:
+  rows(inst)                      {{name=, value=, shown=&lt;boolean&gt;, format=, text=&lt;TEXT object&gt;, def=}, ...}
+  setValue(inst, name, value)     "" removes the property ("ref": the reference)
+  setShown(inst, name, on[, format])
+  setFormat(inst, name, format)   changes the text that shows the property (or adds one)
+  addProperty(inst, name, value), removeProperty(inst, name)   (removing also removes its texts)
+A selected wire or net label shows its net (or bus) instead: its name (editable), its other names, its signals,
+the buses it is a signal of and its pins.
+  selected()                      what the panel shows: the selected instance, or nil and the wire segment whose
+                                  net it shows
+  netAt(sch, seg)                 the net or bus a wire segment is on, and true for a bus
+  segmentAt(sch, x, y)            a wire segment through x,y (a label's anchor), or nil
+  netRows(sch, seg)               {{name=, value=, edit=&lt;true for the name&gt;}, ...}, and the net or bus
+  setNetName(sch, seg, name)      renames the labels that carry the net's name (one undo step); a net no label
+                                  names gets a label on the segment; "" removes the labels. A name that comes from
+                                  a port of the schematic (rename the port) or from a part (a ground symbol) is not
+                                  changed here. true or nil,msg</pre></div></div><div class="api"><code class="sig">properties.addProperty(inst, pname, value)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/properties/init.lua#L129">plugins/properties/init.lua:129</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">addProperty(inst, name, value), removeProperty(inst, name)   (removing also removes its texts)</pre></div></div></div><div class="api"><code class="sig">properties.init(rigeda)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/properties/init.lua#L490">plugins/properties/init.lua:490</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">The plugin's start: rigeda calls it when the plugin loads. Adds the Properties page</pre></div></div></div><div class="api"><code class="sig">properties.netAt(sch, seg)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/properties/init.lua#L168">plugins/properties/init.lua:168</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">netAt(sch, seg)                 the net or bus a wire segment is on, and true for a bus</pre></div></div></div><div class="api"><code class="sig">properties.netRows(sch, seg)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/properties/init.lua#L191">plugins/properties/init.lua:191</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">netRows(sch, seg)               {{name=, value=, edit=&lt;true for the name&gt;}, ...}, and the net or bus</pre></div></div></div><div class="api"><code class="sig">properties.removeProperty(inst, pname)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/properties/init.lua#L137">plugins/properties/init.lua:137</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">addProperty(inst, name, value), removeProperty(inst, name)   (removing also removes its texts)</pre></div></div></div><div class="api"><code class="sig">properties.rows(inst)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/properties/init.lua#L54">plugins/properties/init.lua:54</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">rows(inst)                      {{name=, value=, shown=&lt;boolean&gt;, format=, text=&lt;TEXT object&gt;, def=}, ...}</pre></div></div></div><div class="api"><code class="sig">properties.segmentAt(sch, x, y)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/properties/init.lua#L158">plugins/properties/init.lua:158</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">segmentAt(sch, x, y)            a wire segment through x,y (a label's anchor), or nil</pre></div></div></div><div class="api"><code class="sig">properties.selected()</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/properties/init.lua#L285">plugins/properties/init.lua:285</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">What the panel shows: the first selected instance (or the instance of a selected property text), else the net of
+the first selected wire or net label (nil,seg)</pre></div></div></div><div class="api"><code class="sig">properties.setFormat(inst, pname, format)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/properties/init.lua#L118">plugins/properties/init.lua:118</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">setFormat(inst, name, format)   changes the text that shows the property (or adds one)</pre></div></div></div><div class="api"><code class="sig">properties.setNetName(sch, seg, new)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/properties/init.lua#L225">plugins/properties/init.lua:225</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">setNetName(sch, seg, name)      renames the labels that carry the net's name (one undo step); a net no label
+  names gets a label on the segment; "" removes the labels. A name that comes from
+  a port of the schematic (rename the port) or from a part (a ground symbol) is not
+  changed here. true or nil,msg</pre></div></div></div><div class="api"><code class="sig">properties.setShown(inst, pname, on, format)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/properties/init.lua#L102">plugins/properties/init.lua:102</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">setShown(inst, name, on[, format])</pre></div></div></div><div class="api"><code class="sig">properties.setValue(inst, pname, value)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/properties/init.lua#L81">plugins/properties/init.lua:81</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">setValue(inst, name, value)     "" removes the property ("ref": the reference)</pre></div></div></div></span><br><br><h1> plugin switchcap: rigeda.plugins.get("switchcap")<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><span><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="apihead">rigeda plugin "switchcap": the AC response of a switched capacitor circuit drawn with the switchcap library
+(../library), computed by switchcap (../../src/switchcap.lua) from the charges, phase by phase: no SPICE run.
+
+The schematic becomes switchcap's circuit:
+  * for each clock phase p, the switches closed in p join their nets into one node; each capacitor's two pins give
+    its two nodes in that phase (switchcap's states)
+  * the ground net (a GND part or a net named 0) is held at 0, the input (VIN's + pin) is driven, and each op-amp's
+    - input is a virtual ground held by its output at the voltage of its + input (switchcap's nodeV: return 0 or
+    the input, "&lt;output node&gt;"). The op-amp is always in negative feedback
+  * a phase whose switches join an op-amp's output to its own - input (a reset switch) holds that node at the
+    voltage of its + input: the node is ground (G), or the input when + goes to the input
+Tools &gt; Switched capacitor simulation (switchcap) runs the analyses the schematic's analysis parts ask for, in the
+background, and sends their results together (simulationDone):
+  * an SCAC part: switchcap's freqResp with its settings (output net, clock, sweep): an AC plot, which the
+    waveform viewer shows in dB on a log axis
+  * an SCTRAN part: switchcap's sim with its settings (clock, clock periods, nets) and the input waveform of VIN's
+    TRAN: a transient plot of the nets' voltages, one value per clock phase held through the phase (the voltages
+    of a switched capacitor circuit are steps)
+
+Settings: library (the name of the switchcap library in projects; default "switchcap").
+Plugin functions (rigeda.plugins.get("switchcap")):
+  circuit([sch][, kind])  switchcap's states, nodeV and {input=, output=, phases=, settings=, netNode=, wave=}, or
+                     nil and the problems. kind: "ac" (default: needs an SCAC) or "tran" (needs an SCTRAN).
+                     netNode[phase][net]: the node of a net in a phase; wave: VIN's TRAN text
+  analyse([sch])     runs the AC analysis: the results (as the ngspice plugin's: plots, plot(kind), Plot:get) or nil
+                     and the problems
+  transient([sch])   runs the transient analysis: the results (a "tran" plot) or nil and the problems
+  simulate([sch])    runs every analysis the schematic has (SCAC, SCTRAN): the results (one plot each), or nil
+                     and the problems
+  kinds([sch])       the analyses the schematic asks for: {"ac", "tran"}, one, or none
+  start([kind][, sch][, onDone])  runs in the background (rigeda.jobs: the window stays live, the status bar shows
+                     the progress, Tools &gt; Stop background jobs ends it) the analysis kind ("ac" or "tran"), or
+                     without kind every analysis the schematic has: the job, or nil and the problems.
+                     onDone(results) or onDone(nil, problems). Tools &gt; Switched capacitor simulation uses it
+  describe([sch][, kind])  the plain data of an analysis (core.lua's desc), or nil and the problems
+  waveform(text)     the function of time of a TRAN text (SPICE form or Lua expression), or nil and the problem
+The computing part is core.lua (no rigeda: it runs in the background thread too).
+  value(text)        a number from a value: 1p, 0.5p, 100f, 2e-12, 1meg</pre></div></div><div class="api"><code class="sig">switchcap.analyse(sch)</code><a class="src" href="https://github.com/rigeda/switchcap/blob/master/rigeda/plugin/init.lua#L415">rigeda/plugin/init.lua:415</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">analyse([sch])     runs the AC analysis: the results (as the ngspice plugin's: plots, plot(kind), Plot:get) or nil
+  and the problems</pre></div></div></div><div class="api"><code class="sig">switchcap.circuit(sch, kind)</code><a class="src" href="https://github.com/rigeda/switchcap/blob/master/rigeda/plugin/init.lua#L67">rigeda/plugin/init.lua:67</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">circuit([sch][, kind])  switchcap's states, nodeV and {input=, output=, phases=, settings=, netNode=, wave=}, or
+  nil and the problems. kind: "ac" (default: needs an SCAC) or "tran" (needs an SCTRAN).
+  netNode[phase][net]: the node of a net in a phase; wave: VIN's TRAN text</pre></div></div></div><div class="api"><code class="sig">switchcap.describe(sch, kind)</code><a class="src" href="https://github.com/rigeda/switchcap/blob/master/rigeda/plugin/init.lua#L327">rigeda/plugin/init.lua:327</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">The plain data of an analysis (core.lua's desc), or nil and the problems</pre></div></div></div><div class="api"><code class="sig">switchcap.init(rigeda, s)</code><a class="src" href="https://github.com/rigeda/switchcap/blob/master/rigeda/plugin/init.lua#L488">rigeda/plugin/init.lua:488</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">The plugin's start: rigeda calls it when the plugin loads, with its settings. Adds Tools &gt; Switched capacitor
+simulation</pre></div></div></div><div class="api"><code class="sig">switchcap.kinds(sch)</code><a class="src" href="https://github.com/rigeda/switchcap/blob/master/rigeda/plugin/init.lua#L340">rigeda/plugin/init.lua:340</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">The analyses the schematic asks for: "ac" for an SCAC part, "tran" for an SCTRAN part</pre></div></div></div><div class="api"><code class="sig">switchcap.simulate(sch)</code><a class="src" href="https://github.com/rigeda/switchcap/blob/master/rigeda/plugin/init.lua#L423">rigeda/plugin/init.lua:423</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">simulate([sch])    runs every analysis the schematic has (SCAC, SCTRAN): the results (one plot each), or nil
+  and the problems</pre></div></div></div><div class="api"><code class="sig">switchcap.start(kind, sch, onDone)</code><a class="src" href="https://github.com/rigeda/switchcap/blob/master/rigeda/plugin/init.lua#L441">rigeda/plugin/init.lua:441</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">start([kind][, sch][, onDone])  runs in the background (rigeda.jobs: the window stays live, the status bar shows
+  the progress, Tools &gt; Stop background jobs ends it) the analysis kind ("ac" or "tran"), or
+  without kind every analysis the schematic has: the job, or nil and the problems.
+  onDone(results) or onDone(nil, problems). Tools &gt; Switched capacitor simulation uses it</pre></div></div></div><div class="api"><code class="sig">switchcap.transient(sch)</code><a class="src" href="https://github.com/rigeda/switchcap/blob/master/rigeda/plugin/init.lua#L419">rigeda/plugin/init.lua:419</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">transient([sch])   runs the transient analysis: the results (a "tran" plot) or nil and the problems</pre></div></div></div><div class="api"><code class="sig">switchcap.value(text)</code><a class="src" href="https://github.com/rigeda/switchcap/blob/master/rigeda/plugin/core.lua#L30">rigeda/plugin/core.lua:30</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">core.value(text)                  a number from a value: 1p, 0.5p, 100f, 2e-12, 1meg</pre></div></div></div><div class="api"><code class="sig">switchcap.waveform(text)</code><a class="src" href="https://github.com/rigeda/switchcap/blob/master/rigeda/plugin/core.lua#L107">rigeda/plugin/core.lua:107</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">The function of time t (and n, the clock period, and fs) of a TRAN text, or nil and the problem. Empty: a 1 V step
+at t = 0. A value, SIN, PULSE, PWL, EXP, or a Lua expression of t with the math functions (sin, pi ...)</pre></div></div></div></span><br><br><h1> plugin waves: rigeda.plugins.get("waves")<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><span><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="apihead">Waveform viewer plugin (doc/Plan.md 20): plots of simulation results, scriptable from the Lua terminal.
+The plot itself is an object (plot.lua: traces, ranges, cursors, measurements, drawn on any DC by gnuplot through
+luagnuplot); the viewer window is one host of it. After every simulation (the ngspice plugin's simulationDone) the
+open viewers show the new results, and the first simulation opens one (setting autoOpen). Selecting a wire or a
+net label adds its net's signal to the viewer (setting followSelection).
+
+The viewer: the signals of the results on the left (tick to show; the plot kind to choose), the plot, and the
+readout of the cursors and the measurements. Mouse: click puts cursor 1, Shift+click cursor 2, drag zooms into an x
+range, the wheel zooms x around the mouse, double click shows everything.
+
+The API, rigeda.waves (also rigeda.plugins.get("waves")):
+  waves.results()                 the last simulation's results
+  waves.viewer()                  the viewer (opened when needed): {plot=, frame=, refresh(), close()}
+  waves.add(signal[, opts]), waves.remove(signal), waves.clear()   the viewer's traces (opts as plot:add)
+  waves.zoom(x1, x2[, y1, y2]), waves.autoscale(), waves.cursor(n, x)
+  waves.measure(signal, kind[, a, b[, level]])   a measurement shown in the viewer; returns its value now
+  waves.value(signal, kind[, a, b[, level]])     a value without adding it (kinds: plot.lua's measure)
+  waves.new([opts])               a plot object of one's own (waves.Plot is plot.lua)
+Settings: autoOpen (true), followSelection (true).</pre></div></div><div class="api"><code class="sig">waves.add(signal, opts)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/waves/init.lua#L344">plugins/waves/init.lua:344</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">waves.add(signal[, opts]), waves.remove(signal), waves.clear()   the viewer's traces (opts as plot:add)</pre></div></div></div><div class="api"><code class="sig">waves.autoscale()</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/waves/init.lua#L354">plugins/waves/init.lua:354</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">waves.zoom(x1, x2[, y1, y2]), waves.autoscale(), waves.cursor(n, x)</pre></div></div></div><div class="api"><code class="sig">waves.clear()</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/waves/init.lua#L352">plugins/waves/init.lua:352</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">waves.add(signal[, opts]), waves.remove(signal), waves.clear()   the viewer's traces (opts as plot:add)</pre></div></div></div><div class="api"><code class="sig">waves.cursor(n, x)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/waves/init.lua#L355">plugins/waves/init.lua:355</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">waves.zoom(x1, x2[, y1, y2]), waves.autoscale(), waves.cursor(n, x)</pre></div></div></div><div class="api"><code class="sig">waves.eng(v)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/waves/plot.lua#L351">plugins/waves/plot.lua:351</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">An engineering number: 1.5m, 500u, 2.2k</pre></div></div></div><div class="api"><code class="sig">waves.init(rigeda, s)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/waves/init.lua#L385">plugins/waves/init.lua:385</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">The plugin's start: rigeda calls it when the plugin loads, with its settings. Sets rigeda.waves and opens
+the viewer after each simulation (unless settings.autoOpen is false)</pre></div></div></div><div class="api"><code class="sig">waves.measure(signal, kind, a, b, level)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/waves/init.lua#L357">plugins/waves/init.lua:357</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">waves.measure(signal, kind[, a, b[, level]])   a measurement shown in the viewer; returns its value now</pre></div></div></div><div class="api"><code class="sig">waves.new(opts)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/waves/init.lua#L368">plugins/waves/init.lua:368</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">waves.new([opts])               a plot object of one's own (waves.Plot is plot.lua)</pre></div></div></div><div class="api"><code class="sig">waves.remove(signal)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/waves/init.lua#L351">plugins/waves/init.lua:351</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">waves.add(signal[, opts]), waves.remove(signal), waves.clear()   the viewer's traces (opts as plot:add)</pre></div></div></div><div class="api"><code class="sig">waves.results()</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/waves/init.lua#L328">plugins/waves/init.lua:328</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">waves.results()                 the last simulation's results</pre></div></div></div><div class="api"><code class="sig">waves.unload()</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/waves/init.lua#L377">plugins/waves/init.lua:377</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">The plugin's end (rigeda calls it when it is unloaded or reloaded): closes the viewer</pre></div></div></div><div class="api"><code class="sig">waves.value(signal, kind, a, b, level)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/waves/init.lua#L364">plugins/waves/init.lua:364</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">waves.value(signal, kind[, a, b[, level]])     a value without adding it (kinds: plot.lua's measure)</pre></div></div></div><div class="api"><code class="sig">waves.viewer()</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/waves/init.lua#L332">plugins/waves/init.lua:332</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">waves.viewer()                  the viewer (opened when needed): {plot=, frame=, refresh(), close()}</pre></div></div></div><div class="api"><code class="sig">waves.zoom(...)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/waves/init.lua#L353">plugins/waves/init.lua:353</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">waves.zoom(x1, x2[, y1, y2]), waves.autoscale(), waves.cursor(n, x)</pre></div></div></div></span><br><br><h1> plugin waves: rigeda.plugins.get("waves").Plot<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><span><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="apihead">The plot object of the waveform viewer (doc/Plan.md 20): its data, traces, axes, cursors and measurements, drawn on
+any wx DC by gnuplot (luagnuplot's gnuplot module: commands in, drawing commands out, rendered here). It knows no
+window: hosts (the viewer window, later a plot on the schematic) give it a DC and a size.
+
+  local plot = Plot.new{title=, xlog=, ylog=}
+  plot:setData(results)         the results of a simulation (the ngspice plugin's): the traces find their signals
+  plot:add(signal[, opts])      a trace: opts.plot (tran, ac, dc ...; default the last plot), opts.part for complex
+                                values (db (default), mag, phase, real, imag), opts.color ({r,g,b}), opts.label
+  plot:remove(signal), plot:clear(), plot:traces()
+  plot:zoom(x1, x2[, y1, y2]), plot:autoscale(), plot:ranges()   (x1, x2, y1, y2 in use)
+  plot:setCursor(n, x), plot:cursorValues(n)   the cursors (1 and 2) and each trace's value there
+  plot:valueAt(signal, x)       a trace's value at x (linear between points)
+  plot:measure(signal, kind[, a, b])   max, min, pp (peak to peak), avg, rms (over the x range shown, or a..b),
+                                at (the value at a), cross (the first x where it crosses the value a, rising or
+                                falling as b says), period and freq (from its crossings of a level: the 5th
+                                argument, else the average of the second half of the range, where a ringing
+                                signal has settled)
+  plot:addMeasure(signal, kind[, a, b])   a measurement the hosts show; plot:measurements()
+  plot:toPixel(x, y, w, h), plot:fromPixel(px, py, w, h)   between data and a w x h drawing
+  plot:script(w, h, theme)      the gnuplot commands (and the data blocks) of the plot
+  plot:draw(dc, w, h, theme)    draws it (wx; gnuplot): theme = {background=, text=, grid=, cursor=} {r,g,b} each</pre></div></div><div class="api"><code class="sig">waves.Plot.eng(v)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/waves/plot.lua#L351">plugins/waves/plot.lua:351</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">An engineering number: 1.5m, 500u, 2.2k</pre></div></div></div><div class="api"><code class="sig">waves.Plot.new(opts)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/plugins/waves/plot.lua#L32">plugins/waves/plot.lua:32</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">A new plot: opts = {title =, xlog =, ylog =} (all optional)</pre></div></div></div></span><br><br><hr>Back to <a title="API reference - Milind, 12/17/2026, 2:51:00 PM" href="https://rigeda.org/docs/API_reference.html">the API reference</a>.<br></div>
+</main>
+</div>
+
+<footer class="footer">
+<div class="wrap foot">
+<span class="grow">© 2026 Rigeda · MIT License</span>
+<a href="https://github.com/rigeda/rigeda">GitHub</a>
+<a href="https://github.com/rigeda/lua-gl">lua-gl</a>
+<a href="https://github.com/rigeda/switchcap">switchcap</a>
+<a href="https://github.com/rigeda/rigeda/issues">Report an issue</a>
+</div>
+</footer>
+
+<script>
+// Mark this page in the documentation list
+(function () {
+	var page = location.pathname.split("/").pop() || "Documentation.html";
+	var links = document.querySelectorAll(".docnav a");
+	for (var i = 0; i < links.length; i++) {
+		if (links[i].getAttribute("href") === page) { links[i].className = "here"; }
+	}
+})();
+</script>
+</body>
+</html>

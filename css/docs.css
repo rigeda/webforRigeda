@@ -38,3 +38,11 @@
 	.doc .dcTOC { float: none; width: auto; margin: 0 0 20px; }
 	.doctitle { font-size: 32px; }
 }
+
+/* the API reference (made by rigeda's tools/apidoc.lua) */
+.doc pre.apihead { background: #FFFFFF; color: var(--ink); border: 1px solid var(--card-line); font-size: 13px; white-space: pre-wrap; }
+.doc .api { padding: 10px 0 12px; border-bottom: 1px solid var(--card-line); }
+.doc .api code.sig { background: none; padding: 0; font-weight: 500; font-size: 15px; color: var(--navy); }
+.doc .api a.src { float: right; font-size: 12px; color: var(--muted); text-decoration: none; margin-left: 12px; }
+.doc .api a.src:hover { color: var(--link); }
+.doc .api pre.desc { background: none; color: var(--ink); padding: 4px 0 0 18px; margin: 0; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.55; white-space: pre-wrap; border-radius: 0; }

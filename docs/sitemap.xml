@@ -19,6 +19,9 @@
 <loc>https://rigeda.org/docs/API_reference.html</loc>
 </url>
 <url>
+<loc>https://rigeda.org/docs/Add_a_simulator.html</loc>
+</url>
+<url>
 <loc>https://rigeda.org/docs/Components_and_libraries.html</loc>
 </url>
 <url>
@@ -44,5 +47,8 @@
 </url>
 <url>
 <loc>https://rigeda.org/docs/Writing_plugins.html</loc>
+</url>
+<url>
+<loc>https://rigeda.org/docs/Your_first_plugin.html</loc>
 </url>
 </urlset>

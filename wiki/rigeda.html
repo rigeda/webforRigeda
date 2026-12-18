@@ -6841,10 +6841,10 @@ onclick=&quot;
 	'$2'!='$'+'2'?'$2':tip;
 }}&gt;&gt;</pre>
 </div>
-<div title="Getting started" creator="Milind" modifier="Milind" created="202612172043" modified="202612172252" tags="Published rigeda excludeWikiWords" changecount="4">
+<div title="Getting started" creator="Milind" modifier="Milind" created="202612172043" modified="202612180223" tags="Published rigeda excludeWikiWords" changecount="6">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
-Install rigeda, start it, and make your first project.
+Install rigeda, start it, make your first project, and the tutorials.
 
 ! Run rigeda
 # Install Lua 5.3 with wxLua, LuaTerminal, LuaLogging, lfs, tableUtils, submodsearcher and lua-gl on the package path (folders beside this one). For background simulations add Lanes ({{{lanes.lua}}} and {{{lanes_core}}}).
@@ -6879,11 +6879,19 @@ The application's libraries (basic and sheets, and the ones you add to them) are
 # With a project open, choose &quot;the application's libraries&quot;. (Without a project it goes there anyway.)
 # To take it out again: right click it &gt; Remove from the application's libraries. Its folder stays.
 
+! Tutorials
+Two step-by-step tutorials write a plugin and explain its code as they go, then show how to try it:
+
+* [[Your first plugin|Your first plugin]]: ''bom'', a bill of materials of the schematic. A menu item, the parts and their properties, a CSV file, settings, events and the plugin's own functions. Nothing to install.
+* [[Add a simulator|Add a simulator]]: ''xyce'' runs the Xyce simulator in the background and shows its waveforms, with the netlister and ngspice plugins doing much of the work.
+
+Their plugins are in {{{doc/tutorials/bom}}} and {{{doc/tutorials/xyce}}}, and the tests run them.
+
 ----
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="User guide" creator="Milind" modifier="Milind" created="202612172043" modified="202612172252" tags="Published rigeda excludeWikiWords" changecount="4">
+<div title="User guide" creator="Milind" modifier="Milind" created="202612172043" modified="202612180223" tags="Published rigeda excludeWikiWords" changecount="5">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 Placing parts, wiring, net names, buses and arrays, properties, saving and printing, the log.
@@ -7002,7 +7010,7 @@ Edit &gt; Preferences:
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="Components and libraries" creator="Milind" modifier="Milind" created="202612172043" modified="202612172252" tags="Published rigeda excludeWikiWords" changecount="4">
+<div title="Components and libraries" creator="Milind" modifier="Milind" created="202612172043" modified="202612180223" tags="Published rigeda excludeWikiWords" changecount="5">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 Parts, blocks and top level schematics, and what a library's code does.
@@ -7095,7 +7103,7 @@ Every part has a blocking rectangle over its body (View &gt; Show blocking recta
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="Simulation" creator="Milind" modifier="Milind" created="202612172043" modified="202612172252" tags="Published rigeda excludeWikiWords" changecount="4">
+<div title="Simulation" creator="Milind" modifier="Milind" created="202612172043" modified="202612180223" tags="Published rigeda excludeWikiWords" changecount="5">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 ngspice in the background, the waveform viewer, and switched capacitor circuits.
@@ -7136,17 +7144,19 @@ The switchcap plugin and library ([[rigeda/switchcap|https://github.com/rigeda/s
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="Writing plugins" creator="Milind" modifier="Milind" created="202612172043" modified="202612172252" tags="Published rigeda excludeWikiWords" changecount="4">
+<div title="Writing plugins" creator="Milind" modifier="Milind" created="202612172043" modified="202612180223" tags="Published rigeda excludeWikiWords" changecount="5">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 The plugin manager, the plugins rigeda ships, and long work in the background.
 
 ! Plugins
+To write one, start with the [[tutorials|Getting started]].
+
 !! Add, change or reload a plugin
 
 # Open Plugins &gt; Plugin manager (also on the right bar).
-# ''Add'' a plugin folder, or select a plugin to see its details.
-# ''Enable/Disable'', ''Up/Down'' (the load order), ''Remove''.
+# ''Add'' a plugin folder (it asks for the plugin's name; the folder's name is offered), or select a plugin to see its details.
+# ''Enable/Disable'', ''Up/Down'' (the load order), ''Remove'', ''Rename'' (the name {{{rigeda.plugins.get(name)}}} finds it by; a loaded plugin loads again under it).
 # ''Settings'': edit them and apply; the plugin reloads with them.
 # ''Reload'' reads a plugin's code again after you change it (the plugins that need it reload too). From the Lua terminal: {{{rigeda.plugins.reload(name)}}}.
 
@@ -7188,7 +7198,7 @@ local job = rigeda.jobs.start{
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="The Lua API" creator="Milind" modifier="Milind" created="202612172043" modified="202612172252" tags="Published rigeda excludeWikiWords" changecount="4">
+<div title="The Lua API" creator="Milind" modifier="Milind" created="202612172043" modified="202612180223" tags="Published rigeda excludeWikiWords" changecount="5">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 Projects, schematics, instances and nets, from plugins or the Lua terminal.
@@ -7217,7 +7227,7 @@ rigeda.Instance.hello = function(inst) return &quot;I am &quot;..inst.ref end   
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="Connecting an AI" creator="Milind" modifier="Milind" created="202612172043" modified="202612172252" tags="Published rigeda excludeWikiWords" changecount="4">
+<div title="Connecting an AI" creator="Milind" modifier="Milind" created="202612172043" modified="202612180223" tags="Published rigeda excludeWikiWords" changecount="5">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 The MCP server: connect Claude Code, the tools and the admin token.
@@ -7234,7 +7244,7 @@ Tools &gt; MCP server also has a Start/Stop button and the list of calls. A simu
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="Tests and layout" creator="Milind" modifier="Milind" created="202612172043" modified="202612172252" tags="Published rigeda excludeWikiWords" changecount="4">
+<div title="Tests and layout" creator="Milind" modifier="Milind" created="202612172043" modified="202612180223" tags="Published rigeda excludeWikiWords" changecount="5">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 The automatic tests, how to run and add them, and where things are in the repository.
@@ -7243,7 +7253,7 @@ The automatic tests, how to run and add them, and where things are in the reposi
 !! Where they are
 
 |!File|!What it is|
-|{{{test/run.lua}}}|all the automatic tests: 63 groups, about 1180 checks, headless (no window)|
+|{{{test/run.lua}}}|all the automatic tests: 64 groups, about 1230 checks, headless (no window)|
 |{{{test/checkglobals.lua}}}|finds globals in the modules that would be nil when they run|
 |{{{test/libs/basic}}}|the small library the tests use (made by {{{test/makelib.lua}}})|
 |{{{test/projects/RLC}}}|a project to open by hand: a series RLC circuit with a step input|
@@ -7254,7 +7264,7 @@ The switchcap plugin has its own tests in its repository ({{{switchcap/rigeda/te
 !! Run them
 
 # Open a terminal in the {{{test}}} folder.
-# Run {{{lua run.lua}}}. It takes about 10 seconds. Each group prints its name ({{{== netlister: hierarchy}}}); a check that fails prints {{{FAIL [group] what was checked (got ..., expected ...)}}} and the line in {{{run.lua}}}. The last line is the count: {{{1184 passed, 0 failed}}}.
+# Run {{{lua run.lua}}}. It takes about 10 seconds. Each group prints its name ({{{== netlister: hierarchy}}}); a check that fails prints {{{FAIL [group] what was checked (got ..., expected ...)}}} and the line in {{{run.lua}}}. The last line is the count: {{{1228 passed, 0 failed}}}.
 # Run {{{lua checkglobals.lua}}}: it should print {{{0 problem(s)}}}. (It uses the {{{luac}}} next to {{{lua}}}; give another as its argument.)
 # Go back to the rigeda folder and run {{{luacheck src plugins tools test}}}: it should print {{{0 warnings / 0 errors}}}.
 
@@ -7293,6 +7303,7 @@ tools/                   makebasic.lua, makesheets.lua, symbols.lua (drawings fr
 test/                    tests, the test library, test projects (test/projects/RLC)
 doc/Plan.md              the plan
 doc/Tasks.md             the task stack (what is next)
+doc/tutorials/           the tutorials and their plugins (bom, xyce)
 }}}
 
 ! License
@@ -7302,10 +7313,12 @@ MIT (see {{{LICENSE}}}). lua-gl, which rigeda is built on, is MIT too.
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="Documentation" creator="Milind" modifier="Milind" created="202612172043" modified="202612172252" tags="Published rigeda excludeWikiWords" changecount="4">
+<div title="Documentation" creator="Milind" modifier="Milind" created="202612172043" modified="202612180223" tags="Published rigeda excludeWikiWords" changecount="5">
 <pre>rigeda's documentation, a page per subject:
 
-* [[Getting started]]: Install rigeda, start it, and make your first project.
+* [[Getting started]]: Install rigeda, start it, make your first project, and the tutorials.
+* [[Your first plugin]]: Tutorial: a bill of materials plugin, step by step, and how to try it.
+* [[Add a simulator]]: Tutorial: a plugin that runs Xyce in the background and shows its waveforms.
 * [[User guide]]: Placing parts, wiring, net names, buses and arrays, properties, saving and printing, the log.
 * [[Components and libraries]]: Parts, blocks and top level schematics, and what a library's code does.
 * [[Simulation]]: ngspice in the background, the waveform viewer, and switched capacitor circuits.
@@ -8248,6 +8261,634 @@ The events rigeda and its plugins send. Listen with rigeda.events.subscribe(name
 
 ----
 Back to [[the API reference|API reference]].
+</pre>
+</div>
+<div title="Your first plugin" creator="Milind" modifier="Milind" created="202612180223" modified="202612180224" tags="Published rigeda excludeWikiWords" changecount="2">
+<pre>&lt;&lt;showtoc&gt;&gt;
+
+Tutorial: a bill of materials plugin, step by step, and how to try it.
+
+This tutorial writes a small plugin step by step: ''bom'' makes a bill of materials of the open schematic. It lists the parts, one line for each component and value, counts them, and writes the list to a CSV file you can open in a spreadsheet. It also shows the number of parts in the status bar.
+
+You need rigeda running and a schematic with a few parts (see [[Getting started|Getting started]]). The plugin is about 110 lines of Lua, and you can copy the whole of it at the end. It is also in rigeda's folder: {{{doc/tutorials/bom/init.lua}}}.
+
+! 1. A plugin is a folder
+
+Make a folder for your plugins, anywhere you like, for example {{{&lt;home&gt;/rigeda-plugins}}}. In it make the folder {{{bom}}} and in that the file {{{init.lua}}}. rigeda runs {{{init.lua}}} when it loads the plugin.
+
+! 2. The plugin's table
+
+{{{init.lua}}} returns a table. rigeda reads a few keys of it, and everything else in it is the plugin's own API:
+
+{{{
+local name = ...		-- the name the plugin manager gave this plugin
+
+local P = {
+	_VERSION = &quot;1.0&quot;,
+	_DESCRIPTION = &quot;BOM: the parts of the schematic, counted by value&quot;,
+	requires = {},
+}
+}}}
+
+* {{{...}}} is what rigeda passes to the file: the plugin's name (and its folder). The name is how other code finds the plugin, and it marks what the plugin adds, so rigeda can take it away again when the plugin is reloaded.
+* {{{_VERSION}}} and {{{_DESCRIPTION}}} are shown in the plugin manager.
+* {{{requires}}} lists the plugins that must load before this one. bom needs none.
+
+Two variables keep what {{{init}}} is given (step 6):
+
+{{{
+local R			-- rigeda, given to init
+local settings	-- this plugin's settings, given to init
+}}}
+
+! 3. Read a part's value
+
+Each part on a schematic is an ''instance''. {{{inst:getProperty(name)}}} gives a property that was set on the part. If it was never set, the part has its component's default, which {{{inst:propertyDefs()}}} lists:
+
+{{{
+-- The value of a part: its own, else the default its component gives
+local function valueOf(inst,prop)
+	local v = inst:getProperty(prop)
+	if v == nil then
+		for _,def in ipairs(inst:propertyDefs()) do
+			if def.name == prop then v = def.default end
+		end
+	end
+	return v and tostring(v) or &quot;&quot;
+end
+}}}
+
+! 4. Make the list
+
+{{{R.schematic()}}} is the open schematic and {{{sch:instances()}}} its instances. Each instance has its reference ({{{inst.ref}}}, such as R1) and its component's name ({{{inst.comp}}}, such as R). Ground symbols and SPICE directives have references that start with {{{#}}}: they are not parts, so the list leaves them out.
+
+The lines are kept in {{{lines}}} (for their order) and in {{{byKey}}} (to find the line of a component and value):
+
+{{{
+-- The lines of the bill of materials: one for each component and value
+function P.list(sch)
+	sch = sch or R.schematic()
+	if not sch then return nil,&quot;No schematic is open&quot; end
+	local lines,byKey = {},{}
+	for _,inst in ipairs(sch:instances()) do
+		local ref = inst.ref or &quot;&quot;
+		if ref ~= &quot;&quot; and ref:sub(1,1) ~= &quot;#&quot; then		-- #GND1 and #SPICE1 are not parts
+			local value = valueOf(inst,settings.property or &quot;VALUE&quot;)
+			local key = inst.comp..&quot;|&quot;..value
+			local line = byKey[key]
+			if not line then
+				line = {comp = inst.comp,value = value,count = 0,refs = {}}
+				byKey[key] = line
+				lines[#lines + 1] = line
+			end
+			line.count = line.count + 1
+			line.refs[#line.refs + 1] = ref
+		end
+	end
+	table.sort(lines,function(a,b)
+		if a.comp ~= b.comp then return a.comp &lt; b.comp end
+		return a.value &lt; b.value
+	end)
+	return lines
+end
+}}}
+
+{{{P.list}}} is in the plugin's table, so it is part of the plugin's API: the Lua terminal and other plugins can call it (Try it out, step 5). When something goes wrong it returns {{{nil}}} and the reason, as rigeda's own functions do.
+
+! 5. Write the CSV file
+
+A value such as {{{2k, 1%}}} has a comma, so in a CSV file it goes in quotes:
+
+{{{
+-- A CSV field: in quotes when it has a comma or a quote
+local function csv(s)
+	s = tostring(s)
+	if s:find('[,&quot;]') then
+		return '&quot;'..s:gsub('&quot;','&quot;&quot;')..'&quot;'
+	end
+	return s
+end
+}}}
+
+The file goes beside the schematic: {{{sch.component.folder}}} is the schematic's folder and {{{sch.component.name}}} its name. {{{R.files}}} has the file functions ({{{join}}}, {{{writeFile}}}, {{{readFile}}} ...):
+
+{{{
+-- Write the bill of materials as a CSV file
+function P.write(sch,file)
+	sch = sch or R.schematic()
+	local lines,msg = P.list(sch)
+	if not lines then return nil,msg end
+	file = file or R.files.join(sch.component.folder,settings.file or (sch.component.name..&quot;.bom.csv&quot;))
+	local out = {&quot;Component,Value,Count,References&quot;}
+	for _,l in ipairs(lines) do
+		out[#out + 1] = csv(l.comp)..&quot;,&quot;..csv(l.value)..&quot;,&quot;..l.count..&quot;,&quot;..csv(table.concat(l.refs,&quot; &quot;))
+	end
+	local ok,err = R.files.writeFile(file,table.concat(out,&quot;\n&quot;)..&quot;\n&quot;)
+	if not ok then return nil,err end
+	return file
+end
+}}}
+
+! 6. init: a menu item
+
+rigeda calls {{{P.init(rigeda, settings)}}} when the plugin loads. Here the plugin adds what the user sees. {{{R.gui.addMenu(menu, label, action)}}} adds a menu item. {{{print}}} goes to the log panel under the drawing, and {{{R.report(level, text)}}} shows a message there and in the status bar:
+
+{{{
+-- The plugin's start: rigeda calls it when the plugin loads, with its settings
+function P.init(rigeda,s)
+	R = rigeda
+	settings = s or {}
+
+	-- Tools &gt; Bill of materials: write the file and list the lines in the log
+	R.gui.addMenu(&quot;&amp;Tools&quot;,&quot;Bill of materials&quot;,function()
+		local file,msg = P.write()
+		if not file then
+			R.report(&quot;warning&quot;,msg)
+			return
+		end
+		for _,l in ipairs(P.list()) do
+			print(l.count..&quot; x &quot;..l.comp..&quot; &quot;..l.value..&quot;: &quot;..table.concat(l.refs,&quot; &quot;))
+		end
+		R.report(&quot;info&quot;,&quot;Bill of materials written to &quot;..file)
+	end)
+}}}
+
+! 7. init: listen to events
+
+rigeda sends ''events'' when things happen: a part was placed, a part was deleted, a schematic was opened ... {{{R.events.subscribe(event, function, owner)}}} calls the function each time. The owner is the plugin's name, so that rigeda can unsubscribe it when the plugin is reloaded. {{{placed}}} and {{{deleted}}} give the schematic (and the instance), and {{{R.gui.message}}} writes in the status bar:
+
+{{{
+	-- The status bar counts the parts when one is placed or deleted (the events give the schematic)
+	local function count(sch)
+		local n = 0
+		for _,l in ipairs(P.list(sch) or {}) do n = n + l.count end
+		R.gui.message(&quot;Parts: &quot;..n)
+	end
+	R.events.subscribe(&quot;placed&quot;,count,name)
+	R.events.subscribe(&quot;deleted&quot;,count,name)
+end
+
+return P
+}}}
+
+{{{help(&quot;events&quot;)}}} in the Lua terminal lists every event and what it gives.
+
+! Try it out
+
+# ''Add it.'' Plugins &gt; Plugin manager &gt; ''Add...'', choose the {{{bom}}} folder, and keep the name {{{bom}}}. It is listed as &quot;not loaded&quot;: select it and click ''Load now''. (At the next start it loads by itself.)
+# ''Use it.'' Open a schematic and click Tools &gt; Bill of materials. The lines show in the log panel, such as {{{2 x R 1k: R1 R2}}}, and the file {{{&lt;schematic&gt;.bom.csv}}} is beside the schematic.
+# ''See the events.'' Place a part, or delete one: the status bar shows {{{Parts: &lt;n&gt;}}}.
+# ''Change its settings.'' In the plugin manager select bom &gt; ''Settings...'' and type &lt;html&gt;&lt;code&gt;{file = &quot;parts.csv&quot;}&lt;/code&gt;&lt;/html&gt;. The plugin reloads with them; Bill of materials now writes {{{parts.csv}}}. To count another property than VALUE: &lt;html&gt;&lt;code&gt;{property = &quot;PART&quot;}&lt;/code&gt;&lt;/html&gt;.
+# ''Call it from the Lua terminal:''&lt;html&gt;&lt;pre&gt;bom = rigeda.plugins.get(&quot;bom&quot;)&amp;#10;for _, l in ipairs(bom.list()) do print(l.count, l.comp, l.value) end&amp;#10;help(bom)&lt;/pre&gt;&lt;/html&gt; {{{help(bom)}}} lists the plugin's functions with the comments above them.
+# ''Change the code.'' Edit {{{init.lua}}}, for example the {{{print}}} line, save it and click ''Reload'' in the plugin manager. The plugin's menu item and events are taken away and added again from the new code; no restart.
+
+If the plugin has an error, the plugin manager shows it in red with the message, and the log panel has the details.
+
+! Next
+
+* [[Add a simulator|Add a simulator]]: a larger plugin that runs Xyce and shows its waveforms.
+* The plugins that come with rigeda are in its {{{plugins}}} folder; {{{plugins/instances/init.lua}}} is a small one.
+* [[The Lua API|The Lua API]], and in the Lua terminal {{{help()}}} and {{{find(&quot;text&quot;)}}}.
+
+! The whole plugin
+
+{{{
+-- bom plugin: a bill of materials of the open schematic, the plugin of the tutorial &quot;Your first plugin&quot;
+-- (doc/tutorials/bom.md).
+--
+-- Settings: property = the property that is the value (default &quot;VALUE&quot;); file = the CSV file's name, in the
+-- schematic's folder (default &quot;&lt;schematic&gt;.bom.csv&quot;).
+--
+-- Plugin functions (rigeda.plugins.get(&quot;bom&quot;)):
+--   list([sch])           the lines of the bill: {{comp=, value=, count=, refs = {...}}, ...}, or nil and why
+--   write([sch[, file]])  writes the bill as a CSV file: the file, or nil and why
+local name = ...		-- the name the plugin manager gave this plugin
+
+local P = {
+	_VERSION = &quot;1.0&quot;,
+	_DESCRIPTION = &quot;BOM: the parts of the schematic, counted by value&quot;,
+	requires = {},
+}
+
+local R			-- rigeda, given to init
+local settings	-- this plugin's settings, given to init
+
+-- The value of a part: its own, else the default its component gives
+local function valueOf(inst,prop)
+	local v = inst:getProperty(prop)
+	if v == nil then
+		for _,def in ipairs(inst:propertyDefs()) do
+			if def.name == prop then v = def.default end
+		end
+	end
+	return v and tostring(v) or &quot;&quot;
+end
+
+-- The lines of the bill of materials: one for each component and value
+function P.list(sch)
+	sch = sch or R.schematic()
+	if not sch then return nil,&quot;No schematic is open&quot; end
+	local lines,byKey = {},{}
+	for _,inst in ipairs(sch:instances()) do
+		local ref = inst.ref or &quot;&quot;
+		if ref ~= &quot;&quot; and ref:sub(1,1) ~= &quot;#&quot; then		-- #GND1 and #SPICE1 are not parts
+			local value = valueOf(inst,settings.property or &quot;VALUE&quot;)
+			local key = inst.comp..&quot;|&quot;..value
+			local line = byKey[key]
+			if not line then
+				line = {comp = inst.comp,value = value,count = 0,refs = {}}
+				byKey[key] = line
+				lines[#lines + 1] = line
+			end
+			line.count = line.count + 1
+			line.refs[#line.refs + 1] = ref
+		end
+	end
+	table.sort(lines,function(a,b)
+		if a.comp ~= b.comp then return a.comp &lt; b.comp end
+		return a.value &lt; b.value
+	end)
+	return lines
+end
+
+-- A CSV field: in quotes when it has a comma or a quote
+local function csv(s)
+	s = tostring(s)
+	if s:find('[,&quot;]') then
+		return '&quot;'..s:gsub('&quot;','&quot;&quot;')..'&quot;'
+	end
+	return s
+end
+
+-- Write the bill of materials as a CSV file
+function P.write(sch,file)
+	sch = sch or R.schematic()
+	local lines,msg = P.list(sch)
+	if not lines then return nil,msg end
+	file = file or R.files.join(sch.component.folder,settings.file or (sch.component.name..&quot;.bom.csv&quot;))
+	local out = {&quot;Component,Value,Count,References&quot;}
+	for _,l in ipairs(lines) do
+		out[#out + 1] = csv(l.comp)..&quot;,&quot;..csv(l.value)..&quot;,&quot;..l.count..&quot;,&quot;..csv(table.concat(l.refs,&quot; &quot;))
+	end
+	local ok,err = R.files.writeFile(file,table.concat(out,&quot;\n&quot;)..&quot;\n&quot;)
+	if not ok then return nil,err end
+	return file
+end
+
+-- The plugin's start: rigeda calls it when the plugin loads, with its settings
+function P.init(rigeda,s)
+	R = rigeda
+	settings = s or {}
+
+	-- Tools &gt; Bill of materials: write the file and list the lines in the log
+	R.gui.addMenu(&quot;&amp;Tools&quot;,&quot;Bill of materials&quot;,function()
+		local file,msg = P.write()
+		if not file then
+			R.report(&quot;warning&quot;,msg)
+			return
+		end
+		for _,l in ipairs(P.list()) do
+			print(l.count..&quot; x &quot;..l.comp..&quot; &quot;..l.value..&quot;: &quot;..table.concat(l.refs,&quot; &quot;))
+		end
+		R.report(&quot;info&quot;,&quot;Bill of materials written to &quot;..file)
+	end)
+
+	-- The status bar counts the parts when one is placed or deleted (the events give the schematic)
+	local function count(sch)
+		local n = 0
+		for _,l in ipairs(P.list(sch) or {}) do n = n + l.count end
+		R.gui.message(&quot;Parts: &quot;..n)
+	end
+	R.events.subscribe(&quot;placed&quot;,count,name)
+	R.events.subscribe(&quot;deleted&quot;,count,name)
+end
+
+return P
+}}}
+
+----
+Made from [[doc/tutorials/bom.md|https://github.com/rigeda/rigeda/blob/master/doc/tutorials/bom.md]] in rigeda. Back to [[the documentation|Documentation]].
+</pre>
+</div>
+<div title="Add a simulator" creator="Milind" modifier="Milind" created="202612180223" modified="202612180223" tags="Published rigeda excludeWikiWords" changecount="1">
+<pre>&lt;&lt;showtoc&gt;&gt;
+
+Tutorial: a plugin that runs Xyce in the background and shows its waveforms.
+
+This tutorial adds a simulator to rigeda: ''xyce'' runs [[Xyce|https://xyce.sandia.gov]], the open source circuit simulator from Sandia National Laboratories, on the open schematic and shows its waveforms in the waveform viewer. It is the second tutorial; [[Your first plugin|Your first plugin]] explains the parts of a plugin (its folder, its table, init, menus and events), so start there if you have not written a plugin yet.
+
+A simulator plugin does four things:
+
+# writes the schematic's netlist;
+# runs the simulator in the background, so the window stays live;
+# reads the simulator's results;
+# sends the event {{{simulationDone}}}, which the waveform viewer listens to.
+
+Other plugins already do much of this work, and the plugin uses them:
+
+* the ''netlister'' plugin writes the netlist ({{{netlist(sch, mode)}}});
+* the ''ngspice'' plugin reads raw files ({{{readRaw(text)}}}). Xyce writes its results in the same raw file format as ngspice (with its option {{{-r}}}), so the reader needs no change;
+* ''rigeda.jobs'' runs a program in the background;
+* the ''waves'' plugin shows whatever comes with {{{simulationDone}}}.
+
+So the plugin is about 120 lines. It is in rigeda's folder, {{{doc/tutorials/xyce/init.lua}}}, and the whole of it is at the end.
+
+! Before you start: install Xyce
+
+Download Xyce from [[xyce.sandia.gov|https://xyce.sandia.gov/downloads/]] (the serial version is enough) and install it. Note the folder it goes to: the plugin needs the program, {{{Xyce.exe}}} on Windows, in the {{{bin}}} folder of the installation.
+
+! 1. The plugin's table
+
+As in the first tutorial, the folder {{{xyce}}} has {{{init.lua}}}, which returns the plugin's table. This time {{{requires}}} names two plugins: rigeda loads them first, and does not load xyce if they are missing.
+
+{{{
+local P = {
+	_VERSION = &quot;1.0&quot;,
+	_DESCRIPTION = &quot;Xyce: simulate the schematic with Xyce&quot;,
+	requires = {&quot;netlister&quot;,&quot;ngspice&quot;},		-- the netlist, and the raw file reader
+}
+}}}
+
+! 2. Find Xyce
+
+The setting {{{xyce}}} is the program, or the folder it is in. Without it the plugin runs {{{Xyce}}} and the system finds it on the PATH:
+
+{{{
+-- The Xyce program: the setting (the program or its folder), else Xyce on the PATH
+function P.program()
+	local p = settings.xyce
+	if type(p) ~= &quot;string&quot; or p == &quot;&quot; then
+		return &quot;Xyce&quot;
+	end
+	for _,f in ipairs{p,R.files.join(p,&quot;Xyce.exe&quot;),R.files.join(p,&quot;bin/Xyce.exe&quot;),R.files.join(p,&quot;Xyce&quot;),
+		R.files.join(p,&quot;bin/Xyce&quot;)} do
+		if R.files.isFile(f) then return f end
+	end
+	return p
+end
+}}}
+
+! 3. Write the netlist and the command
+
+{{{R.plugins.get(&quot;netlister&quot;)}}} is the netlister plugin's table, and its {{{netlist}}} gives the text of the schematic's netlist and the problems it found (unconnected pins, missing values ...). The analysis ({{{.tran}}}, {{{.ac}}}, {{{.dc}}} ...) comes from a SPICE directive part on the schematic, as for ngspice.
+
+The files go to the folder {{{sim}}} beside the schematic. The command line runs Xyce with three options: {{{-r}}} writes the results to a raw file, {{{-a}}} writes that file as text (you can open it in an editor), and {{{-l}}} writes Xyce's messages to a log file.
+
+{{{
+-- Write the netlist and make the command line: {sch=, deck=, raw=, log=, command=, problems=}, or nil and problems
+local function prepare(sch)
+	sch = sch or R.schematic()
+	if not sch then return nil,{&quot;No schematic is open&quot;} end
+	local text,problems = R.plugins.get(&quot;netlister&quot;).netlist(sch,&quot;ngspice&quot;)
+	if not text then return nil,problems end
+	local base = R.files.join(sch.component.folder,&quot;sim&quot;,sch.component.name..&quot;.xyce&quot;)
+	R.files.mkdirs(R.files.join(sch.component.folder,&quot;sim&quot;))
+	local run = {sch = sch,deck = base..&quot;.cir&quot;,raw = base..&quot;.raw&quot;,log = base..&quot;.log&quot;,problems = problems}
+	local ok,err = R.files.writeFile(run.deck,text)
+	if not ok then return nil,{err} end
+	os.remove(run.raw)
+	os.remove(run.log)
+	-- Xyce &lt;deck&gt; -r &lt;raw file&gt; -a (the raw file as text) -l &lt;log file&gt;
+	run.command = string.format('&quot;%s&quot; -r &quot;%s&quot; -a -l &quot;%s&quot; &quot;%s&quot;',P.program(),run.raw,run.log,run.deck)
+	return run
+end
+}}}
+
+{{{prepare}}} is {{{local}}}: it is used only inside the plugin and is not part of its API.
+
+! 4. Read the results
+
+When Xyce ends, {{{finish}}} reads its log for errors and its raw file for the results. The ngspice plugin's {{{readRaw}}} turns the raw file into plots: one for each analysis, with its signals. {{{results:plot(kind)}}} finds a plot of a kind, the same as in the ngspice plugin's results, so the waveform viewer can use either.
+
+Then {{{R.events.emit(&quot;simulationDone&quot;, sch, results)}}} tells every plugin that listens: the waveform viewer shows the plots, and your own plugin could check the results too.
+
+{{{
+-- The results of a run: Xyce's errors from its log and the plots from its raw file. Sends simulationDone
+local function finish(run)
+	local res = {deck = run.deck,raw = run.raw,log = run.log,problems = {},plots = {}}
+	for _,p in ipairs(run.problems or {}) do res.problems[#res.problems + 1] = &quot;netlist: &quot;..p end
+	for line in (R.files.readFile(run.log) or &quot;&quot;):gmatch(&quot;[^\r\n]+&quot;) do
+		local l = line:lower()
+		if l:match(&quot;^%s*netlist error&quot;) or l:match(&quot;^%s*error&quot;) or l:match(&quot;^%s*user fatal&quot;) or l:match(&quot;^%s*fatal&quot;) then
+			res.problems[#res.problems + 1] = &quot;Xyce: &quot;..line
+		end
+	end
+	local raw = R.files.readFile(run.raw)
+	if not raw or raw == &quot;&quot; then
+		res.problems[#res.problems + 1] = &quot;Xyce wrote no results (see &quot;..run.log..&quot;)&quot;
+		return nil,res.problems
+	end
+	res.plots = R.plugins.get(&quot;ngspice&quot;).readRaw(raw)
+	-- results:plot([kind]): the last plot, or the last of a kind (&quot;tran&quot;, &quot;ac&quot;, &quot;dc&quot; ...)
+	function res:plot(kind)
+		for i = #self.plots,1,-1 do
+			if not kind or self.plots[i].kind == kind then return self.plots[i] end
+		end
+	end
+	P.last = res
+	R.events.emit(&quot;simulationDone&quot;,run.sch,res)
+	return res
+end
+}}}
+
+! 5. Run it in the background
+
+A simulation can take a while. {{{R.jobs.process}}} runs a program without waiting for it: the window stays live, the status bar shows the job, and Tools &gt; Stop background jobs stops it. The job follows the log file as Xyce writes it, so Xyce's messages show in the log panel while it runs. When the program ends, {{{onDone}}} is called.
+
+{{{start}}} gives the results to its own {{{onDone}}} too, so other code (a plugin, the Lua terminal, a test) can run a simulation and use the results:
+
+{{{
+-- Run a simulation in the background (the window stays live; Tools &gt; Stop background jobs stops it)
+function P.start(sch,onDone)
+	onDone = onDone or function() end
+	local run,problems = prepare(sch)
+	if not run then
+		onDone(nil,problems)
+		return nil,problems
+	end
+	local job,msg = R.jobs.process{name = &quot;Xyce&quot;,key = &quot;xyce&quot;,command = run.command,output = run.log,
+		onDone = function(job)
+			if job.state == &quot;stopped&quot; then
+				onDone(nil,{&quot;The simulation was stopped&quot;})
+			else
+				onDone(finish(run))
+			end
+		end}
+	if not job then
+		onDone(nil,{msg})
+		return nil,{msg}
+	end
+	return job
+end
+}}}
+
+! 6. init: the menu item
+
+The menu item Tools &gt; Simulate (Xyce), with the key Shift+F9, starts a simulation and reports the problems:
+
+{{{
+-- The plugin's start: rigeda calls it when the plugin loads, with its settings. Adds Tools &gt; Simulate (Xyce)
+function P.init(rigeda,s)
+	R = rigeda
+	settings = s or {}
+	R.gui.addMenu(&quot;&amp;Tools&quot;,&quot;Simulate (&amp;Xyce)&quot;,function()
+		P.start(nil,function(res,problems)
+			problems = res and res.problems or problems
+			for _,p in ipairs(problems) do R.report(&quot;warning&quot;,p) end
+			if res then
+				R.report(&quot;info&quot;,&quot;Xyce: &quot;..#res.plots..&quot; plots, &quot;..#problems..&quot; problems&quot;)
+			end
+		end)
+	end,&quot;Shift+F9&quot;)
+end
+
+return P
+}}}
+
+! Try it out
+
+# ''Add it.'' Plugins &gt; Plugin manager &gt; ''Add...'', choose the folder {{{doc/tutorials/xyce}}} in rigeda's folder (or your own copy of it) and keep the name {{{xyce}}}. The netlister, ngspice and waves plugins are in the list already.
+# ''Tell it where Xyce is.'' Select xyce &gt; ''Settings...'' and type the folder of the installation (Lua strings take {{{/}}} in Windows paths):&lt;html&gt;&lt;pre&gt;{xyce = &quot;C:/Program Files/Xyce &amp;lt;version&amp;gt;/bin&quot;}&lt;/pre&gt;&lt;/html&gt; Skip this if {{{Xyce}}} runs from a command prompt. Then click ''Load now''.
+# ''Draw a circuit.'' For example an RC low pass: a voltage source V1 with {{{TRAN}}} = {{{PULSE(0 1 0 1n 1n 5m 10m)}}}, R1 = 1k from {{{in}}} to {{{out}}}, C1 = 1u from {{{out}}} to ground, and a SPICE directive with {{{.tran 10u 3m}}}.
+# ''Simulate.'' Tools &gt; Simulate (Xyce), or Shift+F9. Xyce's messages show in the log panel and the waveform viewer opens with the plots. The files are in the folder {{{sim}}} beside the schematic: {{{&lt;schematic&gt;.xyce.cir}}}, {{{.raw}}} and {{{.log}}}.
+# ''Compare.'' Tools &gt; Simulate (ngspice), or F9, simulates the same schematic with ngspice.
+# ''From the Lua terminal:''&lt;html&gt;&lt;pre&gt;xyce = rigeda.plugins.get(&quot;xyce&quot;)&amp;#10;xyce.start(nil, function(res, problems) print(res and #res.plots or problems[1]) end)&amp;#10;v, t = xyce.last:plot(&quot;tran&quot;):get(&quot;out&quot;)&amp;#10;print(#t, v[#v])&lt;/pre&gt;&lt;/html&gt;
+
+If Xyce cannot read the netlist, its error (&quot;Netlist error in file ... at or near line ...&quot;) shows as a warning; open the {{{.cir}}} file at that line. The netlist is written in ngspice's form, and Xyce reads most of it. A part whose line or model is written only for ngspice (a {{{.control}}} block, for example) needs a change for Xyce: the netlist lines come from the library's netlist guidance (see [[Libraries|Components and libraries]]).
+
+! Where to go from here
+
+* Make a netlist mode for Xyce: the netlister's modes ({{{P.modes}}}) and a library's {{{netlist.&lt;mode&gt;.lua}}} files let each part write its own Xyce line.
+* Run Xyce with more options: add them to the command line in {{{prepare}}}, from a setting.
+* Look at the ngspice plugin, {{{plugins/ngspice/init.lua}}}: it is the same shape, with more checks.
+
+! The whole plugin
+
+{{{
+-- xyce plugin: simulates the open schematic with Xyce and shows the waveforms, the plugin of the tutorial &quot;Add a
+-- simulator&quot; (doc/tutorials/xyce.md). The netlister plugin writes the netlist; Xyce writes its results as a raw file,
+-- which the ngspice plugin reads; simulationDone(sch, results) then shows them in the waveform viewer.
+-- The files go to the schematic's folder: sim/&lt;name&gt;.xyce.cir, .xyce.raw and .xyce.log.
+--
+-- Settings: xyce = the Xyce program, or its folder (default: Xyce on the PATH).
+--
+-- Plugin functions (rigeda.plugins.get(&quot;xyce&quot;)):
+--   program()             the Xyce program used
+--   start([sch][, onDone]) runs a simulation in the background: the job, or nil and the problems. onDone(results)
+--                          or onDone(nil, problems) when it ends
+--   last                  the last results
+local _ = ...		-- the plugin name
+
+local P = {
+	_VERSION = &quot;1.0&quot;,
+	_DESCRIPTION = &quot;Xyce: simulate the schematic with Xyce&quot;,
+	requires = {&quot;netlister&quot;,&quot;ngspice&quot;},		-- the netlist, and the raw file reader
+}
+
+local R			-- rigeda, given to init
+local settings	-- this plugin's settings, given to init
+
+-- The Xyce program: the setting (the program or its folder), else Xyce on the PATH
+function P.program()
+	local p = settings.xyce
+	if type(p) ~= &quot;string&quot; or p == &quot;&quot; then
+		return &quot;Xyce&quot;
+	end
+	for _,f in ipairs{p,R.files.join(p,&quot;Xyce.exe&quot;),R.files.join(p,&quot;bin/Xyce.exe&quot;),R.files.join(p,&quot;Xyce&quot;),
+		R.files.join(p,&quot;bin/Xyce&quot;)} do
+		if R.files.isFile(f) then return f end
+	end
+	return p
+end
+
+-- Write the netlist and make the command line: {sch=, deck=, raw=, log=, command=, problems=}, or nil and problems
+local function prepare(sch)
+	sch = sch or R.schematic()
+	if not sch then return nil,{&quot;No schematic is open&quot;} end
+	local text,problems = R.plugins.get(&quot;netlister&quot;).netlist(sch,&quot;ngspice&quot;)
+	if not text then return nil,problems end
+	local base = R.files.join(sch.component.folder,&quot;sim&quot;,sch.component.name..&quot;.xyce&quot;)
+	R.files.mkdirs(R.files.join(sch.component.folder,&quot;sim&quot;))
+	local run = {sch = sch,deck = base..&quot;.cir&quot;,raw = base..&quot;.raw&quot;,log = base..&quot;.log&quot;,problems = problems}
+	local ok,err = R.files.writeFile(run.deck,text)
+	if not ok then return nil,{err} end
+	os.remove(run.raw)
+	os.remove(run.log)
+	-- Xyce &lt;deck&gt; -r &lt;raw file&gt; -a (the raw file as text) -l &lt;log file&gt;
+	run.command = string.format('&quot;%s&quot; -r &quot;%s&quot; -a -l &quot;%s&quot; &quot;%s&quot;',P.program(),run.raw,run.log,run.deck)
+	return run
+end
+
+-- The results of a run: Xyce's errors from its log and the plots from its raw file. Sends simulationDone
+local function finish(run)
+	local res = {deck = run.deck,raw = run.raw,log = run.log,problems = {},plots = {}}
+	for _,p in ipairs(run.problems or {}) do res.problems[#res.problems + 1] = &quot;netlist: &quot;..p end
+	for line in (R.files.readFile(run.log) or &quot;&quot;):gmatch(&quot;[^\r\n]+&quot;) do
+		local l = line:lower()
+		if l:match(&quot;^%s*netlist error&quot;) or l:match(&quot;^%s*error&quot;) or l:match(&quot;^%s*user fatal&quot;) or l:match(&quot;^%s*fatal&quot;) then
+			res.problems[#res.problems + 1] = &quot;Xyce: &quot;..line
+		end
+	end
+	local raw = R.files.readFile(run.raw)
+	if not raw or raw == &quot;&quot; then
+		res.problems[#res.problems + 1] = &quot;Xyce wrote no results (see &quot;..run.log..&quot;)&quot;
+		return nil,res.problems
+	end
+	res.plots = R.plugins.get(&quot;ngspice&quot;).readRaw(raw)
+	-- results:plot([kind]): the last plot, or the last of a kind (&quot;tran&quot;, &quot;ac&quot;, &quot;dc&quot; ...)
+	function res:plot(kind)
+		for i = #self.plots,1,-1 do
+			if not kind or self.plots[i].kind == kind then return self.plots[i] end
+		end
+	end
+	P.last = res
+	R.events.emit(&quot;simulationDone&quot;,run.sch,res)
+	return res
+end
+
+-- Run a simulation in the background (the window stays live; Tools &gt; Stop background jobs stops it)
+function P.start(sch,onDone)
+	onDone = onDone or function() end
+	local run,problems = prepare(sch)
+	if not run then
+		onDone(nil,problems)
+		return nil,problems
+	end
+	local job,msg = R.jobs.process{name = &quot;Xyce&quot;,key = &quot;xyce&quot;,command = run.command,output = run.log,
+		onDone = function(job)
+			if job.state == &quot;stopped&quot; then
+				onDone(nil,{&quot;The simulation was stopped&quot;})
+			else
+				onDone(finish(run))
+			end
+		end}
+	if not job then
+		onDone(nil,{msg})
+		return nil,{msg}
+	end
+	return job
+end
+
+-- The plugin's start: rigeda calls it when the plugin loads, with its settings. Adds Tools &gt; Simulate (Xyce)
+function P.init(rigeda,s)
+	R = rigeda
+	settings = s or {}
+	R.gui.addMenu(&quot;&amp;Tools&quot;,&quot;Simulate (&amp;Xyce)&quot;,function()
+		P.start(nil,function(res,problems)
+			problems = res and res.problems or problems
+			for _,p in ipairs(problems) do R.report(&quot;warning&quot;,p) end
+			if res then
+				R.report(&quot;info&quot;,&quot;Xyce: &quot;..#res.plots..&quot; plots, &quot;..#problems..&quot; problems&quot;)
+			end
+		end)
+	end,&quot;Shift+F9&quot;)
+end
+
+return P
+}}}
+
+----
+Made from [[doc/tutorials/xyce.md|https://github.com/rigeda/rigeda/blob/master/doc/tutorials/xyce.md]] in rigeda. Back to [[the documentation|Documentation]].
 </pre>
 </div>
 </div>

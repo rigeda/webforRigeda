@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add a simulator · rigeda documentation</title>
+<meta name="keywords" content="rigeda">
+<link rel="canonical" href="https://rigeda.org/docs/Add_a_simulator.html">
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css?v=2026121701">
+<link rel="stylesheet" href="../css/docs.css?v=2026121802">
+</head>
+<body>
+
+<header class="topbar">
+<nav class="wrap nav" aria-label="Main">
+<a class="brand" href="../index.html"><img src="../images/icon64.png" alt="" width="32" height="32">rigeda</a>
+<div class="navlinks">
+<a href="../index.html#features">Features</a>
+<a href="../index.html#simulate">Simulation</a>
+<a href="../index.html#plugins">Plugins</a>
+<a href="Documentation.html">Docs</a>
+<a href="../index.html#roadmap">Roadmap</a>
+<a href="https://github.com/rigeda/rigeda">GitHub</a>
+</div>
+<a class="button primary small" href="../index.html#download">Download</a>
+</nav>
+</header>
+
+<div class="wrap docs">
+<nav class="docnav" aria-label="Documentation">
+<a href="Documentation.html">Documentation</a>
+<a href="Getting_started.html">Getting started</a>
+<a href="Your_first_plugin.html">Your first plugin</a>
+<a href="Add_a_simulator.html">Add a simulator</a>
+<a href="User_guide.html">User guide</a>
+<a href="Components_and_libraries.html">Components and libraries</a>
+<a href="Simulation.html">Simulation</a>
+<a href="Writing_plugins.html">Writing plugins</a>
+<a href="The_Lua_API.html">The Lua API</a>
+<a href="API_reference.html">API reference</a>
+<a href="Connecting_an_AI.html">Connecting an AI</a>
+<a href="Tests_and_layout.html">Tests and layout</a>
+</nav>
+<main class="doc">
+<h1 class="doctitle">Add a simulator</h1>
+<p class="docdate">Updated 17 December 2026</p>
+<div id="tiddler"><div class="dcTOC"><a name="dcTOC" class="anchor"></a><h3>On This Page</h3><div><ul><li><span><a href="#L1"> Before you start: install Xyce</a></span></li><li><span><a href="#L2"> 1. The plugin's table</a></span></li><li><span><a href="#L3"> 2. Find Xyce</a></span></li><li><span><a href="#L4"> 3. Write the netlist and the command</a></span></li><li><span><a href="#L5"> 4. Read the results</a></span></li><li><span><a href="#L6"> 5. Run it in the background</a></span></li><li><span><a href="#L7"> 6. init: the menu item</a></span></li><li><span><a href="#L8"> Try it out</a></span></li><li><span><a href="#L9"> Where to go from here</a></span></li><li><span><a href="#L10"> The whole plugin</a></span></li></ul></div></div><br><br>Tutorial: a plugin that runs Xyce in the background and shows its waveforms.<br><br>This tutorial adds a simulator to rigeda: <strong>xyce</strong> runs <a class="externalLink" href="https://xyce.sandia.gov" title="External link to https://xyce.sandia.gov" target="_blank">Xyce</a>, the open source circuit simulator from Sandia National Laboratories, on the open schematic and shows its waveforms in the waveform viewer. It is the second tutorial; <a title="Your first plugin - Milind, 12/17/2026, 6:24:00 PM" href="https://rigeda.org/docs/Your_first_plugin.html">Your first plugin</a> explains the parts of a plugin (its folder, its table, init, menus and events), so start there if you have not written a plugin yet.<br><br>A simulator plugin does four things:<br><br><ol><li> writes the schematic's netlist;</li><li> runs the simulator in the background, so the window stays live;</li><li> reads the simulator's results;</li><li> sends the event <code>simulationDone</code>, which the waveform viewer listens to.</li></ol><br>Other plugins already do much of this work, and the plugin uses them:<br><br><ul><li> the <strong>netlister</strong> plugin writes the netlist (<code>netlist(sch, mode)</code>);</li><li> the <strong>ngspice</strong> plugin reads raw files (<code>readRaw(text)</code>). Xyce writes its results in the same raw file format as ngspice (with its option <code>-r</code>), so the reader needs no change;</li><li> <strong>rigeda.jobs</strong> runs a program in the background;</li><li> the <strong>waves</strong> plugin shows whatever comes with <code>simulationDone</code>.</li></ul><br>So the plugin is about 120 lines. It is in rigeda's folder, <code>doc/tutorials/xyce/init.lua</code>, and the whole of it is at the end.<br><br><h1><a name="L1" class="anchor"></a> Before you start: install Xyce<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><br>Download Xyce from <a class="externalLink" href="https://xyce.sandia.gov/downloads/" title="External link to https://xyce.sandia.gov/downloads/" target="_blank">xyce.sandia.gov</a> (the serial version is enough) and install it. Note the folder it goes to: the plugin needs the program, <code>Xyce.exe</code> on Windows, in the <code>bin</code> folder of the installation.<br><br><h1><a name="L2" class="anchor"></a> 1. The plugin's table<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><br>As in the first tutorial, the folder <code>xyce</code> has <code>init.lua</code>, which returns the plugin's table. This time <code>requires</code> names two plugins: rigeda loads them first, and does not load xyce if they are missing.<br><br><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre>local P = {
+	_VERSION = "1.0",
+	_DESCRIPTION = "Xyce: simulate the schematic with Xyce",
+	requires = {"netlister","ngspice"},		-- the netlist, and the raw file reader
+}
+</pre></div></div><br><h1><a name="L3" class="anchor"></a> 2. Find Xyce<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><br>The setting <code>xyce</code> is the program, or the folder it is in. Without it the plugin runs <code>Xyce</code> and the system finds it on the PATH:<br><br><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre>-- The Xyce program: the setting (the program or its folder), else Xyce on the PATH
+function P.program()
+	local p = settings.xyce
+	if type(p) ~= "string" or p == "" then
+		return "Xyce"
+	end
+	for _,f in ipairs{p,R.files.join(p,"Xyce.exe"),R.files.join(p,"bin/Xyce.exe"),R.files.join(p,"Xyce"),
+		R.files.join(p,"bin/Xyce")} do
+		if R.files.isFile(f) then return f end
+	end
+	return p
+end
+</pre></div></div><br><h1><a name="L4" class="anchor"></a> 3. Write the netlist and the command<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><br><code>R.plugins.get("netlister")</code> is the netlister plugin's table, and its <code>netlist</code> gives the text of the schematic's netlist and the problems it found (unconnected pins, missing values ...). The analysis (<code>.tran</code>, <code>.ac</code>, <code>.dc</code> ...) comes from a SPICE directive part on the schematic, as for ngspice.<br><br>The files go to the folder <code>sim</code> beside the schematic. The command line runs Xyce with three options: <code>-r</code> writes the results to a raw file, <code>-a</code> writes that file as text (you can open it in an editor), and <code>-l</code> writes Xyce's messages to a log file.<br><br><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre>-- Write the netlist and make the command line: {sch=, deck=, raw=, log=, command=, problems=}, or nil and problems
+local function prepare(sch)
+	sch = sch or R.schematic()
+	if not sch then return nil,{"No schematic is open"} end
+	local text,problems = R.plugins.get("netlister").netlist(sch,"ngspice")
+	if not text then return nil,problems end
+	local base = R.files.join(sch.component.folder,"sim",sch.component.name..".xyce")
+	R.files.mkdirs(R.files.join(sch.component.folder,"sim"))
+	local run = {sch = sch,deck = base..".cir",raw = base..".raw",log = base..".log",problems = problems}
+	local ok,err = R.files.writeFile(run.deck,text)
+	if not ok then return nil,{err} end
+	os.remove(run.raw)
+	os.remove(run.log)
+	-- Xyce &lt;deck&gt; -r &lt;raw file&gt; -a (the raw file as text) -l &lt;log file&gt;
+	run.command = string.format('"%s" -r "%s" -a -l "%s" "%s"',P.program(),run.raw,run.log,run.deck)
+	return run
+end
+</pre></div></div><br><code>prepare</code> is <code>local</code>: it is used only inside the plugin and is not part of its API.<br><br><h1><a name="L5" class="anchor"></a> 4. Read the results<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><br>When Xyce ends, <code>finish</code> reads its log for errors and its raw file for the results. The ngspice plugin's <code>readRaw</code> turns the raw file into plots: one for each analysis, with its signals. <code>results:plot(kind)</code> finds a plot of a kind, the same as in the ngspice plugin's results, so the waveform viewer can use either.<br><br>Then <code>R.events.emit("simulationDone", sch, results)</code> tells every plugin that listens: the waveform viewer shows the plots, and your own plugin could check the results too.<br><br><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre>-- The results of a run: Xyce's errors from its log and the plots from its raw file. Sends simulationDone
+local function finish(run)
+	local res = {deck = run.deck,raw = run.raw,log = run.log,problems = {},plots = {}}
+	for _,p in ipairs(run.problems or {}) do res.problems[#res.problems + 1] = "netlist: "..p end
+	for line in (R.files.readFile(run.log) or ""):gmatch("[^\r\n]+") do
+		local l = line:lower()
+		if l:match("^%s*netlist error") or l:match("^%s*error") or l:match("^%s*user fatal") or l:match("^%s*fatal") then
+			res.problems[#res.problems + 1] = "Xyce: "..line
+		end
+	end
+	local raw = R.files.readFile(run.raw)
+	if not raw or raw == "" then
+		res.problems[#res.problems + 1] = "Xyce wrote no results (see "..run.log..")"
+		return nil,res.problems
+	end
+	res.plots = R.plugins.get("ngspice").readRaw(raw)
+	-- results:plot([kind]): the last plot, or the last of a kind ("tran", "ac", "dc" ...)
+	function res:plot(kind)
+		for i = #self.plots,1,-1 do
+			if not kind or self.plots[i].kind == kind then return self.plots[i] end
+		end
+	end
+	P.last = res
+	R.events.emit("simulationDone",run.sch,res)
+	return res
+end
+</pre></div></div><br><h1><a name="L6" class="anchor"></a> 5. Run it in the background<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><br>A simulation can take a while. <code>R.jobs.process</code> runs a program without waiting for it: the window stays live, the status bar shows the job, and Tools &gt; Stop background jobs stops it. The job follows the log file as Xyce writes it, so Xyce's messages show in the log panel while it runs. When the program ends, <code>onDone</code> is called.<br><br><code>start</code> gives the results to its own <code>onDone</code> too, so other code (a plugin, the Lua terminal, a test) can run a simulation and use the results:<br><br><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre>-- Run a simulation in the background (the window stays live; Tools &gt; Stop background jobs stops it)
+function P.start(sch,onDone)
+	onDone = onDone or function() end
+	local run,problems = prepare(sch)
+	if not run then
+		onDone(nil,problems)
+		return nil,problems
+	end
+	local job,msg = R.jobs.process{name = "Xyce",key = "xyce",command = run.command,output = run.log,
+		onDone = function(job)
+			if job.state == "stopped" then
+				onDone(nil,{"The simulation was stopped"})
+			else
+				onDone(finish(run))
+			end
+		end}
+	if not job then
+		onDone(nil,{msg})
+		return nil,{msg}
+	end
+	return job
+end
+</pre></div></div><br><h1><a name="L7" class="anchor"></a> 6. init: the menu item<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><br>The menu item Tools &gt; Simulate (Xyce), with the key Shift+F9, starts a simulation and reports the problems:<br><br><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre>-- The plugin's start: rigeda calls it when the plugin loads, with its settings. Adds Tools &gt; Simulate (Xyce)
+function P.init(rigeda,s)
+	R = rigeda
+	settings = s or {}
+	R.gui.addMenu("&amp;Tools","Simulate (&amp;Xyce)",function()
+		P.start(nil,function(res,problems)
+			problems = res and res.problems or problems
+			for _,p in ipairs(problems) do R.report("warning",p) end
+			if res then
+				R.report("info","Xyce: "..#res.plots.." plots, "..#problems.." problems")
+			end
+		end)
+	end,"Shift+F9")
+end
+
+return P
+</pre></div></div><br><h1><a name="L8" class="anchor"></a> Try it out<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><br><ol><li> <strong>Add it.</strong> Plugins &gt; Plugin manager &gt; <strong>Add...</strong>, choose the folder <code>doc/tutorials/xyce</code> in rigeda's folder (or your own copy of it) and keep the name <code>xyce</code>. The netlister, ngspice and waves plugins are in the list already.</li><li> <strong>Tell it where Xyce is.</strong> Select xyce &gt; <strong>Settings...</strong> and type the folder of the installation (Lua strings take <code>/</code> in Windows paths):<span><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre>{xyce = "C:/Program Files/Xyce &lt;version&gt;/bin"}</pre></div></div></span> Skip this if <code>Xyce</code> runs from a command prompt. Then click <strong>Load now</strong>.</li><li> <strong>Draw a circuit.</strong> For example an RC low pass: a voltage source V1 with <code>TRAN</code> = <code>PULSE(0 1 0 1n 1n 5m 10m)</code>, R1 = 1k from <code>in</code> to <code>out</code>, C1 = 1u from <code>out</code> to ground, and a SPICE directive with <code>.tran 10u 3m</code>.</li><li> <strong>Simulate.</strong> Tools &gt; Simulate (Xyce), or Shift+F9. Xyce's messages show in the log panel and the waveform viewer opens with the plots. The files are in the folder <code>sim</code> beside the schematic: <code>&lt;schematic&gt;.xyce.cir</code>, <code>.raw</code> and <code>.log</code>.</li><li> <strong>Compare.</strong> Tools &gt; Simulate (ngspice), or F9, simulates the same schematic with ngspice.</li><li> <strong>From the Lua terminal:</strong><span><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre>xyce = rigeda.plugins.get("xyce")
+xyce.start(nil, function(res, problems) print(res and #res.plots or problems[1]) end)
+v, t = xyce.last:plot("tran"):get("out")
+print(#t, v[#v])</pre></div></div></span></li></ol><br>If Xyce cannot read the netlist, its error ("Netlist error in file ... at or near line ...") shows as a warning; open the <code>.cir</code> file at that line. The netlist is written in ngspice's form, and Xyce reads most of it. A part whose line or model is written only for ngspice (a <code>.control</code> block, for example) needs a change for Xyce: the netlist lines come from the library's netlist guidance (see <a title="Components and libraries - Milind, 12/17/2026, 6:23:00 PM" href="https://rigeda.org/docs/Components_and_libraries.html">Libraries</a>).<br><br><h1><a name="L9" class="anchor"></a> Where to go from here<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><br><ul><li> Make a netlist mode for Xyce: the netlister's modes (<code>P.modes</code>) and a library's <code>netlist.&lt;mode&gt;.lua</code> files let each part write its own Xyce line.</li><li> Run Xyce with more options: add them to the command line in <code>prepare</code>, from a setting.</li><li> Look at the ngspice plugin, <code>plugins/ngspice/init.lua</code>: it is the same shape, with more checks.</li></ul><br><h1><a name="L10" class="anchor"></a> The whole plugin<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><br><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre>-- xyce plugin: simulates the open schematic with Xyce and shows the waveforms, the plugin of the tutorial "Add a
+-- simulator" (doc/tutorials/xyce.md). The netlister plugin writes the netlist; Xyce writes its results as a raw file,
+-- which the ngspice plugin reads; simulationDone(sch, results) then shows them in the waveform viewer.
+-- The files go to the schematic's folder: sim/&lt;name&gt;.xyce.cir, .xyce.raw and .xyce.log.
+--
+-- Settings: xyce = the Xyce program, or its folder (default: Xyce on the PATH).
+--
+-- Plugin functions (rigeda.plugins.get("xyce")):
+--   program()             the Xyce program used
+--   start([sch][, onDone]) runs a simulation in the background: the job, or nil and the problems. onDone(results)
+--                          or onDone(nil, problems) when it ends
+--   last                  the last results
+local _ = ...		-- the plugin name
+
+local P = {
+	_VERSION = "1.0",
+	_DESCRIPTION = "Xyce: simulate the schematic with Xyce",
+	requires = {"netlister","ngspice"},		-- the netlist, and the raw file reader
+}
+
+local R			-- rigeda, given to init
+local settings	-- this plugin's settings, given to init
+
+-- The Xyce program: the setting (the program or its folder), else Xyce on the PATH
+function P.program()
+	local p = settings.xyce
+	if type(p) ~= "string" or p == "" then
+		return "Xyce"
+	end
+	for _,f in ipairs{p,R.files.join(p,"Xyce.exe"),R.files.join(p,"bin/Xyce.exe"),R.files.join(p,"Xyce"),
+		R.files.join(p,"bin/Xyce")} do
+		if R.files.isFile(f) then return f end
+	end
+	return p
+end
+
+-- Write the netlist and make the command line: {sch=, deck=, raw=, log=, command=, problems=}, or nil and problems
+local function prepare(sch)
+	sch = sch or R.schematic()
+	if not sch then return nil,{"No schematic is open"} end
+	local text,problems = R.plugins.get("netlister").netlist(sch,"ngspice")
+	if not text then return nil,problems end
+	local base = R.files.join(sch.component.folder,"sim",sch.component.name..".xyce")
+	R.files.mkdirs(R.files.join(sch.component.folder,"sim"))
+	local run = {sch = sch,deck = base..".cir",raw = base..".raw",log = base..".log",problems = problems}
+	local ok,err = R.files.writeFile(run.deck,text)
+	if not ok then return nil,{err} end
+	os.remove(run.raw)
+	os.remove(run.log)
+	-- Xyce &lt;deck&gt; -r &lt;raw file&gt; -a (the raw file as text) -l &lt;log file&gt;
+	run.command = string.format('"%s" -r "%s" -a -l "%s" "%s"',P.program(),run.raw,run.log,run.deck)
+	return run
+end
+
+-- The results of a run: Xyce's errors from its log and the plots from its raw file. Sends simulationDone
+local function finish(run)
+	local res = {deck = run.deck,raw = run.raw,log = run.log,problems = {},plots = {}}
+	for _,p in ipairs(run.problems or {}) do res.problems[#res.problems + 1] = "netlist: "..p end
+	for line in (R.files.readFile(run.log) or ""):gmatch("[^\r\n]+") do
+		local l = line:lower()
+		if l:match("^%s*netlist error") or l:match("^%s*error") or l:match("^%s*user fatal") or l:match("^%s*fatal") then
+			res.problems[#res.problems + 1] = "Xyce: "..line
+		end
+	end
+	local raw = R.files.readFile(run.raw)
+	if not raw or raw == "" then
+		res.problems[#res.problems + 1] = "Xyce wrote no results (see "..run.log..")"
+		return nil,res.problems
+	end
+	res.plots = R.plugins.get("ngspice").readRaw(raw)
+	-- results:plot([kind]): the last plot, or the last of a kind ("tran", "ac", "dc" ...)
+	function res:plot(kind)
+		for i = #self.plots,1,-1 do
+			if not kind or self.plots[i].kind == kind then return self.plots[i] end
+		end
+	end
+	P.last = res
+	R.events.emit("simulationDone",run.sch,res)
+	return res
+end
+
+-- Run a simulation in the background (the window stays live; Tools &gt; Stop background jobs stops it)
+function P.start(sch,onDone)
+	onDone = onDone or function() end
+	local run,problems = prepare(sch)
+	if not run then
+		onDone(nil,problems)
+		return nil,problems
+	end
+	local job,msg = R.jobs.process{name = "Xyce",key = "xyce",command = run.command,output = run.log,
+		onDone = function(job)
+			if job.state == "stopped" then
+				onDone(nil,{"The simulation was stopped"})
+			else
+				onDone(finish(run))
+			end
+		end}
+	if not job then
+		onDone(nil,{msg})
+		return nil,{msg}
+	end
+	return job
+end
+
+-- The plugin's start: rigeda calls it when the plugin loads, with its settings. Adds Tools &gt; Simulate (Xyce)
+function P.init(rigeda,s)
+	R = rigeda
+	settings = s or {}
+	R.gui.addMenu("&amp;Tools","Simulate (&amp;Xyce)",function()
+		P.start(nil,function(res,problems)
+			problems = res and res.problems or problems
+			for _,p in ipairs(problems) do R.report("warning",p) end
+			if res then
+				R.report("info","Xyce: "..#res.plots.." plots, "..#problems.." problems")
+			end
+		end)
+	end,"Shift+F9")
+end
+
+return P
+</pre></div></div><br><hr>Made from <a class="externalLink" href="https://github.com/rigeda/rigeda/blob/master/doc/tutorials/xyce.md" title="External link to https://github.com/rigeda/rigeda/blob/master/doc/tutorials/xyce.md" target="_blank">doc/tutorials/xyce.md</a> in rigeda. Back to <a title="Documentation - Milind, 12/17/2026, 6:23:00 PM" href="https://rigeda.org/docs/Documentation.html">the documentation</a>.<br></div>
+</main>
+</div>
+
+<footer class="footer">
+<div class="wrap foot">
+<span class="grow">© 2026 Rigeda · MIT License</span>
+<a href="https://github.com/rigeda/rigeda">GitHub</a>
+<a href="https://github.com/rigeda/lua-gl">lua-gl</a>
+<a href="https://github.com/rigeda/switchcap">switchcap</a>
+<a href="https://github.com/rigeda/rigeda/issues">Report an issue</a>
+</div>
+</footer>
+
+<script>
+// Mark this page in the documentation list
+(function () {
+	var page = location.pathname.split("/").pop() || "Documentation.html";
+	var links = document.querySelectorAll(".docnav a");
+	for (var i = 0; i < links.length; i++) {
+		if (links[i].getAttribute("href") === page) { links[i].className = "here"; }
+	}
+})();
+</script>
+</body>
+</html>

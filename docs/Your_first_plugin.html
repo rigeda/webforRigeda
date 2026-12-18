@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your first plugin · rigeda documentation</title>
+<meta name="keywords" content="rigeda">
+<link rel="canonical" href="https://rigeda.org/docs/Your_first_plugin.html">
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css?v=2026121701">
+<link rel="stylesheet" href="../css/docs.css?v=2026121802">
+</head>
+<body>
+
+<header class="topbar">
+<nav class="wrap nav" aria-label="Main">
+<a class="brand" href="../index.html"><img src="../images/icon64.png" alt="" width="32" height="32">rigeda</a>
+<div class="navlinks">
+<a href="../index.html#features">Features</a>
+<a href="../index.html#simulate">Simulation</a>
+<a href="../index.html#plugins">Plugins</a>
+<a href="Documentation.html">Docs</a>
+<a href="../index.html#roadmap">Roadmap</a>
+<a href="https://github.com/rigeda/rigeda">GitHub</a>
+</div>
+<a class="button primary small" href="../index.html#download">Download</a>
+</nav>
+</header>
+
+<div class="wrap docs">
+<nav class="docnav" aria-label="Documentation">
+<a href="Documentation.html">Documentation</a>
+<a href="Getting_started.html">Getting started</a>
+<a href="Your_first_plugin.html">Your first plugin</a>
+<a href="Add_a_simulator.html">Add a simulator</a>
+<a href="User_guide.html">User guide</a>
+<a href="Components_and_libraries.html">Components and libraries</a>
+<a href="Simulation.html">Simulation</a>
+<a href="Writing_plugins.html">Writing plugins</a>
+<a href="The_Lua_API.html">The Lua API</a>
+<a href="API_reference.html">API reference</a>
+<a href="Connecting_an_AI.html">Connecting an AI</a>
+<a href="Tests_and_layout.html">Tests and layout</a>
+</nav>
+<main class="doc">
+<h1 class="doctitle">Your first plugin</h1>
+<p class="docdate">Updated 17 December 2026</p>
+<div id="tiddler"><div class="dcTOC"><a name="dcTOC" class="anchor"></a><h3>On This Page</h3><div><ul><li><span><a href="#L1"> 1. A plugin is a folder</a></span></li><li><span><a href="#L2"> 2. The plugin's table</a></span></li><li><span><a href="#L3"> 3. Read a part's value</a></span></li><li><span><a href="#L4"> 4. Make the list</a></span></li><li><span><a href="#L5"> 5. Write the CSV file</a></span></li><li><span><a href="#L6"> 6. init: a menu item</a></span></li><li><span><a href="#L7"> 7. init: listen to events</a></span></li><li><span><a href="#L8"> Try it out</a></span></li><li><span><a href="#L9"> Next</a></span></li><li><span><a href="#L10"> The whole plugin</a></span></li></ul></div></div><br><br>Tutorial: a bill of materials plugin, step by step, and how to try it.<br><br>This tutorial writes a small plugin step by step: <strong>bom</strong> makes a bill of materials of the open schematic. It lists the parts, one line for each component and value, counts them, and writes the list to a CSV file you can open in a spreadsheet. It also shows the number of parts in the status bar.<br><br>You need rigeda running and a schematic with a few parts (see <a title="Getting started - Milind, 12/17/2026, 6:23:00 PM" href="https://rigeda.org/docs/Getting_started.html">Getting started</a>). The plugin is about 110 lines of Lua, and you can copy the whole of it at the end. It is also in rigeda's folder: <code>doc/tutorials/bom/init.lua</code>.<br><br><h1><a name="L1" class="anchor"></a> 1. A plugin is a folder<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><br>Make a folder for your plugins, anywhere you like, for example <code>&lt;home&gt;/rigeda-plugins</code>. In it make the folder <code>bom</code> and in that the file <code>init.lua</code>. rigeda runs <code>init.lua</code> when it loads the plugin.<br><br><h1><a name="L2" class="anchor"></a> 2. The plugin's table<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><br><code>init.lua</code> returns a table. rigeda reads a few keys of it, and everything else in it is the plugin's own API:<br><br><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre>local name = ...		-- the name the plugin manager gave this plugin
+
+local P = {
+	_VERSION = "1.0",
+	_DESCRIPTION = "BOM: the parts of the schematic, counted by value",
+	requires = {},
+}
+</pre></div></div><br><ul><li> <code>...</code> is what rigeda passes to the file: the plugin's name (and its folder). The name is how other code finds the plugin, and it marks what the plugin adds, so rigeda can take it away again when the plugin is reloaded.</li><li> <code>_VERSION</code> and <code>_DESCRIPTION</code> are shown in the plugin manager.</li><li> <code>requires</code> lists the plugins that must load before this one. bom needs none.</li></ul><br>Two variables keep what <code>init</code> is given (step 6):<br><br><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre>local R			-- rigeda, given to init
+local settings	-- this plugin's settings, given to init
+</pre></div></div><br><h1><a name="L3" class="anchor"></a> 3. Read a part's value<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><br>Each part on a schematic is an <strong>instance</strong>. <code>inst:getProperty(name)</code> gives a property that was set on the part. If it was never set, the part has its component's default, which <code>inst:propertyDefs()</code> lists:<br><br><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre>-- The value of a part: its own, else the default its component gives
+local function valueOf(inst,prop)
+	local v = inst:getProperty(prop)
+	if v == nil then
+		for _,def in ipairs(inst:propertyDefs()) do
+			if def.name == prop then v = def.default end
+		end
+	end
+	return v and tostring(v) or ""
+end
+</pre></div></div><br><h1><a name="L4" class="anchor"></a> 4. Make the list<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><br><code>R.schematic()</code> is the open schematic and <code>sch:instances()</code> its instances. Each instance has its reference (<code>inst.ref</code>, such as R1) and its component's name (<code>inst.comp</code>, such as R). Ground symbols and SPICE directives have references that start with <code>#</code>: they are not parts, so the list leaves them out.<br><br>The lines are kept in <code>lines</code> (for their order) and in <code>byKey</code> (to find the line of a component and value):<br><br><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre>-- The lines of the bill of materials: one for each component and value
+function P.list(sch)
+	sch = sch or R.schematic()
+	if not sch then return nil,"No schematic is open" end
+	local lines,byKey = {},{}
+	for _,inst in ipairs(sch:instances()) do
+		local ref = inst.ref or ""
+		if ref ~= "" and ref:sub(1,1) ~= "#" then		-- #GND1 and #SPICE1 are not parts
+			local value = valueOf(inst,settings.property or "VALUE")
+			local key = inst.comp.."|"..value
+			local line = byKey[key]
+			if not line then
+				line = {comp = inst.comp,value = value,count = 0,refs = {}}
+				byKey[key] = line
+				lines[#lines + 1] = line
+			end
+			line.count = line.count + 1
+			line.refs[#line.refs + 1] = ref
+		end
+	end
+	table.sort(lines,function(a,b)
+		if a.comp ~= b.comp then return a.comp &lt; b.comp end
+		return a.value &lt; b.value
+	end)
+	return lines
+end
+</pre></div></div><br><code>P.list</code> is in the plugin's table, so it is part of the plugin's API: the Lua terminal and other plugins can call it (Try it out, step 5). When something goes wrong it returns <code>nil</code> and the reason, as rigeda's own functions do.<br><br><h1><a name="L5" class="anchor"></a> 5. Write the CSV file<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><br>A value such as <code>2k, 1%</code> has a comma, so in a CSV file it goes in quotes:<br><br><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre>-- A CSV field: in quotes when it has a comma or a quote
+local function csv(s)
+	s = tostring(s)
+	if s:find('[,"]') then
+		return '"'..s:gsub('"','""')..'"'
+	end
+	return s
+end
+</pre></div></div><br>The file goes beside the schematic: <code>sch.component.folder</code> is the schematic's folder and <code>sch.component.name</code> its name. <code>R.files</code> has the file functions (<code>join</code>, <code>writeFile</code>, <code>readFile</code> ...):<br><br><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre>-- Write the bill of materials as a CSV file
+function P.write(sch,file)
+	sch = sch or R.schematic()
+	local lines,msg = P.list(sch)
+	if not lines then return nil,msg end
+	file = file or R.files.join(sch.component.folder,settings.file or (sch.component.name..".bom.csv"))
+	local out = {"Component,Value,Count,References"}
+	for _,l in ipairs(lines) do
+		out[#out + 1] = csv(l.comp)..","..csv(l.value)..","..l.count..","..csv(table.concat(l.refs," "))
+	end
+	local ok,err = R.files.writeFile(file,table.concat(out,"\n").."\n")
+	if not ok then return nil,err end
+	return file
+end
+</pre></div></div><br><h1><a name="L6" class="anchor"></a> 6. init: a menu item<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><br>rigeda calls <code>P.init(rigeda, settings)</code> when the plugin loads. Here the plugin adds what the user sees. <code>R.gui.addMenu(menu, label, action)</code> adds a menu item. <code>print</code> goes to the log panel under the drawing, and <code>R.report(level, text)</code> shows a message there and in the status bar:<br><br><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre>-- The plugin's start: rigeda calls it when the plugin loads, with its settings
+function P.init(rigeda,s)
+	R = rigeda
+	settings = s or {}
+
+	-- Tools &gt; Bill of materials: write the file and list the lines in the log
+	R.gui.addMenu("&amp;Tools","Bill of materials",function()
+		local file,msg = P.write()
+		if not file then
+			R.report("warning",msg)
+			return
+		end
+		for _,l in ipairs(P.list()) do
+			print(l.count.." x "..l.comp.." "..l.value..": "..table.concat(l.refs," "))
+		end
+		R.report("info","Bill of materials written to "..file)
+	end)
+</pre></div></div><br><h1><a name="L7" class="anchor"></a> 7. init: listen to events<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><br>rigeda sends <strong>events</strong> when things happen: a part was placed, a part was deleted, a schematic was opened ... <code>R.events.subscribe(event, function, owner)</code> calls the function each time. The owner is the plugin's name, so that rigeda can unsubscribe it when the plugin is reloaded. <code>placed</code> and <code>deleted</code> give the schematic (and the instance), and <code>R.gui.message</code> writes in the status bar:<br><br><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre>	-- The status bar counts the parts when one is placed or deleted (the events give the schematic)
+	local function count(sch)
+		local n = 0
+		for _,l in ipairs(P.list(sch) or {}) do n = n + l.count end
+		R.gui.message("Parts: "..n)
+	end
+	R.events.subscribe("placed",count,name)
+	R.events.subscribe("deleted",count,name)
+end
+
+return P
+</pre></div></div><br><code>help("events")</code> in the Lua terminal lists every event and what it gives.<br><br><h1><a name="L8" class="anchor"></a> Try it out<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><br><ol><li> <strong>Add it.</strong> Plugins &gt; Plugin manager &gt; <strong>Add...</strong>, choose the <code>bom</code> folder, and keep the name <code>bom</code>. It is listed as "not loaded": select it and click <strong>Load now</strong>. (At the next start it loads by itself.)</li><li> <strong>Use it.</strong> Open a schematic and click Tools &gt; Bill of materials. The lines show in the log panel, such as <code>2 x R 1k: R1 R2</code>, and the file <code>&lt;schematic&gt;.bom.csv</code> is beside the schematic.</li><li> <strong>See the events.</strong> Place a part, or delete one: the status bar shows <code>Parts: &lt;n&gt;</code>.</li><li> <strong>Change its settings.</strong> In the plugin manager select bom &gt; <strong>Settings...</strong> and type <span><code>{file = "parts.csv"}</code></span>. The plugin reloads with them; Bill of materials now writes <code>parts.csv</code>. To count another property than VALUE: <span><code>{property = "PART"}</code></span>.</li><li> <strong>Call it from the Lua terminal:</strong><span><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre>bom = rigeda.plugins.get("bom")
+for _, l in ipairs(bom.list()) do print(l.count, l.comp, l.value) end
+help(bom)</pre></div></div></span> <code>help(bom)</code> lists the plugin's functions with the comments above them.</li><li> <strong>Change the code.</strong> Edit <code>init.lua</code>, for example the <code>print</code> line, save it and click <strong>Reload</strong> in the plugin manager. The plugin's menu item and events are taken away and added again from the new code; no restart.</li></ol><br>If the plugin has an error, the plugin manager shows it in red with the message, and the log panel has the details.<br><br><h1><a name="L9" class="anchor"></a> Next<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><br><ul><li> <a title="Add a simulator - Milind, 12/17/2026, 6:23:00 PM" href="https://rigeda.org/docs/Add_a_simulator.html">Add a simulator</a>: a larger plugin that runs Xyce and shows its waveforms.</li><li> The plugins that come with rigeda are in its <code>plugins</code> folder; <code>plugins/instances/init.lua</code> is a small one.</li><li> <a title="The Lua API - Milind, 12/17/2026, 6:23:00 PM" href="https://rigeda.org/docs/The_Lua_API.html">The Lua API</a>, and in the Lua terminal <code>help()</code> and <code>find("text")</code>.</li></ul><br><h1><a name="L10" class="anchor"></a> The whole plugin<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><br><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre>-- bom plugin: a bill of materials of the open schematic, the plugin of the tutorial "Your first plugin"
+-- (doc/tutorials/bom.md).
+--
+-- Settings: property = the property that is the value (default "VALUE"); file = the CSV file's name, in the
+-- schematic's folder (default "&lt;schematic&gt;.bom.csv").
+--
+-- Plugin functions (rigeda.plugins.get("bom")):
+--   list([sch])           the lines of the bill: {{comp=, value=, count=, refs = {...}}, ...}, or nil and why
+--   write([sch[, file]])  writes the bill as a CSV file: the file, or nil and why
+local name = ...		-- the name the plugin manager gave this plugin
+
+local P = {
+	_VERSION = "1.0",
+	_DESCRIPTION = "BOM: the parts of the schematic, counted by value",
+	requires = {},
+}
+
+local R			-- rigeda, given to init
+local settings	-- this plugin's settings, given to init
+
+-- The value of a part: its own, else the default its component gives
+local function valueOf(inst,prop)
+	local v = inst:getProperty(prop)
+	if v == nil then
+		for _,def in ipairs(inst:propertyDefs()) do
+			if def.name == prop then v = def.default end
+		end
+	end
+	return v and tostring(v) or ""
+end
+
+-- The lines of the bill of materials: one for each component and value
+function P.list(sch)
+	sch = sch or R.schematic()
+	if not sch then return nil,"No schematic is open" end
+	local lines,byKey = {},{}
+	for _,inst in ipairs(sch:instances()) do
+		local ref = inst.ref or ""
+		if ref ~= "" and ref:sub(1,1) ~= "#" then		-- #GND1 and #SPICE1 are not parts
+			local value = valueOf(inst,settings.property or "VALUE")
+			local key = inst.comp.."|"..value
+			local line = byKey[key]
+			if not line then
+				line = {comp = inst.comp,value = value,count = 0,refs = {}}
+				byKey[key] = line
+				lines[#lines + 1] = line
+			end
+			line.count = line.count + 1
+			line.refs[#line.refs + 1] = ref
+		end
+	end
+	table.sort(lines,function(a,b)
+		if a.comp ~= b.comp then return a.comp &lt; b.comp end
+		return a.value &lt; b.value
+	end)
+	return lines
+end
+
+-- A CSV field: in quotes when it has a comma or a quote
+local function csv(s)
+	s = tostring(s)
+	if s:find('[,"]') then
+		return '"'..s:gsub('"','""')..'"'
+	end
+	return s
+end
+
+-- Write the bill of materials as a CSV file
+function P.write(sch,file)
+	sch = sch or R.schematic()
+	local lines,msg = P.list(sch)
+	if not lines then return nil,msg end
+	file = file or R.files.join(sch.component.folder,settings.file or (sch.component.name..".bom.csv"))
+	local out = {"Component,Value,Count,References"}
+	for _,l in ipairs(lines) do
+		out[#out + 1] = csv(l.comp)..","..csv(l.value)..","..l.count..","..csv(table.concat(l.refs," "))
+	end
+	local ok,err = R.files.writeFile(file,table.concat(out,"\n").."\n")
+	if not ok then return nil,err end
+	return file
+end
+
+-- The plugin's start: rigeda calls it when the plugin loads, with its settings
+function P.init(rigeda,s)
+	R = rigeda
+	settings = s or {}
+
+	-- Tools &gt; Bill of materials: write the file and list the lines in the log
+	R.gui.addMenu("&amp;Tools","Bill of materials",function()
+		local file,msg = P.write()
+		if not file then
+			R.report("warning",msg)
+			return
+		end
+		for _,l in ipairs(P.list()) do
+			print(l.count.." x "..l.comp.." "..l.value..": "..table.concat(l.refs," "))
+		end
+		R.report("info","Bill of materials written to "..file)
+	end)
+
+	-- The status bar counts the parts when one is placed or deleted (the events give the schematic)
+	local function count(sch)
+		local n = 0
+		for _,l in ipairs(P.list(sch) or {}) do n = n + l.count end
+		R.gui.message("Parts: "..n)
+	end
+	R.events.subscribe("placed",count,name)
+	R.events.subscribe("deleted",count,name)
+end
+
+return P
+</pre></div></div><br><hr>Made from <a class="externalLink" href="https://github.com/rigeda/rigeda/blob/master/doc/tutorials/bom.md" title="External link to https://github.com/rigeda/rigeda/blob/master/doc/tutorials/bom.md" target="_blank">doc/tutorials/bom.md</a> in rigeda. Back to <a title="Documentation - Milind, 12/17/2026, 6:23:00 PM" href="https://rigeda.org/docs/Documentation.html">the documentation</a>.<br></div>
+</main>
+</div>
+
+<footer class="footer">
+<div class="wrap foot">
+<span class="grow">© 2026 Rigeda · MIT License</span>
+<a href="https://github.com/rigeda/rigeda">GitHub</a>
+<a href="https://github.com/rigeda/lua-gl">lua-gl</a>
+<a href="https://github.com/rigeda/switchcap">switchcap</a>
+<a href="https://github.com/rigeda/rigeda/issues">Report an issue</a>
+</div>
+</footer>
+
+<script>
+// Mark this page in the documentation list
+(function () {
+	var page = location.pathname.split("/").pop() || "Documentation.html";
+	var links = document.querySelectorAll(".docnav a");
+	for (var i = 0; i < links.length; i++) {
+		if (links[i].getAttribute("href") === page) { links[i].className = "here"; }
+	}
+})();
+</script>
+</body>
+</html>

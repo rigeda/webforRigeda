@@ -9,10 +9,15 @@ assert(readmePath and outDir, "usage: lua readme2tw.lua <README.md> <output fold
 local GITHUB = "https://github.com/rigeda/rigeda/blob/master/"
 local TAGS = "Published rigeda excludeWikiWords"
 
--- The pages, in order, and the README's ## sections each one holds
+-- The pages, in order, and the README's ## sections each one holds, or a markdown file of rigeda's (file: relative
+-- to the README's folder; its # title line is left out)
 local PAGES = {
-	{title = "Getting started", sections = {"Run rigeda", "Make a project"},
-		intro = "Install rigeda, start it, and make your first project."},
+	{title = "Getting started", sections = {"Run rigeda", "Make a project", "Tutorials"},
+		intro = "Install rigeda, start it, make your first project, and the tutorials."},
+	{title = "Your first plugin", file = "doc/tutorials/bom.md",
+		intro = "Tutorial: a bill of materials plugin, step by step, and how to try it."},
+	{title = "Add a simulator", file = "doc/tutorials/xyce.md",
+		intro = "Tutorial: a plugin that runs Xyce in the background and shows its waveforms."},
 	{title = "User guide", sections = {"Draw a schematic", "The log", "Keys and mouse", "Preferences"},
 		intro = "Placing parts, wiring, net names, buses and arrays, properties, saving and printing, the log."},
 	{title = "Components and libraries", sections = {"Components, symbols and schematics",
@@ -38,6 +43,22 @@ local function readFile(p)
 	return s
 end
 
+local readmeDir = readmePath:match("^(.*)[/\\]") or "."
+
+-- The lines of a file page (without its # title line), and the page of each file's name (for links like (bom.md))
+local pageOfFile = {}
+local function fileLines(p)
+	local lines = {}
+	for line in (readFile(readmeDir .. "/" .. p.file) .. "\n"):gmatch("(.-)\n") do
+		if not (#lines == 0 and line:match("^# ")) then lines[#lines + 1] = line end
+	end
+	while lines[1] == "" do table.remove(lines, 1) end
+	return lines
+end
+for _, p in ipairs(PAGES) do
+	if p.file then pageOfFile[p.file:match("([^/]+)$")] = p.title end
+end
+
 -- Split the README into its ## sections: name -> list of lines
 local sections, order = {}, {}
 do
@@ -60,7 +81,7 @@ local function anchor(h)
 end
 local pageOfAnchor = {}
 for _, p in ipairs(PAGES) do
-	for _, s in ipairs(p.sections) do
+	for _, s in ipairs(p.sections or {}) do
 		assert(sections[s], "no section in the README: " .. s)
 		pageOfAnchor[anchor(s)] = p.title
 		for _, l in ipairs(sections[s]) do
@@ -72,7 +93,7 @@ end
 for _, s in ipairs(order) do
 	local used
 	for _, p in ipairs(PAGES) do
-		for _, ps in ipairs(p.sections) do used = used or ps == s end
+		for _, ps in ipairs(p.sections or {}) do used = used or ps == s end
 	end
 	if not used then io.stderr:write("note: README section not on any page: " .. s .. "\n") end
 end
@@ -97,9 +118,13 @@ local function inline(s)
 	end)
 	-- Links
 	s = s:gsub("%[([^%]]+)%]%(([^%)]+)%)", function(text, url)
+		local readmeAnchor = url:match("README%.md(#.+)$")	-- a tutorial's link to a README section
+		if readmeAnchor then url = readmeAnchor end
 		if url:match("^#") then
 			local page = pageOfAnchor[url:sub(2)]
 			return page and ("[[" .. text .. "|" .. page .. "]]") or text
+		elseif pageOfFile[url:match("[^/]+$")] then
+			return "[[" .. text .. "|" .. pageOfFile[url:match("[^/]+$")] .. "]]"
 		elseif url:match("^https?:") then
 			return "[[" .. text .. "|" .. url .. "]]"
 		elseif url:match("^%.%./") then
@@ -208,14 +233,20 @@ end
 local list = {}
 for _, p in ipairs(PAGES) do
 	local parts = {"<<showtoc>>", "", p.intro, ""}
-	for _, s in ipairs(p.sections) do
+	local source = "rigeda's [[README|https://github.com/rigeda/rigeda#readme]]"
+	if p.file then
+		local text = convert(fileLines(p))
+		parts[#parts + 1] = text
+		parts[#parts + 1] = ""
+		source = "[[" .. p.file .. "|" .. GITHUB .. p.file .. "]] in rigeda"
+	end
+	for _, s in ipairs(p.sections or {}) do
 		parts[#parts + 1] = "! " .. inline(s)
 		parts[#parts + 1] = convert(sections[s])
 		parts[#parts + 1] = ""
 	end
 	parts[#parts + 1] = "----"
-	parts[#parts + 1] = "Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. "
-		.. "Back to [[the documentation|Documentation]]."
+	parts[#parts + 1] = "Made from " .. source .. ". Back to [[the documentation|Documentation]]."
 	writeFile(outDir .. "/" .. p.title .. ".tw2.txt", table.concat(parts, "\n") .. "\n")
 	list[#list + 1] = p.title .. "|" .. TAGS
 end

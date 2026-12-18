@@ -6841,10 +6841,10 @@ onclick=&quot;
 	'$2'!='$'+'2'?'$2':tip;
 }}&gt;&gt;</pre>
 </div>
-<div title="Getting started" creator="Milind" modifier="Milind" created="202612172043" modified="202612180223" tags="Published rigeda excludeWikiWords" changecount="6">
+<div title="Getting started" creator="Milind" modifier="Milind" created="202612172043" modified="202612180242" tags="Published rigeda excludeWikiWords" changecount="8">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
-Install rigeda, start it, make your first project, and the tutorials.
+Install rigeda, start it, and make your first project.
 
 ! Run rigeda
 # Install Lua 5.3 with wxLua, LuaTerminal, LuaLogging, lfs, tableUtils, submodsearcher and lua-gl on the package path (folders beside this one). For background simulations add Lanes ({{{lanes.lua}}} and {{{lanes_core}}}).
@@ -6880,18 +6880,13 @@ The application's libraries (basic and sheets, and the ones you add to them) are
 # To take it out again: right click it &gt; Remove from the application's libraries. Its folder stays.
 
 ! Tutorials
-Two step-by-step tutorials write a plugin and explain its code as they go, then show how to try it:
-
-* [[Your first plugin|Your first plugin]]: ''bom'', a bill of materials of the schematic. A menu item, the parts and their properties, a CSV file, settings, events and the plugin's own functions. Nothing to install.
-* [[Add a simulator|Add a simulator]]: ''xyce'' runs the Xyce simulator in the background and shows its waveforms, with the netlister and ngspice plugins doing much of the work.
-
-Their plugins are in {{{doc/tutorials/bom}}} and {{{doc/tutorials/xyce}}}, and the tests run them.
+The [[tutorials|Tutorials]] on the website write a plugin step by step, explain its code as they go, then show how to try it: [[Your first plugin|Your first plugin]] (a bill of materials) and [[Add a simulator|Add a simulator]] (Xyce). Their plugins are in {{{doc/tutorials/bom}}} and {{{doc/tutorials/xyce}}}, and the tests run them (with {{{XYCE=&lt;Xyce program&gt;}}} the real Xyce).
 
 ----
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="User guide" creator="Milind" modifier="Milind" created="202612172043" modified="202612180223" tags="Published rigeda excludeWikiWords" changecount="5">
+<div title="User guide" creator="Milind" modifier="Milind" created="202612172043" modified="202612180242" tags="Published rigeda excludeWikiWords" changecount="6">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 Placing parts, wiring, net names, buses and arrays, properties, saving and printing, the log.
@@ -7010,7 +7005,7 @@ Edit &gt; Preferences:
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="Components and libraries" creator="Milind" modifier="Milind" created="202612172043" modified="202612180223" tags="Published rigeda excludeWikiWords" changecount="5">
+<div title="Components and libraries" creator="Milind" modifier="Milind" created="202612172043" modified="202612180242" tags="Published rigeda excludeWikiWords" changecount="6">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 Parts, blocks and top level schematics, and what a library's code does.
@@ -7103,7 +7098,7 @@ Every part has a blocking rectangle over its body (View &gt; Show blocking recta
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="Simulation" creator="Milind" modifier="Milind" created="202612172043" modified="202612180223" tags="Published rigeda excludeWikiWords" changecount="5">
+<div title="Simulation" creator="Milind" modifier="Milind" created="202612172043" modified="202612180242" tags="Published rigeda excludeWikiWords" changecount="6">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 ngspice in the background, the waveform viewer, and switched capacitor circuits.
@@ -7144,7 +7139,7 @@ The switchcap plugin and library ([[rigeda/switchcap|https://github.com/rigeda/s
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="Writing plugins" creator="Milind" modifier="Milind" created="202612172043" modified="202612180223" tags="Published rigeda excludeWikiWords" changecount="5">
+<div title="Writing plugins" creator="Milind" modifier="Milind" created="202612172043" modified="202612180242" tags="Published rigeda excludeWikiWords" changecount="6">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 The plugin manager, the plugins rigeda ships, and long work in the background.
@@ -7198,7 +7193,7 @@ local job = rigeda.jobs.start{
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="The Lua API" creator="Milind" modifier="Milind" created="202612172043" modified="202612180223" tags="Published rigeda excludeWikiWords" changecount="5">
+<div title="The Lua API" creator="Milind" modifier="Milind" created="202612172043" modified="202612180242" tags="Published rigeda excludeWikiWords" changecount="6">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 Projects, schematics, instances and nets, from plugins or the Lua terminal.
@@ -7227,7 +7222,7 @@ rigeda.Instance.hello = function(inst) return &quot;I am &quot;..inst.ref end   
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="Connecting an AI" creator="Milind" modifier="Milind" created="202612172043" modified="202612180223" tags="Published rigeda excludeWikiWords" changecount="5">
+<div title="Connecting an AI" creator="Milind" modifier="Milind" created="202612172043" modified="202612180242" tags="Published rigeda excludeWikiWords" changecount="6">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 The MCP server: connect Claude Code, the tools and the admin token.
@@ -7244,7 +7239,7 @@ Tools &gt; MCP server also has a Start/Stop button and the list of calls. A simu
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="Tests and layout" creator="Milind" modifier="Milind" created="202612172043" modified="202612180223" tags="Published rigeda excludeWikiWords" changecount="5">
+<div title="Tests and layout" creator="Milind" modifier="Milind" created="202612172043" modified="202612180242" tags="Published rigeda excludeWikiWords" changecount="6">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 The automatic tests, how to run and add them, and where things are in the repository.
@@ -7264,7 +7259,7 @@ The switchcap plugin has its own tests in its repository ({{{switchcap/rigeda/te
 !! Run them
 
 # Open a terminal in the {{{test}}} folder.
-# Run {{{lua run.lua}}}. It takes about 10 seconds. Each group prints its name ({{{== netlister: hierarchy}}}); a check that fails prints {{{FAIL [group] what was checked (got ..., expected ...)}}} and the line in {{{run.lua}}}. The last line is the count: {{{1228 passed, 0 failed}}}.
+# Run {{{lua run.lua}}}. It takes about 10 seconds. Each group prints its name ({{{== netlister: hierarchy}}}); a check that fails prints {{{FAIL [group] what was checked (got ..., expected ...)}}} and the line in {{{run.lua}}}. The last line is the count: {{{1213 passed, 0 failed}}}.
 # Run {{{lua checkglobals.lua}}}: it should print {{{0 problem(s)}}}. (It uses the {{{luac}}} next to {{{lua}}}; give another as its argument.)
 # Go back to the rigeda folder and run {{{luacheck src plugins tools test}}}: it should print {{{0 warnings / 0 errors}}}.
 
@@ -7303,7 +7298,7 @@ tools/                   makebasic.lua, makesheets.lua, symbols.lua (drawings fr
 test/                    tests, the test library, test projects (test/projects/RLC)
 doc/Plan.md              the plan
 doc/Tasks.md             the task stack (what is next)
-doc/tutorials/           the tutorials and their plugins (bom, xyce)
+doc/tutorials/           the tutorials' plugins (bom, xyce; the tutorials are on the website)
 }}}
 
 ! License
@@ -7313,12 +7308,11 @@ MIT (see {{{LICENSE}}}). lua-gl, which rigeda is built on, is MIT too.
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="Documentation" creator="Milind" modifier="Milind" created="202612172043" modified="202612180223" tags="Published rigeda excludeWikiWords" changecount="5">
+<div title="Documentation" creator="Milind" modifier="Milind" created="202612172043" modified="202612180242" tags="Published rigeda excludeWikiWords" changecount="6">
 <pre>rigeda's documentation, a page per subject:
 
-* [[Getting started]]: Install rigeda, start it, make your first project, and the tutorials.
-* [[Your first plugin]]: Tutorial: a bill of materials plugin, step by step, and how to try it.
-* [[Add a simulator]]: Tutorial: a plugin that runs Xyce in the background and shows its waveforms.
+* [[Getting started]]: Install rigeda, start it, and make your first project.
+* [[Tutorials]]: write a plugin step by step, with its code explained, and try it.
 * [[User guide]]: Placing parts, wiring, net names, buses and arrays, properties, saving and printing, the log.
 * [[Components and libraries]]: Parts, blocks and top level schematics, and what a library's code does.
 * [[Simulation]]: ngspice in the background, the waveform viewer, and switched capacitor circuits.
@@ -8263,7 +8257,7 @@ The events rigeda and its plugins send. Listen with rigeda.events.subscribe(name
 Back to [[the API reference|API reference]].
 </pre>
 </div>
-<div title="Your first plugin" creator="Milind" modifier="Milind" created="202612180223" modified="202612180224" tags="Published rigeda excludeWikiWords" changecount="2">
+<div title="Your first plugin" creator="Milind" modifier="Milind" created="202612180223" modified="202612180241" tags="Published rigeda excludeWikiWords Tutorial" changecount="3">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 Tutorial: a bill of materials plugin, step by step, and how to try it.
@@ -8446,7 +8440,7 @@ If the plugin has an error, the plugin manager shows it in red with the message,
 
 ! Next
 
-* [[Add a simulator|Add a simulator]]: a larger plugin that runs Xyce and shows its waveforms.
+* [[Add a simulator|Add a simulator]]: a larger plugin that runs Xyce and shows its waveforms. All the tutorials are in [[Tutorials]].
 * The plugins that come with rigeda are in its {{{plugins}}} folder; {{{plugins/instances/init.lua}}} is a small one.
 * [[The Lua API|The Lua API]], and in the Lua terminal {{{help()}}} and {{{find(&quot;text&quot;)}}}.
 
@@ -8454,7 +8448,7 @@ If the plugin has an error, the plugin manager shows it in red with the message,
 
 {{{
 -- bom plugin: a bill of materials of the open schematic, the plugin of the tutorial &quot;Your first plugin&quot;
--- (doc/tutorials/bom.md).
+-- (https://rigeda.org/docs/Your_first_plugin.html).
 --
 -- Settings: property = the property that is the value (default &quot;VALUE&quot;); file = the CSV file's name, in the
 -- schematic's folder (default &quot;&lt;schematic&gt;.bom.csv&quot;).
@@ -8567,10 +8561,10 @@ return P
 }}}
 
 ----
-Made from [[doc/tutorials/bom.md|https://github.com/rigeda/rigeda/blob/master/doc/tutorials/bom.md]] in rigeda. Back to [[the documentation|Documentation]].
+Back to [[the tutorials|Tutorials]] or [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="Add a simulator" creator="Milind" modifier="Milind" created="202612180223" modified="202612180223" tags="Published rigeda excludeWikiWords" changecount="1">
+<div title="Add a simulator" creator="Milind" modifier="Milind" created="202612180223" modified="202612180241" tags="Published rigeda excludeWikiWords Tutorial" changecount="2">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 Tutorial: a plugin that runs Xyce in the background and shows its waveforms.
@@ -8587,7 +8581,7 @@ A simulator plugin does four things:
 Other plugins already do much of this work, and the plugin uses them:
 
 * the ''netlister'' plugin writes the netlist ({{{netlist(sch, mode)}}});
-* the ''ngspice'' plugin reads raw files ({{{readRaw(text)}}}). Xyce writes its results in the same raw file format as ngspice (with its option {{{-r}}}), so the reader needs no change;
+* the ''ngspice'' plugin reads raw files ({{{readRaw(text)}}}). Xyce writes its results in the same raw file format as ngspice (with its option {{{-r}}}). The reader skips the empty lines Xyce puts between the points, so it reads both;
 * ''rigeda.jobs'' runs a program in the background;
 * the ''waves'' plugin shows whatever comes with {{{simulationDone}}}.
 
@@ -8595,7 +8589,9 @@ So the plugin is about 120 lines. It is in rigeda's folder, {{{doc/tutorials/xyc
 
 ! Before you start: install Xyce
 
-Download Xyce from [[xyce.sandia.gov|https://xyce.sandia.gov/downloads/]] (the serial version is enough) and install it. Note the folder it goes to: the plugin needs the program, {{{Xyce.exe}}} on Windows, in the {{{bin}}} folder of the installation.
+Download Xyce from [[xyce.sandia.gov|https://xyce.sandia.gov/downloads/]]: on its Executables page, the Windows installer (serial; tested with Xyce 7.10). The download is a zip with the installer, {{{Install_XyceNF_7.10.0.exe}}}, in it. The installer puts Xyce in {{{C:/Program Files/Xyce 7.10 NORAD}}}, with the program, {{{Xyce.exe}}}, in its {{{bin}}} folder. (The installer only copies files: 7-Zip can also unpack it into any folder, without installing.)
+
+To see that it works, open a command prompt in the {{{bin}}} folder and type {{{Xyce -v}}}: it prints its version.
 
 ! 1. The plugin's table
 
@@ -8658,7 +8654,7 @@ end
 
 ! 4. Read the results
 
-When Xyce ends, {{{finish}}} reads its log for errors and its raw file for the results. The ngspice plugin's {{{readRaw}}} turns the raw file into plots: one for each analysis, with its signals. {{{results:plot(kind)}}} finds a plot of a kind, the same as in the ngspice plugin's results, so the waveform viewer can use either.
+When Xyce ends, {{{finish}}} reads its log for errors and its raw file for the results. Xyce writes a long message on several lines, the ones after the first starting with a space, so {{{finish}}} joins them before it looks for the errors. The ngspice plugin's {{{readRaw}}} turns the raw file into plots: one for each analysis, with its signals. {{{results:plot(kind)}}} finds a plot of a kind, the same as in the ngspice plugin's results, so the waveform viewer can use either.
 
 Then {{{R.events.emit(&quot;simulationDone&quot;, sch, results)}}} tells every plugin that listens: the waveform viewer shows the plots, and your own plugin could check the results too.
 
@@ -8667,10 +8663,19 @@ Then {{{R.events.emit(&quot;simulationDone&quot;, sch, results)}}} tells every p
 local function finish(run)
 	local res = {deck = run.deck,raw = run.raw,log = run.log,problems = {},plots = {}}
 	for _,p in ipairs(run.problems or {}) do res.problems[#res.problems + 1] = &quot;netlist: &quot;..p end
+	-- Xyce's messages in its log: a line that starts with a space goes on from the line before
+	local msgs = {}
 	for line in (R.files.readFile(run.log) or &quot;&quot;):gmatch(&quot;[^\r\n]+&quot;) do
-		local l = line:lower()
-		if l:match(&quot;^%s*netlist error&quot;) or l:match(&quot;^%s*error&quot;) or l:match(&quot;^%s*user fatal&quot;) or l:match(&quot;^%s*fatal&quot;) then
-			res.problems[#res.problems + 1] = &quot;Xyce: &quot;..line
+		if line:match(&quot;^%s&quot;) and #msgs &gt; 0 then
+			msgs[#msgs] = msgs[#msgs]..&quot; &quot;..line:match(&quot;^%s*(.-)$&quot;)
+		else
+			msgs[#msgs + 1] = line
+		end
+	end
+	for _,m in ipairs(msgs) do
+		local l = m:lower()
+		if l:match(&quot;^netlist error&quot;) or l:match(&quot;^error&quot;) or l:match(&quot;^user fatal&quot;) or l:match(&quot;^fatal&quot;) then
+			res.problems[#res.problems + 1] = &quot;Xyce: &quot;..m
 		end
 	end
 	local raw = R.files.readFile(run.raw)
@@ -8748,13 +8753,13 @@ return P
 ! Try it out
 
 # ''Add it.'' Plugins &gt; Plugin manager &gt; ''Add...'', choose the folder {{{doc/tutorials/xyce}}} in rigeda's folder (or your own copy of it) and keep the name {{{xyce}}}. The netlister, ngspice and waves plugins are in the list already.
-# ''Tell it where Xyce is.'' Select xyce &gt; ''Settings...'' and type the folder of the installation (Lua strings take {{{/}}} in Windows paths):&lt;html&gt;&lt;pre&gt;{xyce = &quot;C:/Program Files/Xyce &amp;lt;version&amp;gt;/bin&quot;}&lt;/pre&gt;&lt;/html&gt; Skip this if {{{Xyce}}} runs from a command prompt. Then click ''Load now''.
+# ''Tell it where Xyce is.'' Select xyce &gt; ''Settings...'' and type the folder of the installation (Lua strings take {{{/}}} in Windows paths):&lt;html&gt;&lt;pre&gt;{xyce = &quot;C:/Program Files/Xyce 7.10 NORAD/bin&quot;}&lt;/pre&gt;&lt;/html&gt; Skip this if {{{Xyce}}} runs from a command prompt. Then click ''Load now''.
 # ''Draw a circuit.'' For example an RC low pass: a voltage source V1 with {{{TRAN}}} = {{{PULSE(0 1 0 1n 1n 5m 10m)}}}, R1 = 1k from {{{in}}} to {{{out}}}, C1 = 1u from {{{out}}} to ground, and a SPICE directive with {{{.tran 10u 3m}}}.
-# ''Simulate.'' Tools &gt; Simulate (Xyce), or Shift+F9. Xyce's messages show in the log panel and the waveform viewer opens with the plots. The files are in the folder {{{sim}}} beside the schematic: {{{&lt;schematic&gt;.xyce.cir}}}, {{{.raw}}} and {{{.log}}}.
+# ''Simulate.'' Tools &gt; Simulate (Xyce), or Shift+F9. Xyce's messages show in the log panel and the waveform viewer opens with the plots. The files are in the folder {{{sim}}} beside the schematic: {{{&lt;schematic&gt;.xyce.cir}}}, {{{.raw}}} and {{{.log}}}. Xyce's log says &quot;Netlist warning: No print specified&quot;: that is fine, the raw file has every signal.
 # ''Compare.'' Tools &gt; Simulate (ngspice), or F9, simulates the same schematic with ngspice.
 # ''From the Lua terminal:''&lt;html&gt;&lt;pre&gt;xyce = rigeda.plugins.get(&quot;xyce&quot;)&amp;#10;xyce.start(nil, function(res, problems) print(res and #res.plots or problems[1]) end)&amp;#10;v, t = xyce.last:plot(&quot;tran&quot;):get(&quot;out&quot;)&amp;#10;print(#t, v[#v])&lt;/pre&gt;&lt;/html&gt;
 
-If Xyce cannot read the netlist, its error (&quot;Netlist error in file ... at or near line ...&quot;) shows as a warning; open the {{{.cir}}} file at that line. The netlist is written in ngspice's form, and Xyce reads most of it. A part whose line or model is written only for ngspice (a {{{.control}}} block, for example) needs a change for Xyce: the netlist lines come from the library's netlist guidance (see [[Libraries|Components and libraries]]).
+If Xyce cannot read the netlist, its error (&quot;Netlist error in file ... at or near line ...&quot;, with what is wrong) shows as a warning; open the {{{.cir}}} file at that line. The netlist is written in ngspice's form, and Xyce reads most of it. A part whose line or model is written only for ngspice (a {{{.control}}} block, for example) needs a change for Xyce: the netlist lines come from the library's netlist guidance (see [[Libraries|Components and libraries]]).
 
 ! Where to go from here
 
@@ -8766,8 +8771,9 @@ If Xyce cannot read the netlist, its error (&quot;Netlist error in file ... at o
 
 {{{
 -- xyce plugin: simulates the open schematic with Xyce and shows the waveforms, the plugin of the tutorial &quot;Add a
--- simulator&quot; (doc/tutorials/xyce.md). The netlister plugin writes the netlist; Xyce writes its results as a raw file,
--- which the ngspice plugin reads; simulationDone(sch, results) then shows them in the waveform viewer.
+-- simulator&quot; (https://rigeda.org/docs/Add_a_simulator.html). The netlister plugin writes the netlist; Xyce writes its
+-- results as a raw file, which the ngspice plugin reads; simulationDone(sch, results) then shows them in the waveform
+-- viewer.
 -- The files go to the schematic's folder: sim/&lt;name&gt;.xyce.cir, .xyce.raw and .xyce.log.
 --
 -- Settings: xyce = the Xyce program, or its folder (default: Xyce on the PATH).
@@ -8823,10 +8829,19 @@ end
 local function finish(run)
 	local res = {deck = run.deck,raw = run.raw,log = run.log,problems = {},plots = {}}
 	for _,p in ipairs(run.problems or {}) do res.problems[#res.problems + 1] = &quot;netlist: &quot;..p end
+	-- Xyce's messages in its log: a line that starts with a space goes on from the line before
+	local msgs = {}
 	for line in (R.files.readFile(run.log) or &quot;&quot;):gmatch(&quot;[^\r\n]+&quot;) do
-		local l = line:lower()
-		if l:match(&quot;^%s*netlist error&quot;) or l:match(&quot;^%s*error&quot;) or l:match(&quot;^%s*user fatal&quot;) or l:match(&quot;^%s*fatal&quot;) then
-			res.problems[#res.problems + 1] = &quot;Xyce: &quot;..line
+		if line:match(&quot;^%s&quot;) and #msgs &gt; 0 then
+			msgs[#msgs] = msgs[#msgs]..&quot; &quot;..line:match(&quot;^%s*(.-)$&quot;)
+		else
+			msgs[#msgs + 1] = line
+		end
+	end
+	for _,m in ipairs(msgs) do
+		local l = m:lower()
+		if l:match(&quot;^netlist error&quot;) or l:match(&quot;^error&quot;) or l:match(&quot;^user fatal&quot;) or l:match(&quot;^fatal&quot;) then
+			res.problems[#res.problems + 1] = &quot;Xyce: &quot;..m
 		end
 	end
 	local raw = R.files.readFile(run.raw)
@@ -8888,7 +8903,20 @@ return P
 }}}
 
 ----
-Made from [[doc/tutorials/xyce.md|https://github.com/rigeda/rigeda/blob/master/doc/tutorials/xyce.md]] in rigeda. Back to [[the documentation|Documentation]].
+Back to [[the tutorials|Tutorials]] or [[the documentation|Documentation]].
+</pre>
+</div>
+<div title="Tutorials" creator="Milind" modifier="Milind" created="202612180241" modified="202612180241" tags="Published rigeda excludeWikiWords" changecount="1">
+<pre>Step-by-step tutorials. Each one writes a plugin, explains its code as it goes, and then shows how to try it out in rigeda. Start with the first one if you have not written a plugin yet.
+
+|!Tutorial|!The plugin it writes|!What it shows|
+|[[Your first plugin]]|''bom'': a bill of materials of the schematic, as a CSV file. Nothing to install.|A plugin's folder and table, init, a menu item, reading the parts and their properties, writing a file, settings, events, the plugin's own functions, reloading after a change.|
+|[[Add a simulator]]|''xyce'': simulates the schematic with Xyce in the background and shows the waveforms.|Using other plugins (the netlister and the ngspice plugin's raw file reader), running a program as a background job, reading its results, the {{{simulationDone}}} event.|
+
+The plugins are in rigeda's folder, {{{doc/tutorials/&lt;name&gt;/init.lua}}}, and rigeda's tests run them, so the code in the tutorials works with the rigeda it comes with.
+
+----
+Back to [[the documentation|Documentation]].
 </pre>
 </div>
 </div>

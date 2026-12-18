@@ -9,6 +9,7 @@ which publishes the files as they are.
 | `index.html`, `css/style.css` | the home page |
 | `docs/`, `css/docs.css` | the documentation pages, made by LuaTiddly from the wiki (do not edit them by hand) |
 | `wiki/rigeda.html` | the documentation wiki (TiddlyWiki Classic); its tiddlers tagged Published are the pages |
+| `tools/checktutorials.lua` | checks the code in the tutorials against their plugins in rigeda |
 | `tools/readme2tw.lua` | makes the documentation tiddlers from rigeda's README.md (rigeda's `tools/apidoc.lua` makes the API reference ones) |
 | `tools/luatiddly/` | LuaTiddly's configuration and the page template for the docs |
 | `images/hero.png` | the hero image (how it is made: `images/hero-src/README.md`) |
@@ -32,6 +33,13 @@ To look at the site before pushing: open `index.html` in a browser.
    edit them in the wiki).
    (Or edit the tiddlers in the wiki itself. A tiddler tagged Published is a page; tag it excludeWikiWords too.
    If the wiki is open in a browser, reload it before saving there.)
+
+   The tutorials are written in the wiki only: the page Tutorials lists them, and each is tagged Tutorial. Its
+   plugin is in rigeda (`doc/tutorials/<name>/init.lua`, which the page names), where rigeda's tests run it. Its
+   code blocks must be parts of that file and its last one the whole file; check them with
+   ```
+   lua tools/checktutorials.lua
+   ```
 2. Make the pages with LuaTiddly (Lua 5.3):
    ```
    lua <LuaTiddly>/Source/InternalC/LuaTiddly.lua tools/luatiddly/Config.lua

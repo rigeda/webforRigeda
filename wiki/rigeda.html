@@ -8257,7 +8257,7 @@ The events rigeda and its plugins send. Listen with rigeda.events.subscribe(name
 Back to [[the API reference|API reference]].
 </pre>
 </div>
-<div title="Your first plugin" creator="Milind" modifier="Milind" created="202612180223" modified="202612180241" tags="Published rigeda excludeWikiWords Tutorial" changecount="3">
+<div title="Your first plugin" creator="Milind" modifier="Milind" created="202612180223" modified="202612180317" tags="Published rigeda excludeWikiWords Tutorial" changecount="4">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 Tutorial: a bill of materials plugin, step by step, and how to try it.
@@ -8288,14 +8288,60 @@ local P = {
 * {{{_VERSION}}} and {{{_DESCRIPTION}}} are shown in the plugin manager.
 * {{{requires}}} lists the plugins that must load before this one. bom needs none.
 
-Two variables keep what {{{init}}} is given (step 6):
+Two variables keep what {{{init}}} is given (step 3):
 
 {{{
 local R			-- rigeda, given to init
 local settings	-- this plugin's settings, given to init
 }}}
 
-! 3. Read a part's value
+! 3. init: a menu item
+
+rigeda calls {{{P.init(rigeda, settings)}}} when the plugin loads: it is where the plugin starts. Here the plugin adds what the user sees. {{{R.gui.addMenu(menu, label, action)}}} adds a menu item. {{{print}}} goes to the log panel under the drawing, and {{{R.report(level, text)}}} shows a message there and in the status bar.
+
+A click on the menu item calls {{{P.write}}} (step 7), which makes the list with {{{P.list}}} (step 6), which reads each part's value with {{{valueOf}}} (step 5). In the file, {{{init}}} comes after those functions: rigeda calls it only when the whole file has run, so they are there by then.
+
+{{{
+-- The plugin's start: rigeda calls it when the plugin loads, with its settings
+function P.init(rigeda,s)
+	R = rigeda
+	settings = s or {}
+
+	-- Tools &gt; Bill of materials: write the file and list the lines in the log
+	R.gui.addMenu(&quot;&amp;Tools&quot;,&quot;Bill of materials&quot;,function()
+		local file,msg = P.write()
+		if not file then
+			R.report(&quot;warning&quot;,msg)
+			return
+		end
+		for _,l in ipairs(P.list()) do
+			print(l.count..&quot; x &quot;..l.comp..&quot; &quot;..l.value..&quot;: &quot;..table.concat(l.refs,&quot; &quot;))
+		end
+		R.report(&quot;info&quot;,&quot;Bill of materials written to &quot;..file)
+	end)
+}}}
+
+! 4. init: listen to events
+
+rigeda sends ''events'' when things happen: a part was placed, a part was deleted, a schematic was opened ... {{{R.events.subscribe(event, function, owner)}}} calls the function each time. The owner is the plugin's name, so that rigeda can unsubscribe it when the plugin is reloaded. {{{placed}}} and {{{deleted}}} give the schematic (and the instance), and {{{R.gui.message}}} writes in the status bar:
+
+{{{
+	-- The status bar counts the parts when one is placed or deleted (the events give the schematic)
+	local function count(sch)
+		local n = 0
+		for _,l in ipairs(P.list(sch) or {}) do n = n + l.count end
+		R.gui.message(&quot;Parts: &quot;..n)
+	end
+	R.events.subscribe(&quot;placed&quot;,count,name)
+	R.events.subscribe(&quot;deleted&quot;,count,name)
+end
+
+return P
+}}}
+
+{{{help(&quot;events&quot;)}}} in the Lua terminal lists every event and what it gives.
+
+! 5. Read a part's value
 
 Each part on a schematic is an ''instance''. {{{inst:getProperty(name)}}} gives a property that was set on the part. If it was never set, the part has its component's default, which {{{inst:propertyDefs()}}} lists:
 
@@ -8312,7 +8358,7 @@ local function valueOf(inst,prop)
 end
 }}}
 
-! 4. Make the list
+! 6. Make the list
 
 {{{R.schematic()}}} is the open schematic and {{{sch:instances()}}} its instances. Each instance has its reference ({{{inst.ref}}}, such as R1) and its component's name ({{{inst.comp}}}, such as R). Ground symbols and SPICE directives have references that start with {{{#}}}: they are not parts, so the list leaves them out.
 
@@ -8349,7 +8395,7 @@ end
 
 {{{P.list}}} is in the plugin's table, so it is part of the plugin's API: the Lua terminal and other plugins can call it (Try it out, step 5). When something goes wrong it returns {{{nil}}} and the reason, as rigeda's own functions do.
 
-! 5. Write the CSV file
+! 7. Write the CSV file
 
 A value such as {{{2k, 1%}}} has a comma, so in a CSV file it goes in quotes:
 
@@ -8382,50 +8428,6 @@ function P.write(sch,file)
 	return file
 end
 }}}
-
-! 6. init: a menu item
-
-rigeda calls {{{P.init(rigeda, settings)}}} when the plugin loads. Here the plugin adds what the user sees. {{{R.gui.addMenu(menu, label, action)}}} adds a menu item. {{{print}}} goes to the log panel under the drawing, and {{{R.report(level, text)}}} shows a message there and in the status bar:
-
-{{{
--- The plugin's start: rigeda calls it when the plugin loads, with its settings
-function P.init(rigeda,s)
-	R = rigeda
-	settings = s or {}
-
-	-- Tools &gt; Bill of materials: write the file and list the lines in the log
-	R.gui.addMenu(&quot;&amp;Tools&quot;,&quot;Bill of materials&quot;,function()
-		local file,msg = P.write()
-		if not file then
-			R.report(&quot;warning&quot;,msg)
-			return
-		end
-		for _,l in ipairs(P.list()) do
-			print(l.count..&quot; x &quot;..l.comp..&quot; &quot;..l.value..&quot;: &quot;..table.concat(l.refs,&quot; &quot;))
-		end
-		R.report(&quot;info&quot;,&quot;Bill of materials written to &quot;..file)
-	end)
-}}}
-
-! 7. init: listen to events
-
-rigeda sends ''events'' when things happen: a part was placed, a part was deleted, a schematic was opened ... {{{R.events.subscribe(event, function, owner)}}} calls the function each time. The owner is the plugin's name, so that rigeda can unsubscribe it when the plugin is reloaded. {{{placed}}} and {{{deleted}}} give the schematic (and the instance), and {{{R.gui.message}}} writes in the status bar:
-
-{{{
-	-- The status bar counts the parts when one is placed or deleted (the events give the schematic)
-	local function count(sch)
-		local n = 0
-		for _,l in ipairs(P.list(sch) or {}) do n = n + l.count end
-		R.gui.message(&quot;Parts: &quot;..n)
-	end
-	R.events.subscribe(&quot;placed&quot;,count,name)
-	R.events.subscribe(&quot;deleted&quot;,count,name)
-end
-
-return P
-}}}
-
-{{{help(&quot;events&quot;)}}} in the Lua terminal lists every event and what it gives.
 
 ! Try it out
 
@@ -8564,7 +8566,7 @@ return P
 Back to [[the tutorials|Tutorials]] or [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="Add a simulator" creator="Milind" modifier="Milind" created="202612180223" modified="202612180241" tags="Published rigeda excludeWikiWords Tutorial" changecount="2">
+<div title="Add a simulator" creator="Milind" modifier="Milind" created="202612180223" modified="202612180317" tags="Published rigeda excludeWikiWords Tutorial" changecount="3">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 Tutorial: a plugin that runs Xyce in the background and shows its waveforms.
@@ -8605,7 +8607,32 @@ local P = {
 }
 }}}
 
-! 2. Find Xyce
+! 2. init: the menu item
+
+rigeda calls {{{P.init}}} when the plugin loads: it is where the plugin starts. It adds the menu item Tools &gt; Simulate (Xyce), with the key Shift+F9, which starts a simulation and reports the problems:
+
+{{{
+-- The plugin's start: rigeda calls it when the plugin loads, with its settings. Adds Tools &gt; Simulate (Xyce)
+function P.init(rigeda,s)
+	R = rigeda
+	settings = s or {}
+	R.gui.addMenu(&quot;&amp;Tools&quot;,&quot;Simulate (&amp;Xyce)&quot;,function()
+		P.start(nil,function(res,problems)
+			problems = res and res.problems or problems
+			for _,p in ipairs(problems) do R.report(&quot;warning&quot;,p) end
+			if res then
+				R.report(&quot;info&quot;,&quot;Xyce: &quot;..#res.plots..&quot; plots, &quot;..#problems..&quot; problems&quot;)
+			end
+		end)
+	end,&quot;Shift+F9&quot;)
+end
+
+return P
+}}}
+
+A click on the menu item calls {{{P.start}}} (step 6). It writes the netlist and the command line with {{{prepare}}} (step 4), which finds Xyce with {{{P.program}}} (step 3), runs Xyce in the background, and when Xyce ends reads its results with {{{finish}}} (step 5). In the file, {{{init}}} comes after those functions: rigeda calls it only when the whole file has run, so they are there by then.
+
+! 3. Find Xyce
 
 The setting {{{xyce}}} is the program, or the folder it is in. Without it the plugin runs {{{Xyce}}} and the system finds it on the PATH:
 
@@ -8624,7 +8651,7 @@ function P.program()
 end
 }}}
 
-! 3. Write the netlist and the command
+! 4. Write the netlist and the command
 
 {{{R.plugins.get(&quot;netlister&quot;)}}} is the netlister plugin's table, and its {{{netlist}}} gives the text of the schematic's netlist and the problems it found (unconnected pins, missing values ...). The analysis ({{{.tran}}}, {{{.ac}}}, {{{.dc}}} ...) comes from a SPICE directive part on the schematic, as for ngspice.
 
@@ -8652,7 +8679,7 @@ end
 
 {{{prepare}}} is {{{local}}}: it is used only inside the plugin and is not part of its API.
 
-! 4. Read the results
+! 5. Read the results
 
 When Xyce ends, {{{finish}}} reads its log for errors and its raw file for the results. Xyce writes a long message on several lines, the ones after the first starting with a space, so {{{finish}}} joins them before it looks for the errors. The ngspice plugin's {{{readRaw}}} turns the raw file into plots: one for each analysis, with its signals. {{{results:plot(kind)}}} finds a plot of a kind, the same as in the ngspice plugin's results, so the waveform viewer can use either.
 
@@ -8696,7 +8723,7 @@ local function finish(run)
 end
 }}}
 
-! 5. Run it in the background
+! 6. Run it in the background
 
 A simulation can take a while. {{{R.jobs.process}}} runs a program without waiting for it: the window stays live, the status bar shows the job, and Tools &gt; Stop background jobs stops it. The job follows the log file as Xyce writes it, so Xyce's messages show in the log panel while it runs. When the program ends, {{{onDone}}} is called.
 
@@ -8725,29 +8752,6 @@ function P.start(sch,onDone)
 	end
 	return job
 end
-}}}
-
-! 6. init: the menu item
-
-The menu item Tools &gt; Simulate (Xyce), with the key Shift+F9, starts a simulation and reports the problems:
-
-{{{
--- The plugin's start: rigeda calls it when the plugin loads, with its settings. Adds Tools &gt; Simulate (Xyce)
-function P.init(rigeda,s)
-	R = rigeda
-	settings = s or {}
-	R.gui.addMenu(&quot;&amp;Tools&quot;,&quot;Simulate (&amp;Xyce)&quot;,function()
-		P.start(nil,function(res,problems)
-			problems = res and res.problems or problems
-			for _,p in ipairs(problems) do R.report(&quot;warning&quot;,p) end
-			if res then
-				R.report(&quot;info&quot;,&quot;Xyce: &quot;..#res.plots..&quot; plots, &quot;..#problems..&quot; problems&quot;)
-			end
-		end)
-	end,&quot;Shift+F9&quot;)
-end
-
-return P
 }}}
 
 ! Try it out

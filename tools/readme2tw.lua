@@ -11,7 +11,7 @@ local TAGS = "Published rigeda excludeWikiWords"
 
 -- The pages, in order, and the README's ## sections each one holds
 local PAGES = {
-	{title = "Getting started", sections = {"Run rigeda", "Make a project", "Tutorials"},
+	{title = "Getting started", sections = {"Run rigeda", "Dependencies", "Make a project", "Tutorials"},
 		intro = "Install rigeda, start it, and make your first project."},
 	{title = "User guide", sections = {"Draw a schematic", "The log", "Keys and mouse", "Preferences"},
 		intro = "Placing parts, wiring, net names, buses and arrays, properties, saving and printing, the log."},
@@ -27,8 +27,8 @@ local PAGES = {
 		intro = "Projects, schematics, instances and nets, from plugins or the Lua terminal."},
 	{title = "Connecting an AI", sections = {"Control rigeda from Claude Code (MCP)"},
 		intro = "The MCP server: connect Claude Code, the tools and the admin token."},
-	{title = "Tests and layout", sections = {"Tests", "Layout", "License"},
-		intro = "The automatic tests, how to run and add them, and where things are in the repository."},
+	{title = "Tests and layout", sections = {"Tests", "Windows package", "Linux package", "Layout", "License"},
+		intro = "The automatic tests, how to run and add them, how the packages are made, and where things are."},
 }
 
 local function readFile(p)

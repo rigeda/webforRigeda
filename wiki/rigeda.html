@@ -6841,17 +6841,23 @@ onclick=&quot;
 	'$2'!='$'+'2'?'$2':tip;
 }}&gt;&gt;</pre>
 </div>
-<div title="Getting started" creator="Milind" modifier="Milind" created="202612172043" modified="202612180242" tags="Published rigeda excludeWikiWords" changecount="8">
+<div title="Getting started" creator="Milind" modifier="Milind" created="202612172043" modified="202612180749" tags="Published rigeda excludeWikiWords" changecount="9">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 Install rigeda, start it, and make your first project.
 
 ! Run rigeda
-# Install Lua 5.3 with wxLua, LuaTerminal, LuaLogging, lfs, tableUtils, submodsearcher and lua-gl on the package path (folders beside this one). For background simulations add Lanes ({{{lanes.lua}}} and {{{lanes_core}}}).
+''On Windows'', install it: run {{{rigeda-&lt;version&gt;-setup.exe}}} and choose to install it for all users (Program Files, needs admin rights) or only for you. Start it from the Start menu. Or unzip {{{rigeda-&lt;version&gt;-win32.zip}}} anywhere and run {{{rigeda.exe}}} in it. Both come with ngspice. (How they are made: [[Windows package|Tests and layout]].)
+
+''On Linux'' (x86_64 or aarch64), download {{{rigeda-&lt;version&gt;-&lt;arch&gt;.AppImage}}}, make it executable ({{{chmod +x rigeda-*.AppImage}}}) and run it. Or unpack {{{rigeda-&lt;version&gt;-linux-&lt;arch&gt;.tar.gz}}} anywhere and run {{{rigeda}}} in its folder. They need GTK 3 (any desktop has it). For simulation install ngspice ({{{sudo apt install ngspice}}}, {{{sudo dnf install ngspice}}} ...). Without FUSE (some containers and WSL), run the AppImage with {{{--appimage-extract-and-run}}}. (How they are made: [[Linux package|Tests and layout]].)
+
+''From the source:''
+
+# Install Lua 5.3 and the modules in [[Dependencies|Getting started]] on the package path (the module repositories in folders beside this one, each with its {{{src}}}).
 # Start it:&lt;html&gt;&lt;pre&gt;lua &amp;lt;rigeda folder&amp;gt;/src/main.lua [-c &amp;lt;config file&amp;gt;] [project folder]&lt;/pre&gt;&lt;/html&gt;
 # A splash screen shows the version and what is loading. It closes when the main window is up (or on a click).
 
-The version is {{{major.year.month.day.build}}} ({{{1.2026.12.16.01}}}). The log, {{{rigeda.log}}}, is written in the folder rigeda is started from; the log panel under the drawing shows it (see [[The log|User guide]]).
+The version is {{{major.year.month.day.build}}} ({{{1.2026.12.16.01}}}). The log, {{{rigeda.log}}}, is written in the folder rigeda is started from; the installed rigeda ({{{rigeda.exe}}}) writes it in {{{&lt;home&gt;/.rigeda}}}, and so does rigeda when it cannot write in that folder. {{{rigeda.log.file}}} is its name, and the log panel under the drawing shows it (see [[The log|User guide]]).
 
 !! The configuration
 
@@ -6864,6 +6870,32 @@ rigeda reads the first of these files:
 It lists the plugins to load (in order, with their settings), the colors, the grid, the text style and the print scale. Paths in it are relative to its own folder, else to the rigeda folder.
 
 Your own changes go to the user file {{{&lt;home&gt;/.rigeda/config.lua}}}, which overrides the keys it has. rigeda writes it for you: the plugin list (Plugin manager), the colors and net styles (Preferences), the application's libraries (Project manager) and the libraries you trust. Set {{{splash = false}}} there to leave out the splash screen.
+
+! Dependencies
+''To run rigeda from the source.'' The Windows and Linux packages have all of these in them, except ngspice on Linux (the system's).
+
+|!Module|!What rigeda uses it for|!Where|
+|Lua 5.3|everything|[[lua.org|https://www.lua.org]]|
+|wxLua 3.2 (wxWidgets 3.2)|the GUI|[[pkulchenko/wxlua|https://github.com/pkulchenko/wxlua]]|
+|lua-gl|the drawing canvas|[[rigeda/lua-gl|https://github.com/rigeda/lua-gl]]|
+|LuaFileSystem (lfs)|files and folders|[[lunarmodules/luafilesystem|https://github.com/lunarmodules/luafilesystem]]|
+|LuaTerminal|the Lua terminal|[[aryajur/LuaTerminal|https://github.com/aryajur/LuaTerminal]]|
+|LuaLogging|the log|[[aryajur/lualogging|https://github.com/aryajur/lualogging]]|
+|tableUtils|table helpers|[[aryajur/tableUtils|https://github.com/aryajur/tableUtils]]|
+|subModSearcher|finds submodules next to their module (lua-gl's, bit's)|[[aryajur/subModSearcher|https://github.com/aryajur/subModSearcher]]|
+|bit|bit operations (lua-gl)|[[aryajur/bit|https://github.com/aryajur/bit]]|
+|Lanes 4|background Lua jobs (without it a job runs at once)|[[LuaLanes/lanes|https://github.com/LuaLanes/lanes]]|
+|LuaSocket and dkjson|the MCP server|[[lunarmodules/luasocket|https://github.com/lunarmodules/luasocket]], [[aryajur/dkjson|https://github.com/aryajur/dkjson]]|
+|luagnuplot|the waveform viewer's plots (gnuplot as a library)|[[aryajur/luagnuplot|https://github.com/aryajur/luagnuplot]]|
+|ngspice|simulation (a program)|[[ngspice.sourceforge.io|https://ngspice.sourceforge.io]]|
+|Xyce (optional)|the Xyce plugin of the tutorial [[Add a simulator|Add a simulator]]|[[xyce.sandia.gov|https://xyce.sandia.gov]]|
+
+The tests also use {{{tools/symbols.lua}}} (in this repository).
+
+''To build the packages:''
+
+* ''Windows:'' Lua 5.3 (32 bit) with the modules above built, MinGW 32 bit ({{{gcc}}}, {{{windres}}}), Inno Setup 7, 7-Zip and ngspice for Windows. The details, and every DLL that goes in: [[Windows package|Tests and layout]].
+* ''Linux:'' Docker. It downloads and builds Lua, wxWidgets, wxLua, lfs, Lanes and LuaSocket; the module repositories and luagnuplot come from the folders beside rigeda. The versions: [[Linux package|Tests and layout]].
 
 ! Make a project
 # Open the project manager: Tools &gt; Project manager (Ctrl+M). It also opens at start.
@@ -6886,7 +6918,7 @@ The [[tutorials|Tutorials]] on the website write a plugin step by step, explain 
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="User guide" creator="Milind" modifier="Milind" created="202612172043" modified="202612180242" tags="Published rigeda excludeWikiWords" changecount="6">
+<div title="User guide" creator="Milind" modifier="Milind" created="202612172043" modified="202612180749" tags="Published rigeda excludeWikiWords" changecount="7">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 Placing parts, wiring, net names, buses and arrays, properties, saving and printing, the log.
@@ -7005,7 +7037,7 @@ Edit &gt; Preferences:
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="Components and libraries" creator="Milind" modifier="Milind" created="202612172043" modified="202612180242" tags="Published rigeda excludeWikiWords" changecount="6">
+<div title="Components and libraries" creator="Milind" modifier="Milind" created="202612172043" modified="202612180749" tags="Published rigeda excludeWikiWords" changecount="7">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 Parts, blocks and top level schematics, and what a library's code does.
@@ -7098,7 +7130,7 @@ Every part has a blocking rectangle over its body (View &gt; Show blocking recta
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="Simulation" creator="Milind" modifier="Milind" created="202612172043" modified="202612180242" tags="Published rigeda excludeWikiWords" changecount="6">
+<div title="Simulation" creator="Milind" modifier="Milind" created="202612172043" modified="202612180749" tags="Published rigeda excludeWikiWords" changecount="7">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 ngspice in the background, the waveform viewer, and switched capacitor circuits.
@@ -7106,7 +7138,7 @@ ngspice in the background, the waveform viewer, and switched capacitor circuits.
 ! Simulate
 !! ngspice
 
-# Install ngspice. If {{{ngspice_con}}} is not on the PATH: Plugins &gt; Plugin manager &gt; ngspice &gt; Settings, and set {{{ngspice}}} to the program (or its folder).
+# The installed rigeda comes with ngspice. From the source: install ngspice; if {{{ngspice_con}}} is not on the PATH, Plugins &gt; Plugin manager &gt; ngspice &gt; Settings, and set {{{ngspice}}} to the program (or its folder). A relative path is relative to the configuration's folder, else to rigeda's folder.
 # Place a ''SPICE'' part (basic library) and set its TEXT to an analysis, such as {{{.tran 10u 3m}}} or {{{.ac dec 20 1 1meg}}}.
 # Press F9 (Tools &gt; Simulate). The simulation runs in the background: the status bar shows it, and Tools &gt; Stop background jobs ends it.
 # The waveform viewer opens with the results.
@@ -7139,7 +7171,7 @@ The switchcap plugin and library ([[rigeda/switchcap|https://github.com/rigeda/s
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="Writing plugins" creator="Milind" modifier="Milind" created="202612172043" modified="202612180242" tags="Published rigeda excludeWikiWords" changecount="6">
+<div title="Writing plugins" creator="Milind" modifier="Milind" created="202612172043" modified="202612180749" tags="Published rigeda excludeWikiWords" changecount="7">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 The plugin manager, the plugins rigeda ships, and long work in the background.
@@ -7193,13 +7225,13 @@ local job = rigeda.jobs.start{
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="The Lua API" creator="Milind" modifier="Milind" created="202612172043" modified="202612180242" tags="Published rigeda excludeWikiWords" changecount="6">
+<div title="The Lua API" creator="Milind" modifier="Milind" created="202612172043" modified="202612180749" tags="Published rigeda excludeWikiWords" changecount="7">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 Projects, schematics, instances and nets, from plugins or the Lua terminal.
 
 ! Use the API (Lua terminal or plugins)
-''Find a function:'' in the Lua terminal (Ctrl+T), {{{help()}}} lists the modules, classes, plugins and the canvas; {{{help(&quot;Schematic:place&quot;)}}} (or {{{help(&quot;place&quot;)}}}, or {{{help(rigeda.Schematic.place)}}}) shows a function's parameters, what it does and its file and line; {{{help(&quot;jobs&quot;)}}} or {{{help(rigeda.jobs)}}} a module and its functions; {{{help(&quot;events&quot;)}}} the events; {{{find(&quot;net&quot;)}}} every function whose name or description has &quot;net&quot;. The text is the comment above each function in the source ({{{rigeda.help}}}), so it is the running code's own, plugins included. The same text is on the website as the [[API reference|https://rigeda.org/docs/API_reference.html]] (made by {{{tools/apidoc.lua}}}). A function you add is in help when it has a comment above it; the tests check that every function has one.
+''Find a function:'' in the Lua terminal (Ctrl+T), {{{help()}}} lists the modules, classes, plugins and the canvas; {{{help(&quot;Schematic:place&quot;)}}} (or {{{help(&quot;place&quot;)}}}, or {{{help(rigeda.Schematic.place)}}}) shows a function's parameters, what it does and its file and line; {{{help(&quot;jobs&quot;)}}} or {{{help(rigeda.jobs)}}} a module and its functions; {{{help(&quot;events&quot;)}}} the events; {{{find(&quot;net&quot;)}}} every function whose name or description has &quot;net&quot;. The text is the comment above each function in the source ({{{rigeda.help}}}), so it is the running code's own, plugins included. The same text is on the website as the [[API reference|API reference]] (made by {{{tools/apidoc.lua}}}). A function you add is in help when it has a comment above it; the tests check that every function has one.
 
 {{{
 prj = rigeda.openProject(&quot;C:/work/amp&quot;)
@@ -7222,7 +7254,7 @@ rigeda.Instance.hello = function(inst) return &quot;I am &quot;..inst.ref end   
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="Connecting an AI" creator="Milind" modifier="Milind" created="202612172043" modified="202612180242" tags="Published rigeda excludeWikiWords" changecount="6">
+<div title="Connecting an AI" creator="Milind" modifier="Milind" created="202612172043" modified="202612180749" tags="Published rigeda excludeWikiWords" changecount="7">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 The MCP server: connect Claude Code, the tools and the admin token.
@@ -7239,10 +7271,10 @@ Tools &gt; MCP server also has a Start/Stop button and the list of calls. A simu
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="Tests and layout" creator="Milind" modifier="Milind" created="202612172043" modified="202612180242" tags="Published rigeda excludeWikiWords" changecount="6">
+<div title="Tests and layout" creator="Milind" modifier="Milind" created="202612172043" modified="202612180749" tags="Published rigeda excludeWikiWords" changecount="7">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
-The automatic tests, how to run and add them, and where things are in the repository.
+The automatic tests, how to run and add them, how the packages are made, and where things are.
 
 ! Tests
 !! Where they are
@@ -7259,7 +7291,7 @@ The switchcap plugin has its own tests in its repository ({{{switchcap/rigeda/te
 !! Run them
 
 # Open a terminal in the {{{test}}} folder.
-# Run {{{lua run.lua}}}. It takes about 10 seconds. Each group prints its name ({{{== netlister: hierarchy}}}); a check that fails prints {{{FAIL [group] what was checked (got ..., expected ...)}}} and the line in {{{run.lua}}}. The last line is the count: {{{1213 passed, 0 failed}}}.
+# Run {{{lua run.lua}}}. It takes about 10 seconds. Each group prints its name ({{{== netlister: hierarchy}}}); a check that fails prints {{{FAIL [group] what was checked (got ..., expected ...)}}} and the line in {{{run.lua}}}. The last line is the count: {{{1216 passed, 0 failed}}}.
 # Run {{{lua checkglobals.lua}}}: it should print {{{0 problem(s)}}}. (It uses the {{{luac}}} next to {{{lua}}}; give another as its argument.)
 # Go back to the rigeda folder and run {{{luacheck src plugins tools test}}}: it should print {{{0 warnings / 0 errors}}}.
 
@@ -7284,6 +7316,55 @@ What they need:
 # Groups run in order and some use what an earlier group made (the project in {{{test/out}}}): add yours after them. (The test library {{{basic}}} is bare: its parts get no {{{R?}}} reference; {{{std}}} is the real basic library.)
 # Run {{{lua run.lua}}}, then {{{luacheck}}} as above.
 
+! Windows package
+{{{tools/windows/package.lua}}} makes the installer and the portable zip. From rigeda's folder, with the Lua 5.3 that runs rigeda:
+{{{
+lua tools/windows/package.lua
+}}}
+It writes to {{{build/windows/}}} (git ignores it): the folder {{{rigeda/}}} (the package as it is installed), {{{rigeda-&lt;version&gt;-win32.zip}}} and {{{rigeda-&lt;version&gt;-setup.exe}}}. It checks that every module rigeda needs loads from the package alone (a Lua run with only the package's DLLs). The version is rigeda's {{{_VERSION}}}.
+
+''What it needs.'' Where each is (the defaults are this computer's) can be set with the environment variable named.
+
+|!Needed|!What for|!Variable|
+|Lua 5.3, 32 bit, with the modules below ({{{lua53.dll}}}, its headers in {{{inc/}}})|rigeda runs on it|{{{RIGEDA_LUA}}} (default {{{../__Lua/Lua53}}})|
+|MinGW 32 bit ({{{gcc}}}, {{{windres}}})|builds {{{rigeda.exe}}}|{{{RIGEDA_MINGW}}}|
+|Inno Setup 7 ({{{ISCC.exe}}})|builds the installer|{{{RIGEDA_ISCC}}}|
+|7-Zip ({{{7z.exe}}})|the zip|{{{RIGEDA_7ZIP}}}|
+|ngspice for Windows ({{{bin/ngspice_con.exe}}})|goes in the package ({{{ngspice/}}})|{{{RIGEDA_NGSPICE}}}|
+|The module repositories beside rigeda: lua-gl, LuaTerminal, logging (LuaLogging), tableUtils, subModSearcher, bit, dkjson|their {{{src}}} folders go in the package|{{{RIGEDA_REPOS}}} (default {{{..}}})|
+
+From the Lua folder it takes (the lists are at the top of {{{package.lua}}}):
+
+* C modules: {{{wx.dll}}} (wxLua, the GUI), {{{lfs.dll}}} (LuaFileSystem), {{{lanes_core.dll}}} and {{{lanes.lua}}} (Lanes, background Lua jobs), {{{gnuplot.dll}}} and {{{libgnuplot.dll}}} (luagnuplot: the waveform plots), {{{socket/core.dll}}}, {{{mime/core.dll}}} and {{{socket.lua}}}, {{{socket/*.lua}}}, {{{mime.lua}}}, {{{ltn12.lua}}} (LuaSocket: the MCP server);
+* the DLLs those load (found with {{{objdump -p}}}, recursively): the MinGW runtime ({{{libgcc_s_dw2-1}}}, {{{libstdc++-6}}}, {{{libwinpthread-1}}}) and gnuplot's: libgd, fontconfig, freetype, harfbuzz, graphite2, glib, libintl, libiconv, pcre2, expat, brotli, bzip2, zlib, libpng, libjpeg, libtiff, libwebp, sharpyuv, Lerc, libdeflate, jbig, liblzma, zstd, readline, termcap. A new DLL in a module means a new line in {{{DLLS}}}; the check finds a missing one.
+
+''The package'' ({{{build/windows/rigeda}}}): {{{rigeda.exe}}}, the DLLs, {{{lua/}}} (the modules: a repository's {{{src}}} as {{{lua/&lt;repository&gt;/src}}}, the layout subModSearcher expects), {{{src/}}}, {{{plugins/}}}, {{{libs/}}}, {{{doc/tutorials/}}}, {{{config.lua}}} (the shipped one, with {{{ngspice = &quot;ngspice&quot;}}}), {{{ngspice/}}}, {{{LICENSE}}}, {{{README.md}}} and {{{THIRD-PARTY.txt}}} (the licenses of what comes with it).
+
+''rigeda.exe'' ({{{tools/rigeda.c}}}, its icon and version in {{{rigeda.rc}}}) runs {{{src/main.lua}}} with Lua and the modules of its own folder only: it sets {{{package.path}}} and {{{package.cpath}}} to the package, {{{arg}}} as {{{lua.exe}}} would, and {{{RIGEDA_EXE}}}. It has no console: an error that stops rigeda shows in a message box. The Lua code stays as files, so help() has its comments, plugins and background jobs load modules as they do from the source, and the installed rigeda can be changed like the source.
+
+''The installer'' ({{{tools/windows/rigeda.iss}}}) asks whether to install for all users or only for the user, adds a Start menu entry (and a desktop one if chosen) and an uninstaller. An update replaces {{{src/}}} and {{{lua/}}} as a whole. The user's files are in {{{&lt;home&gt;/.rigeda}}} (the configuration, the log) and stay.
+
+! Linux package
+{{{tools/linux/package.sh}}} makes the AppImage and the tar.gz, with Docker. From rigeda's folder (on Linux, or in Git Bash on Windows with Docker Desktop):
+{{{
+bash tools/linux/package.sh [x86_64|aarch64]
+}}}
+It builds the image of {{{tools/linux/Dockerfile}}} (Ubuntu 22.04, so the package runs on its glibc and newer) and runs {{{tools/linux/build.sh}}} in it, which writes to {{{build/linux/&lt;arch&gt;/}}}: the folder {{{rigeda/}}}, {{{rigeda-&lt;version&gt;-&lt;arch&gt;.AppImage}}} and {{{rigeda-&lt;version&gt;-linux-&lt;arch&gt;.tar.gz}}}. The default architecture is x86_64; Docker emulates an architecture that is not the computer's (slower: the first x86_64 build on an ARM computer takes hours, wxWidgets most of it). What is downloaded and built is kept in the Docker volume {{{rigeda-linux-cache-&lt;arch&gt;}}}, so the next builds take minutes ({{{docker volume rm rigeda-linux-cache-&lt;arch&gt;}}} builds it all again). Like the Windows package, it checks that every module loads from the package alone, and lists what the package needs from the system.
+
+''What it needs:'' Docker, the module repositories beside rigeda (lua-gl, LuaTerminal, logging, tableUtils, subModSearcher, bit, dkjson: {{{RIGEDA_REPOS}}}, default {{{..}}}) and luagnuplot's source ({{{RIGEDA_LUAGNUPLOT}}}, default {{{../../C_C++/luagnuplot}}}). The rest it downloads, the versions of the Windows package:
+
+|!What|!Version|!Built as|
+|Lua|5.3.6|{{{liblua53.so}}}: {{{rigeda}}} and every C module link to it (as {{{lua53.dll}}})|
+|wxWidgets|3.2.2.1|static, GTK 3, without webview, media, secret store, richtext, OpenGL|
+|wxLua|pkulchenko/wxlua (the build log has the commit)|{{{wx.so}}} (stc, html, aui, adv, core, net, base): wxWidgets is in it|
+|LuaFileSystem|1.8.0|{{{lfs.so}}}|
+|Lanes|4.0.0|{{{lanes_core.so}}} and {{{lanes.lua}}}; g++ 13 (C++20), its C++ library static|
+|LuaSocket|3.1.0|{{{socket/core.so}}}, {{{mime/core.so}}} and its Lua files|
+|luagnuplot|the source given (it fetches gnuplot)|{{{libgnuplot.so}}} and {{{gnuplot.so}}}|
+|appimagetool|continuous|makes the AppImage|
+
+''The package'' ({{{build/linux/&lt;arch&gt;/rigeda}}}, also the AppImage's contents): {{{rigeda}}} ({{{tools/rigeda.c}}}, the same program as {{{rigeda.exe}}}: it runs {{{src/main.lua}}} with the package's modules only), the {{{.so}}} files (each finds {{{liblua53.so}}} beside it: their RPATH is {{{$ORIGIN}}}), {{{lua/}}} (the module repositories as {{{lua/&lt;repository&gt;/src}}}; subModSearcher as {{{lua/submodsearcher/src/submodsearcher.lua}}}, the name {{{require}}} uses), {{{src/}}}, {{{plugins/}}}, {{{libs/}}}, {{{doc/tutorials/}}}, {{{config.lua}}}, {{{LICENSE}}}, {{{README.md}}} and {{{THIRD-PARTY.txt}}}. The AppImage adds {{{AppRun}}}, the desktop entry and the icon. ''From the system'' it needs GTK 3 and the libraries GTK uses, readline 8 and the C and C++ libraries: what every desktop Linux has.
+
 ! Layout
 {{{
 config.lua               the application's configuration
@@ -7299,6 +7380,10 @@ test/                    tests, the test library, test projects (test/projects/R
 doc/Plan.md              the plan
 doc/Tasks.md             the task stack (what is next)
 doc/tutorials/           the tutorials' plugins (bom, xyce; the tutorials are on the website)
+tools/rigeda.c           the program of the packages (rigeda.exe, rigeda)
+tools/windows/           the Windows package: package.lua, rigeda.rc, rigeda.iss
+tools/linux/             the Linux package: package.sh, Dockerfile, build.sh, THIRD-PARTY.txt
+build/                   what the packages are made in (not in git)
 }}}
 
 ! License
@@ -7308,7 +7393,7 @@ MIT (see {{{LICENSE}}}). lua-gl, which rigeda is built on, is MIT too.
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="Documentation" creator="Milind" modifier="Milind" created="202612172043" modified="202612180242" tags="Published rigeda excludeWikiWords" changecount="6">
+<div title="Documentation" creator="Milind" modifier="Milind" created="202612172043" modified="202612180749" tags="Published rigeda excludeWikiWords" changecount="7">
 <pre>rigeda's documentation, a page per subject:
 
 * [[Getting started]]: Install rigeda, start it, and make your first project.
@@ -7319,7 +7404,7 @@ Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [
 * [[Writing plugins]]: The plugin manager, the plugins rigeda ships, and long work in the background.
 * [[The Lua API]]: Projects, schematics, instances and nets, from plugins or the Lua terminal.
 * [[Connecting an AI]]: The MCP server: connect Claude Code, the tools and the admin token.
-* [[Tests and layout]]: The automatic tests, how to run and add them, and where things are in the repository.
+* [[Tests and layout]]: The automatic tests, how to run and add them, how the packages are made, and where things are.
 * [[API reference]]: every function, class and event, from the source (help() in the Lua terminal shows the same).
 
 The source is on [[GitHub|https://github.com/rigeda/rigeda]]; the design is in [[Plan.md|https://github.com/rigeda/rigeda/blob/master/doc/Plan.md]].

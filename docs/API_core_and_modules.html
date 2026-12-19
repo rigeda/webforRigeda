@@ -435,7 +435,7 @@ An entry of the undo stack is a group of steps that the user undoes at once. A s
   {diff = &lt;lua-gl diff&gt;}   a change of the canvas, recorded by lua-gl (its UNDOADDED hook)
   {fn = &lt;function&gt;}         a change of rigeda's own data: fn() undoes it and returns the function that redoes it
 Changes are grouped with begin()/finish() (nested calls make one group). Outside a group every step is a group.
-An interactive lua-gl operation records its diff when it ends: the editor keeps the group open until then.</pre></div></div><div class="api"><code class="sig">rigeda.undo.new(cnvobj, onChange)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/src/rigeda/undo.lua#L22">rigeda/undo.lua:22</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">Make the undo stacks of a canvas. onChange() is called when the stacks change</pre></div></div></div></span><br><br><hr>Back to <a title="API reference - Milind, 12/18/2026, 11:35:00 PM" href="https://rigeda.org/docs/API_reference.html">the API reference</a>.<br></div>
+An interactive lua-gl operation records its diff when it ends: the editor keeps the group open until then.</pre></div></div><div class="api"><code class="sig">rigeda.undo.new(cnvobj, onChange)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/src/rigeda/undo.lua#L22">rigeda/undo.lua:22</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">Make the undo stacks of a canvas. onChange() is called when the stacks change</pre></div></div></div></span><br><br><hr>Back to <a title="API reference - Milind, 12/18/2026, 11:53:00 PM" href="https://rigeda.org/docs/API_reference.html">the API reference</a>.<br></div>
 </main>
 </div>
 

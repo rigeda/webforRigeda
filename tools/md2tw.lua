@@ -96,6 +96,9 @@ function M.new(opts)
 			elseif line:match("^%s*$") then
 				emit("")
 				i = i + 1
+			elseif line:match("^%s*<!%-%-.-%-%->%s*$") then
+				-- an HTML comment line (a README's <!-- API --> mark): not shown
+				i = i + 1
 			else
 				-- A list item or a paragraph: join its wrapped lines
 				local indent, mark, rest = line:match("^(%s*)([%*%-]) (.*)$")

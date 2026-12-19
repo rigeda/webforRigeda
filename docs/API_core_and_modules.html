@@ -39,6 +39,7 @@
 <a href="Components_and_libraries.html">Components and libraries</a>
 <a href="Simulation.html">Simulation</a>
 <a href="Writing_plugins.html">Writing plugins</a>
+<a href="All_plugins.html">All plugins</a>
 <a href="The_Lua_API.html">The Lua API</a>
 <a href="API_reference.html">API reference</a>
 <a href="Connecting_an_AI.html">Connecting an AI</a>
@@ -46,7 +47,7 @@
 </nav>
 <main class="doc">
 <h1 class="doctitle">API core and modules</h1>
-<p class="docdate">Updated 18 December 2026</p>
+<p class="docdate">Updated 19 December 2026</p>
 <div id="tiddler"><div class="dcTOC"><a name="dcTOC" class="anchor"></a><h3>On This Page</h3><div><ul><li><span><a href="#L1"> rigeda: the core API</a></span></li><li><span><a href="#L2"> module rigeda.annotators</a></span></li><li><span><a href="#L3"> module rigeda.data</a></span></li><li><span><a href="#L4"> module rigeda.events</a></span></li><li><span><a href="#L5"> module rigeda.files</a></span></li><li><span><a href="#L6"> module rigeda.gui</a></span></li><li><span><a href="#L7"> module rigeda.help</a></span></li><li><span><a href="#L8"> module rigeda.jobs</a></span></li><li><span><a href="#L9"> module rigeda.log</a></span></li><li><span><a href="#L10"> module rigeda.netnames</a></span></li><li><span><a href="javascript:;" onclick="window.scrollToHeading('', ' module require(" rigeda.pluginmanager")',="" event)"=""> module require("rigeda.pluginmanager")</a></span></li><li><span><a href="#L11"> module rigeda.plugins</a></span></li><li><span><a href="javascript:;" onclick="window.scrollToHeading('', ' module require(" rigeda.project")',="" event)"=""> module require("rigeda.project")</a></span></li><li><span><a href="javascript:;" onclick="window.scrollToHeading('', ' module require(" rigeda.schematic")',="" event)"=""> module require("rigeda.schematic")</a></span></li><li><span><a href="#L12"> module rigeda.settings</a></span></li><li><span><a href="javascript:;" onclick="window.scrollToHeading('', ' module require(" rigeda.undo")',="" event)"=""> module require("rigeda.undo")</a></span></li></ul></div></div><br><br>rigeda's core functions (rigeda.*) and the modules of src/rigeda. In the Lua terminal: help("name") shows one, find("text") searches. Made from the source by rigeda's tools/apidoc.lua.<br><br><h1><a name="L1" class="anchor"></a> rigeda: the core API<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><span><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="apihead">rigeda core API
 
   local rigeda = require("rigeda")
@@ -435,7 +436,7 @@ An entry of the undo stack is a group of steps that the user undoes at once. A s
   {diff = &lt;lua-gl diff&gt;}   a change of the canvas, recorded by lua-gl (its UNDOADDED hook)
   {fn = &lt;function&gt;}         a change of rigeda's own data: fn() undoes it and returns the function that redoes it
 Changes are grouped with begin()/finish() (nested calls make one group). Outside a group every step is a group.
-An interactive lua-gl operation records its diff when it ends: the editor keeps the group open until then.</pre></div></div><div class="api"><code class="sig">rigeda.undo.new(cnvobj, onChange)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/src/rigeda/undo.lua#L22">rigeda/undo.lua:22</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">Make the undo stacks of a canvas. onChange() is called when the stacks change</pre></div></div></div></span><br><br><hr>Back to <a title="API reference - Milind, 12/18/2026, 11:53:00 PM" href="https://rigeda.org/docs/API_reference.html">the API reference</a>.<br></div>
+An interactive lua-gl operation records its diff when it ends: the editor keeps the group open until then.</pre></div></div><div class="api"><code class="sig">rigeda.undo.new(cnvobj, onChange)</code><a class="src" href="https://github.com/rigeda/rigeda/blob/master/src/rigeda/undo.lua#L22">rigeda/undo.lua:22</a><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre class="desc">Make the undo stacks of a canvas. onChange() is called when the stacks change</pre></div></div></div></span><br><br><hr>Back to <a title="API reference - Milind, 12/19/2026, 2:09:00 PM" href="https://rigeda.org/docs/API_reference.html">the API reference</a>.<br></div>
 </main>
 </div>
 

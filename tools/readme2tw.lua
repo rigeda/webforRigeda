@@ -4,6 +4,7 @@
 -- Add them to wiki/rigeda.html with tw_classic.py add, then publish with LuaTiddly (see README.md).
 
 local readmePath, outDir = arg[1], arg[2]
+local md2tw = dofile((arg[0]:match("^(.*)[/\\]") or ".") .. "/md2tw.lua")
 assert(readmePath and outDir, "usage: lua readme2tw.lua <README.md> <output folder>")
 
 local GITHUB = "https://github.com/rigeda/rigeda/blob/master/"
@@ -55,9 +56,7 @@ do
 end
 
 -- The page of every heading (for README links like (#libraries))
-local function anchor(h)
-	return (h:lower():gsub("[^%w%- ]", ""):gsub(" ", "-"))
-end
+local anchor = md2tw.anchor
 local pageOfAnchor = {}
 for _, p in ipairs(PAGES) do
 	for _, s in ipairs(p.sections) do
@@ -77,136 +76,20 @@ for _, s in ipairs(order) do
 	if not used then io.stderr:write("note: README section not on any page: " .. s .. "\n") end
 end
 
-local function htmlEscape(s)
-	return (s:gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;"))
-end
-
--- Inline markdown to WikiText
-local function inline(s)
-	local codes = {}
-	-- Code spans first, kept aside so nothing inside them is touched
-	s = s:gsub("`([^`]+)`", function(c)
-		local w
-		if c:find("[{}]") then
-			w = "<html><code>" .. htmlEscape(c) .. "</code></html>"
-		else
-			w = "{{{" .. c .. "}}}"
-		end
-		codes[#codes + 1] = w
-		return "\1" .. #codes .. "\2"
-	end)
-	-- Links
-	s = s:gsub("%[([^%]]+)%]%(([^%)]+)%)", function(text, url)
-		if url:match("^#") then
-			local page = pageOfAnchor[url:sub(2)]
-			return page and ("[[" .. text .. "|" .. page .. "]]") or text
-		elseif url:match("^https://rigeda%.org/docs/[^#]+%.html$") then
-			-- a page of this site (the README links to the website's pages, such as the tutorials)
-			return "[[" .. text .. "|" .. url:match("docs/([^#]+)%.html$"):gsub("_", " ") .. "]]"
-		elseif url:match("^https?:") then
-			return "[[" .. text .. "|" .. url .. "]]"
-		elseif url:match("^%.%./") then
-			return "[[" .. text .. "|https://github.com/rigeda/" .. url:sub(4) .. "]]"
-		else
-			return "[[" .. text .. "|" .. GITHUB .. url .. "]]"
-		end
-	end)
-	s = s:gsub("%*%*(.-)%*%*", "''%1''")
-	s = s:gsub("\1(%d+)\2", function(i) return codes[tonumber(i)] end)
-	return s
-end
-
-local function convert(lines)
-	local out = {}
-	local i, n = 1, #lines
-	local function emit(s) out[#out + 1] = s end
-	while i <= n do
-		local line = lines[i]
-		local h, htext = line:match("^(#+) (.+)$")
-		local fence = line:match("^%s*```")
-		if h then
-			emit(("!"):rep(#h - 1) .. " " .. inline(htext))
-			i = i + 1
-		elseif fence then
-			emit("{{{")
-			i = i + 1
-			local indent = #line:match("^(%s*)")
-			while i <= n and not lines[i]:match("^%s*```") do
-				emit(lines[i]:sub(1, indent):match("^%s*$") and lines[i]:sub(indent + 1) or lines[i])
-				i = i + 1
-			end
-			emit("}}}")
-			i = i + 1
-		elseif line:match("^|") then
-			local header = true
-			while i <= n and lines[i]:match("^|") do
-				local row = lines[i]
-				if not row:match("^|[%-|%s:]+|$") then
-					local cells = {}
-					for c in row:sub(2):gmatch("(.-)|") do
-						c = c:match("^%s*(.-)%s*$")
-						if c == "" then c = " " end
-						cells[#cells + 1] = (header and "!" or "") .. inline(c)
-					end
-					emit("|" .. table.concat(cells, "|") .. "|")
-					header = false
-				end
-				i = i + 1
-			end
-		elseif line:match("^%s*$") then
-			emit("")
-			i = i + 1
-		else
-			-- A list item or a paragraph: join its wrapped lines
-			local indent, mark, rest = line:match("^(%s*)([%*%-]) (.*)$")
-			local prefix
-			if mark then
-				prefix = ("*"):rep(#indent // 2 + 1)
-			else
-				indent, mark, rest = line:match("^(%s*)(%d+)%. (.*)$")
-				if mark then prefix = ("#"):rep(#indent // 3 + 1) end
-			end
-			local text = rest or line
-			local cont = mark and (#indent + #mark + (prefix:sub(1, 1) == "#" and 2 or 1)) or 0
-			i = i + 1
-			while i <= n do
-				local l = lines[i]
-				local lind = #l:match("^(%s*)")
-				if mark and lind >= cont and l:match("^%s*```") then
-					-- A code block in a list item: one line of HTML, so the list goes on after it
-					local code = {}
-					i = i + 1
-					while i <= n and not lines[i]:match("^%s*```") do
-						code[#code + 1] = htmlEscape(lines[i]:sub(1, lind):match("^%s*$") and lines[i]:sub(lind + 1) or lines[i])
-						i = i + 1
-					end
-					text = text .. "<html><pre>" .. table.concat(code, "&#10;") .. "</pre></html>"
-					i = i + 1
-					goto continue
-				end
-				if l:match("^%s*$") or l:match("^#") or l:match("^|") or l:match("^%s*```")
-				  or l:match("^%s*[%*%-] ") or l:match("^%s*%d+%. ") then
-					break
-				end
-				if mark and lind < cont then break end
-				if not mark and lind > 0 then break end
-				text = text .. " " .. l:match("^%s*(.-)$")
-				i = i + 1
-				::continue::
-			end
-			emit((prefix and (prefix .. " ") or "") .. inline(text))
-		end
+-- Where the README's links go: its headings to their pages, the site's pages and a plugin's README (plugins/<name>/
+-- README.md: its page, "<name> plugin", made by plugins2tw.lua) to wiki links, other files to GitHub
+local conv = md2tw.new{link = function(url)
+	if url:match("^#") then
+		return pageOfAnchor[url:sub(2)]
 	end
-	-- No more than one blank line in a row, none at the ends
-	local s = table.concat(out, "\n"):gsub("\n\n\n+", "\n\n"):gsub("^\n+", ""):gsub("\n+$", "")
-	return s
-end
-
-local function writeFile(p, s)
-	local f = assert(io.open(p, "wb"))
-	f:write(s)
-	f:close()
-end
+	local plugin = url:match("^plugins/([%w_]+)/README%.md$")
+	if plugin then return plugin .. " plugin" end
+	if md2tw.sitePage(url) then return md2tw.sitePage(url) end
+	if url:match("^https?:") then return url end
+	if url:match("^%.%./") then return "https://github.com/rigeda/" .. url:sub(4) end
+	return GITHUB .. url
+end}
+local inline, convert, writeFile = conv.inline, conv.convert, md2tw.writeFile
 
 local list = {}
 for _, p in ipairs(PAGES) do
@@ -231,6 +114,8 @@ for i, p in ipairs(PAGES) do
 		idx[#idx + 1] = "* [[Tutorials]]: write a plugin step by step, with its code explained, and try it."
 	end
 end
+idx[#idx + 1] = "* [[All plugins]]: what each plugin does, its menus, settings and functions: the ones rigeda ships "
+	.. "and the ones we recommend."
 idx[#idx + 1] = "* [[API reference]]: every function, class and event, from the source (help() in the Lua terminal "
 	.."shows the same)."
 idx[#idx + 1] = ""

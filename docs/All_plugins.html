@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All plugins · rigeda documentation</title>
+<meta name="keywords" content="rigeda">
+<link rel="canonical" href="https://rigeda.org/docs/All_plugins.html">
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css?v=2026121701">
+<link rel="stylesheet" href="../css/docs.css?v=2026121802">
+</head>
+<body>
+
+<header class="topbar">
+<nav class="wrap nav" aria-label="Main">
+<a class="brand" href="../index.html"><img src="../images/icon64.png" alt="" width="32" height="32">rigeda</a>
+<div class="navlinks">
+<a href="../index.html#features">Features</a>
+<a href="../index.html#simulate">Simulation</a>
+<a href="../index.html#plugins">Plugins</a>
+<a href="Documentation.html">Docs</a>
+<a href="../index.html#roadmap">Roadmap</a>
+<a href="https://github.com/rigeda/rigeda">GitHub</a>
+</div>
+<a class="button primary small" href="../index.html#download">Download</a>
+</nav>
+</header>
+
+<div class="wrap docs">
+<nav class="docnav" aria-label="Documentation">
+<a href="Documentation.html">Documentation</a>
+<a href="Getting_started.html">Getting started</a>
+<a href="Tutorials.html">Tutorials</a>
+<a href="User_guide.html">User guide</a>
+<a href="Components_and_libraries.html">Components and libraries</a>
+<a href="Simulation.html">Simulation</a>
+<a href="Writing_plugins.html">Writing plugins</a>
+<a href="All_plugins.html">All plugins</a>
+<a href="The_Lua_API.html">The Lua API</a>
+<a href="API_reference.html">API reference</a>
+<a href="Connecting_an_AI.html">Connecting an AI</a>
+<a href="Tests_and_layout.html">Tests and layout</a>
+</nav>
+<main class="doc">
+<h1 class="doctitle">All plugins</h1>
+<p class="docdate">Updated 19 December 2026</p>
+<div id="tiddler">rigeda is a small core and plugins: the plugins give the windows, the netlists, the simulators and the rest. Here are the ones rigeda ships and the ones we recommend, each with its page: what it does, its menus, its settings and its functions.<br><br><h1> Add or manage a plugin</h1>Tools &gt; Plugin manager: add a plugin's folder, turn plugins on or off, change their order and settings, reload one after changing it. A plugin's menus are in Tools &gt; &lt;its name&gt;. More: <a title="Writing plugins - Milind, 12/19/2026, 2:09:00 PM" href="https://rigeda.org/docs/Writing_plugins.html">Writing plugins</a> and the <a title="Tutorials - Milind, 12/17/2026, 6:41:00 PM" href="https://rigeda.org/docs/Tutorials.html">Tutorials</a>.<br><br><h1> The plugins rigeda ships</h1>They come with rigeda and are loaded by default (the configuration's <code>plugins</code> list).<br><br><table class="twtable"><tbody><tr class="evenRow"><th>Plugin</th><th>What it does</th></tr><tr class="oddRow"><td><a title="projectmanager plugin - Milind, 12/19/2026, 2:09:00 PM" href="https://rigeda.org/docs/projectmanager_plugin.html">projectmanager</a></td><td>The Project manager window: projects, libraries, components, preview and placing; the hierarchy and going up and down it; numbering the references.</td></tr><tr class="evenRow"><td><a title="properties plugin - Milind, 12/19/2026, 2:09:00 PM" href="https://rigeda.org/docs/properties_plugin.html">properties</a></td><td>The Properties page: the properties of whatever is selected, editable.</td></tr><tr class="oddRow"><td><a title="netlister plugin - Milind, 12/19/2026, 2:09:00 PM" href="https://rigeda.org/docs/netlister_plugin.html">netlister</a></td><td>Netlists from the libraries' netlist guidance (ngspice), hierarchical, with checks.</td></tr><tr class="evenRow"><td><a title="ngspice plugin - Milind, 12/19/2026, 2:09:00 PM" href="https://rigeda.org/docs/ngspice_plugin.html">ngspice</a></td><td>Simulate with ngspice in the background and read the results.</td></tr><tr class="oddRow"><td><a title="waves plugin - Milind, 12/19/2026, 2:09:00 PM" href="https://rigeda.org/docs/waves_plugin.html">waves</a></td><td>The waveform viewer, plots and probes on the schematic, and back annotation of results.</td></tr><tr class="evenRow"><td><a title="mcpserver plugin - Milind, 12/19/2026, 2:09:00 PM" href="https://rigeda.org/docs/mcpserver_plugin.html">mcpserver</a></td><td>An MCP server: AI clients such as Claude Code control rigeda.</td></tr><tr class="oddRow"><td><a title="connections plugin - Milind, 12/19/2026, 2:09:00 PM" href="https://rigeda.org/docs/connections_plugin.html">connections</a></td><td>An annotator: each pin shows how many pins of other parts its net reaches.</td></tr><tr class="evenRow"><td><a title="instances plugin - Milind, 12/19/2026, 2:09:00 PM" href="https://rigeda.org/docs/instances_plugin.html">instances</a></td><td>The Instances page, and a small example of a plugin.</td></tr></tbody></table><br><h1> Recommended plugins</h1>Each is in its own repository, with its tests and license. Get it, then add its folder in the Plugin manager (its page says which).<br><br><table class="twtable"><tbody><tr class="evenRow"><th>Plugin</th><th>What it does</th></tr><tr class="oddRow"><td><a title="switchcap plugin - Milind, 12/19/2026, 2:09:00 PM" href="https://rigeda.org/docs/switchcap_plugin.html">switchcap</a></td><td>Switched capacitor circuits: AC response and transient from the charges, phase by phase, without a SPICE run. With its own library.</td></tr></tbody></table><br><h1> Suggest a plugin</h1>The list is <a class="externalLink" href="https://github.com/rigeda/webforRigeda/blob/master/plugins/catalog.lua" title="External link to https://github.com/rigeda/webforRigeda/blob/master/plugins/catalog.lua" target="_blank">plugins/catalog.lua</a> in the website's repository: a pull request adding an entry suggests a plugin. It should have a README (what it does, how to use it, its settings and functions), a license and tests.<br><br><hr>Back to <a title="Documentation - Milind, 12/19/2026, 2:09:00 PM" href="https://rigeda.org/docs/Documentation.html">the documentation</a>.<br></div>
+</main>
+</div>
+
+<footer class="footer">
+<div class="wrap foot">
+<span class="grow">© 2026 Rigeda · MIT License</span>
+<a href="https://github.com/rigeda/rigeda">GitHub</a>
+<a href="https://github.com/rigeda/lua-gl">lua-gl</a>
+<a href="https://github.com/rigeda/switchcap">switchcap</a>
+<a href="https://github.com/rigeda/rigeda/issues">Report an issue</a>
+</div>
+</footer>
+
+<script>
+// Mark this page in the documentation list
+(function () {
+	var page = location.pathname.split("/").pop() || "Documentation.html";
+	var links = document.querySelectorAll(".docnav a");
+	for (var i = 0; i < links.length; i++) {
+		if (links[i].getAttribute("href") === page) { links[i].className = "here"; }
+	}
+})();
+</script>
+</body>
+</html>

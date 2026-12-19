@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>netlister plugin · rigeda documentation</title>
+<meta name="keywords" content="rigeda">
+<link rel="canonical" href="https://rigeda.org/docs/netlister_plugin.html">
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css?v=2026121701">
+<link rel="stylesheet" href="../css/docs.css?v=2026121802">
+</head>
+<body>
+
+<header class="topbar">
+<nav class="wrap nav" aria-label="Main">
+<a class="brand" href="../index.html"><img src="../images/icon64.png" alt="" width="32" height="32">rigeda</a>
+<div class="navlinks">
+<a href="../index.html#features">Features</a>
+<a href="../index.html#simulate">Simulation</a>
+<a href="../index.html#plugins">Plugins</a>
+<a href="Documentation.html">Docs</a>
+<a href="../index.html#roadmap">Roadmap</a>
+<a href="https://github.com/rigeda/rigeda">GitHub</a>
+</div>
+<a class="button primary small" href="../index.html#download">Download</a>
+</nav>
+</header>
+
+<div class="wrap docs">
+<nav class="docnav" aria-label="Documentation">
+<a href="Documentation.html">Documentation</a>
+<a href="Getting_started.html">Getting started</a>
+<a href="Tutorials.html">Tutorials</a>
+<a href="User_guide.html">User guide</a>
+<a href="Components_and_libraries.html">Components and libraries</a>
+<a href="Simulation.html">Simulation</a>
+<a href="Writing_plugins.html">Writing plugins</a>
+<a href="All_plugins.html">All plugins</a>
+<a href="The_Lua_API.html">The Lua API</a>
+<a href="API_reference.html">API reference</a>
+<a href="Connecting_an_AI.html">Connecting an AI</a>
+<a href="Tests_and_layout.html">Tests and layout</a>
+</nav>
+<main class="doc">
+<h1 class="doctitle">netlister plugin</h1>
+<p class="docdate">Updated 19 December 2026</p>
+<div id="tiddler"><div class="dcTOC"><a name="dcTOC" class="anchor"></a><h3>On This Page</h3><div><ul><li><span><a href="#L1"> Use it</a></span></li><li><span><a href="#L2"> Netlist guidance</a></span></li><li><span><a href="#L3"> Settings</a></span></li><li><span><a href="#L4"> From Lua</a></span></li></ul></div></div><br><br>Netlists from the libraries' netlist guidance (ngspice), hierarchical, with checks.<br><br><table class="twtable"><tbody><tr class="evenRow"><td><strong>Comes with</strong></td><td>rigeda (loaded by default)</td></tr><tr class="oddRow"><td><strong>Repository</strong></td><td><a class="externalLink" href="https://github.com/rigeda/rigeda" title="External link to https://github.com/rigeda/rigeda" target="_blank">github.com/rigeda/rigeda</a></td></tr><tr class="evenRow"><td><strong>Plugin folder</strong></td><td><a class="externalLink" href="https://github.com/rigeda/rigeda/tree/master/plugins/netlister" title="External link to https://github.com/rigeda/rigeda/tree/master/plugins/netlister" target="_blank">plugins/netlister</a></td></tr><tr class="oddRow"><td><strong>Version</strong></td><td>0.1</td></tr></tbody></table><br>Writes the netlist of a schematic and the blocks below it, from the netlist guidance of each component's library. The first netlist kind (mode) is ngspice; other plugins add more. Comes with rigeda; the ngspice plugin uses it.<br><br><h1><a name="L1" class="anchor"></a> Use it<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><br><ul><li> Tools &gt; Netlister &gt; Write the ngspice netlist writes <code>&lt;schematic&gt;.cir</code> beside the schematic.</li><li> Tools &gt; Netlister &gt; Show the ngspice netlist shows it.</li></ul><br>Blocks become subcircuits (<code>.subckt</code>), once each, with the schematic's ports as their pins in order. A port of several signals (<code>D[7:0]</code>) is that many pins. Arrays of parts (<code>R[1:10]</code>) are written as that many copies.<br><br>It reports (and still writes the netlist): references without a number or repeated, parts without guidance, values a template needs that are missing, unconnected pins, block ports the symbol lacks, nets with several names, and pins whose width differs from their wire's.<br><br><h1><a name="L2" class="anchor"></a> Netlist guidance<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><br>A library tells the netlister how to write a component, for a mode: <code>Component:ask("netlist", mode)</code>. The standard library format reads <code>netlist.&lt;mode&gt;.lua</code> in the component's folder. The guidance is a table:<br><br><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre>return {
+	template = "$(ref) %(1) %(2) $(VALUE)?( TC1=$(TC1))",
+	top = {{priority = 10, text = ".include $(COMPDIR)/models.lib"}},
+	bottom = {{priority = 50, text = ".tran 1u 1m"}},
+}
+</pre></div></div><br><ul><li> <code>$(NAME)</code> is the property NAME (<code>$(ref)</code>, <code>$(refnum)</code>, <code>$(COMPDIR)</code> the component's folder).</li><li> <code>%(n)</code> is the net at pin n (its number or name).</li><li> <code>?( ... )</code> is written only when everything in it has a value.</li><li> <code>lua = function(inst, nets, out, ref) ... end</code> can write the lines itself.</li></ul><br>How the libraries' code works: <a title="Components and libraries - Milind, 12/19/2026, 2:09:00 PM" href="https://rigeda.org/docs/Components_and_libraries.html">Components and libraries</a>.<br><br><h1><a name="L3" class="anchor"></a> Settings<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><br><table class="twtable"><tbody><tr class="evenRow"><th>Setting</th><th>What it is</th></tr><tr class="oddRow"><td><code>traversal</code></td><td><span><code>{&lt;mode&gt; = {...}}</code></span>: what files of a component's folder an instance is, in order. Default <span><code>{"(placed)", "schematic.sch", "*.sch"}</code></span>: the file it was placed with, else its schematic (a block).</td></tr></tbody></table><br><h1><a name="L4" class="anchor"></a> From Lua<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><br><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre>local nl = rigeda.plugins.get("netlister")
+local text, problems, names = nl.netlist()       -- the open schematic, ngspice
+nl.write()                                        -- to &lt;name&gt;.cir
+</pre></div></div><br><code>names</code> tells what each instance was written as, so that a simulator plugin can find it in its results. A new mode: <span><code>nl.modes[name] = {ext =, header =, footer =, comment =, netName =, subcktBegin =, subcktEnd =, block =}</code></span>. Every function: <a title="API plugins - Milind, 12/19/2026, 2:09:00 PM" href="https://rigeda.org/docs/API_plugins.html">the plugins' API</a>. Adding a simulator, step by step: <a title="Add a simulator - Milind, 12/18/2026, 6:55:00 PM" href="https://rigeda.org/docs/Add_a_simulator.html">Add a simulator</a>.<br><br><hr>Made from the plugin's <a class="externalLink" href="https://github.com/rigeda/rigeda/blob/master/plugins/netlister/README.md" title="External link to https://github.com/rigeda/rigeda/blob/master/plugins/netlister/README.md" target="_blank">README</a>. Back to <a title="All plugins - Milind, 12/19/2026, 2:09:00 PM" href="https://rigeda.org/docs/All_plugins.html">All plugins</a>.<br></div>
+</main>
+</div>
+
+<footer class="footer">
+<div class="wrap foot">
+<span class="grow">© 2026 Rigeda · MIT License</span>
+<a href="https://github.com/rigeda/rigeda">GitHub</a>
+<a href="https://github.com/rigeda/lua-gl">lua-gl</a>
+<a href="https://github.com/rigeda/switchcap">switchcap</a>
+<a href="https://github.com/rigeda/rigeda/issues">Report an issue</a>
+</div>
+</footer>
+
+<script>
+// Mark this page in the documentation list
+(function () {
+	var page = location.pathname.split("/").pop() || "Documentation.html";
+	var links = document.querySelectorAll(".docnav a");
+	for (var i = 0; i < links.length; i++) {
+		if (links[i].getAttribute("href") === page) { links[i].className = "here"; }
+	}
+})();
+</script>
+</body>
+</html>

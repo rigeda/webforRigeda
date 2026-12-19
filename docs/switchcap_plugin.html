@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>switchcap plugin · rigeda documentation</title>
+<meta name="keywords" content="rigeda">
+<link rel="canonical" href="https://rigeda.org/docs/switchcap_plugin.html">
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css?v=2026121701">
+<link rel="stylesheet" href="../css/docs.css?v=2026121802">
+</head>
+<body>
+
+<header class="topbar">
+<nav class="wrap nav" aria-label="Main">
+<a class="brand" href="../index.html"><img src="../images/icon64.png" alt="" width="32" height="32">rigeda</a>
+<div class="navlinks">
+<a href="../index.html#features">Features</a>
+<a href="../index.html#simulate">Simulation</a>
+<a href="../index.html#plugins">Plugins</a>
+<a href="Documentation.html">Docs</a>
+<a href="../index.html#roadmap">Roadmap</a>
+<a href="https://github.com/rigeda/rigeda">GitHub</a>
+</div>
+<a class="button primary small" href="../index.html#download">Download</a>
+</nav>
+</header>
+
+<div class="wrap docs">
+<nav class="docnav" aria-label="Documentation">
+<a href="Documentation.html">Documentation</a>
+<a href="Getting_started.html">Getting started</a>
+<a href="Tutorials.html">Tutorials</a>
+<a href="User_guide.html">User guide</a>
+<a href="Components_and_libraries.html">Components and libraries</a>
+<a href="Simulation.html">Simulation</a>
+<a href="Writing_plugins.html">Writing plugins</a>
+<a href="All_plugins.html">All plugins</a>
+<a href="The_Lua_API.html">The Lua API</a>
+<a href="API_reference.html">API reference</a>
+<a href="Connecting_an_AI.html">Connecting an AI</a>
+<a href="Tests_and_layout.html">Tests and layout</a>
+</nav>
+<main class="doc">
+<h1 class="doctitle">switchcap plugin</h1>
+<p class="docdate">Updated 19 December 2026</p>
+<div id="tiddler"><div class="dcTOC"><a name="dcTOC" class="anchor"></a><h3>On This Page</h3><div><ul><li><span><a href="#L1"> Use</a></span></li><li><span><a href="#L2"> Tests</a></span></li><li><span><a href="#L3"> Example</a></span></li></ul></div></div><br><br>Switched capacitor circuits: AC response and transient from the charges, phase by phase, without a SPICE run. With its own library.<br><br><table class="twtable"><tbody><tr class="evenRow"><td><strong>Comes with</strong></td><td>its own repository (recommended)</td></tr><tr class="oddRow"><td><strong>Repository</strong></td><td><a class="externalLink" href="https://github.com/rigeda/switchcap" title="External link to https://github.com/rigeda/switchcap" target="_blank">github.com/rigeda/switchcap</a></td></tr><tr class="evenRow"><td><strong>Plugin folder</strong></td><td><a class="externalLink" href="https://github.com/rigeda/switchcap/tree/master/rigeda/plugin" title="External link to https://github.com/rigeda/switchcap/tree/master/rigeda/plugin" target="_blank">rigeda/plugin</a></td></tr><tr class="oddRow"><td><strong>Its library</strong></td><td><a class="externalLink" href="https://github.com/rigeda/switchcap/tree/master/rigeda/library" title="External link to https://github.com/rigeda/switchcap/tree/master/rigeda/library" target="_blank">rigeda/library</a></td></tr><tr class="evenRow"><td><strong>Version</strong></td><td>0.1</td></tr><tr class="oddRow"><td><strong>Needs rigeda</strong></td><td>1.2026.12.19.01 or later</td></tr><tr class="evenRow"><td><strong>License</strong></td><td>MIT</td></tr></tbody></table><br><strong>Install:</strong> get the repository (<code>git clone https://github.com/rigeda/switchcap</code>), then in rigeda Tools &gt; Plugin manager &gt; Add the folder <code>switchcap/rigeda/plugin</code> with the name <code>switchcap</code>, and add its library <code>switchcap/rigeda/library</code> to your project.<br><br>Switched capacitor circuits drawn in <a class="externalLink" href="https://github.com/rigeda/rigeda" title="External link to https://github.com/rigeda/rigeda" target="_blank">rigeda</a> and analysed by switchcap: the AC response comes from the charges, clock phase by clock phase, in moments, without a SPICE run.<br><br><ul><li> <code>library/</code>: the rigeda library of the parts switchcap understands, and only those:<ul><li> <strong>C</strong> capacitor (VALUE: 1p, 0.5p, 100f, 2e-12), <strong>SW</strong> switch closed in the clock phases of PHASE (1, 2 or a list such as 1,3), <strong>OPAMP</strong> ideal op-amp, always in negative feedback (its - input is held at its + input's voltage by its output; + to ground or to the input), <strong>VIN</strong> the input (+ is the input node, - to ground; TRAN its waveform in a transient), <strong>GND</strong> ground,</li><li> <strong>SCAC</strong> the analysis: OUT (the output net: an op-amp's output or any other net), FS (the clock in Hz; empty: frequencies as f/fs), FSTART and FSTOP (as f/fs, at most 0.5), PPD (points per decade), NSETTLE (clock states to settle),</li><li> <strong>SCTRAN</strong> the transient: FS (the clock in Hz; empty: the time is in clock periods), PERIODS (clock periods to run), NETS (the nets to keep; empty: all).</li><li> VIN's TRAN: a value (DC), <code>SIN(VO VA FREQ TD THETA PHASE)</code>, <code>PULSE(V1 V2 TD TR TF PW PER)</code>, <code>PWL(T1 V1 T2 V2 ...)</code>, <code>EXP(V1 V2 TD1 TAU1 TD2 TAU2)</code> (values with suffixes: 1k, 5u, 1meg), or a Lua expression of t with the math functions, such as <code>0.5*sin(2*pi*1e3*t)</code> (also n, the clock period, and fs). Empty: a 1 V step.</li></ul></li><li> <code>plugin/</code>: the rigeda plugin. Tools &gt; Switched capacitor &gt; Simulate runs the analyses the schematic's analysis parts ask for (SCAC, SCTRAN or both) in the background. It turns the schematic into switchcap's circuit (for each phase, the nets joined by its closed switches are one node; ground is held at 0, the input is driven, each op-amp's - input is a virtual ground held by its output); an SCAC runs <code>freqResp</code> and shows the response in rigeda's waveform viewer (in dB on a log frequency axis). A switch joining an op-amp's output to its own - input (a reset switch) holds that node at the + input's voltage in its phase. Joins that would hold different voltages (an output to ground or to another output, the input to ground) are reported. An SCTRAN runs switchcap's <code>sim</code> and shows the nets' voltages, one value per clock phase held through the phase. The status bar shows the progress; Tools &gt; Stop background jobs ends it. <code>plugin/core.lua</code> is the computing part (no rigeda), which the background thread loads.</li><li> <code>makelib.lua</code> makes the library's components (with rigeda's <code>tools/symbols.lua</code>); <code>library/library.lua</code> is written by hand.</li><li> <code>test.lua</code>: the biquad of filter.lua drawn with the library gives the same response as switchcap on the states written by hand, and follows the circuit's transfer function (derived from the charges) over the whole band: H(z) = -K1*K5*z / (K6*(z - 1)*(z - 1 + K5) + K4*K5*z). Also reset switches and the problems reported.</li></ul><br><h1><a name="L1" class="anchor"></a> Use<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><br><ol><li> In rigeda, Tools &gt; Plugin manager &gt; Add the folder <code>switchcap/rigeda/plugin</code> with the name <code>switchcap</code> (or in the configuration: <span><code>{name = "switchcap", path = ".../switchcap/rigeda/plugin"}</code></span>). The waveform viewer plugin (<code>waves</code>) shows the result.</li><li> Add the library <code>switchcap/rigeda/library</code> to the project (its name must be <code>switchcap</code>, or set the plugin's setting <code>library</code>).</li><li> Draw the circuit with the library's parts, place an SCAC (set OUT) and/or an SCTRAN, then Tools &gt; Switched capacitor &gt; Simulate.</li></ol><br><h1><a name="L2" class="anchor"></a> Tests<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><br>From this folder, with rigeda beside switchcap: <code>lua test.lua</code> (or <code>lua test.lua &lt;rigeda folder&gt;</code>).<br><br><h1><a name="L3" class="anchor"></a> Example<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><br><code>test/biquad</code> (in the switchcap folder) is a rigeda project with filter.lua's biquad drawn and wired with the library, the net names as in filter.lua (N1 to N5) and an SCAC for a 1 MHz clock. Open it in rigeda and run Tools &gt; Switched capacitor &gt; Simulate.<br><br><code>biquad_tran</code> in the same project is the filter with 0.6p switched capacitors (corner at fs/20) and an SCTRAN: a 40 kHz sine at a 1 MHz clock, 400 clock periods, N1 and N5 kept. Open it and run the same command for the transient.<br><br><hr>Made from the plugin's <a class="externalLink" href="https://github.com/rigeda/switchcap/blob/master/rigeda/README.md" title="External link to https://github.com/rigeda/switchcap/blob/master/rigeda/README.md" target="_blank">README</a>. Back to <a title="All plugins - Milind, 12/19/2026, 2:09:00 PM" href="https://rigeda.org/docs/All_plugins.html">All plugins</a>.<br></div>
+</main>
+</div>
+
+<footer class="footer">
+<div class="wrap foot">
+<span class="grow">© 2026 Rigeda · MIT License</span>
+<a href="https://github.com/rigeda/rigeda">GitHub</a>
+<a href="https://github.com/rigeda/lua-gl">lua-gl</a>
+<a href="https://github.com/rigeda/switchcap">switchcap</a>
+<a href="https://github.com/rigeda/rigeda/issues">Report an issue</a>
+</div>
+</footer>
+
+<script>
+// Mark this page in the documentation list
+(function () {
+	var page = location.pathname.split("/").pop() || "Documentation.html";
+	var links = document.querySelectorAll(".docnav a");
+	for (var i = 0; i < links.length; i++) {
+		if (links[i].getAttribute("href") === page) { links[i].className = "here"; }
+	}
+})();
+</script>
+</body>
+</html>

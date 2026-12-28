@@ -4,6 +4,7 @@
 .docnav a { color: var(--muted); text-decoration: none; padding: 6px 12px; border-radius: 8px; }
 .docnav a:hover { color: var(--ink); background: #FFFFFF; }
 .docnav a.here { color: var(--ink); background: #FFFFFF; border: 1px solid var(--card-line); font-weight: 600; }
+.docnav .navgroup { margin: 14px 12px 2px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); opacity: .8; }
 
 .doc { flex: 1 1 auto; min-width: 0; max-width: 860px; font-size: 16px; line-height: 1.65; }
 .doc .doctitle { margin: 0; padding-top: 0; border-top: none; font-size: 40px; font-weight: 800; letter-spacing: -1px; }
@@ -35,6 +36,7 @@
 @media (max-width: 900px) {
 	.docs { flex-direction: column; gap: 20px; padding-top: 24px; }
 	.docnav { position: static; flex-basis: auto; flex-direction: row; flex-wrap: wrap; }
+	.docnav .navgroup { flex-basis: 100%; margin: 8px 12px 0; }
 	.doc .dcTOC { float: none; width: auto; margin: 0 0 20px; }
 	.doctitle { font-size: 32px; }
 }

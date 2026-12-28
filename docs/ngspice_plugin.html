@@ -33,16 +33,20 @@
 <div class="wrap docs">
 <nav class="docnav" aria-label="Documentation">
 <a href="Documentation.html">Documentation</a>
+<span class="navgroup">The core</span>
 <a href="Getting_started.html">Getting started</a>
 <a href="Tutorials.html">Tutorials</a>
+<a href="How_rigeda_is_built.html">How rigeda is built</a>
 <a href="User_guide.html">User guide</a>
 <a href="Components_and_libraries.html">Components and libraries</a>
-<a href="Simulation.html">Simulation</a>
 <a href="Writing_plugins.html">Writing plugins</a>
-<a href="All_plugins.html">All plugins</a>
 <a href="The_Lua_API.html">The Lua API</a>
 <a href="API_reference.html">API reference</a>
+<span class="navgroup">The plugins</span>
+<a href="All_plugins.html">All plugins</a>
+<a href="Simulation.html">Simulation</a>
 <a href="Connecting_an_AI.html">Connecting an AI</a>
+<span class="navgroup">The project</span>
 <a href="Tests_and_layout.html">Tests and layout</a>
 </nav>
 <main class="doc">
@@ -52,7 +56,7 @@
 local results = ngspice.simulate()          -- waits for it; or ngspice.start(sch, onDone) in the background
 local v, t = results:plot("tran"):get("out")
 ngspice.open("sim/top.raw")                 -- the results of an earlier simulation
-</pre></div></div><br>Every function: the API below. How simulation fits together: <a title="Simulation - Milind, 12/20/2026, 7:30:00 PM" href="https://rigeda.org/docs/Simulation.html">Simulation</a>.<br><br><h1><a name="L5" class="anchor"></a> API<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><br>Made from the comments in the source (the same text <code>help("ngspice")</code> shows in the Lua terminal) by rigeda's <code>tools/pluginreadme.lua</code>.<br><br><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre>local ngspice = rigeda.plugins.get("ngspice")
+</pre></div></div><br>Every function: the API below. How simulation fits together: <a title="Simulation - Milind, 12/28/2026, 2:39:00 PM" href="https://rigeda.org/docs/Simulation.html">Simulation</a>.<br><br><h1><a name="L5" class="anchor"></a> API<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1><br>Made from the comments in the source (the same text <code>help("ngspice")</code> shows in the Lua terminal) by rigeda's <code>tools/pluginreadme.lua</code>.<br><br><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre>local ngspice = rigeda.plugins.get("ngspice")
 </pre></div></div><br><ul><li> <code>ngspice.commonValues(letter)</code>: the values a device of a kind usually has (by the first letter of its name: m, q, d, r ...)</li><li> <code>ngspice.load(raw)</code>: The results in a raw file, only read (no net names of a design, no simulationDone): results, or nil and why</li><li> <code>ngspice.open(raw[, sch])</code>: the results of an earlier simulation: its raw file, with the names of the design's netlist made again (the design should be as it was simulated); sends simulationDone like a simulation. sch: the open schematic by default (a block descended into: its top's design)</li><li> <code>ngspice.program()</code>: the ngspice program used, or nil</li><li> <code>ngspice.readRaw(text)</code>: the plots of a raw file's text (ASCII or binary)</li><li> <code>ngspice.simulate([sch])</code>: runs a simulation and waits for it: the results, or nil and the problems</li><li> <code>ngspice.start([sch][, onDone])</code>: runs a simulation in the background (a rigeda.jobs program job: the window stays live, Tools &gt; Stop background jobs kills ngspice): the job, or nil and the problems. onDone(results) or onDone(nil, problems) when it ends. Tools &gt; ngspice &gt; Simulate (F9) uses it</li></ul><br><hr>Made from the plugin's <a class="externalLink" href="https://github.com/rigeda/rigeda/blob/master/plugins/ngspice/README.md" title="External link to https://github.com/rigeda/rigeda/blob/master/plugins/ngspice/README.md" target="_blank">README</a>. Back to <a title="All plugins - Milind, 12/19/2026, 2:47:00 PM" href="https://rigeda.org/docs/All_plugins.html">All plugins</a>.<br></div>
 </main>
 </div>

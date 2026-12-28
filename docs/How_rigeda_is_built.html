@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How rigeda is built · rigeda documentation</title>
+<meta name="keywords" content="rigeda">
+<link rel="canonical" href="https://rigeda.org/docs/How_rigeda_is_built.html">
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css?v=2026121701">
+<link rel="stylesheet" href="../css/docs.css?v=2026121802">
+</head>
+<body>
+
+<header class="topbar">
+<nav class="wrap nav" aria-label="Main">
+<a class="brand" href="../index.html"><img src="../images/icon64.png" alt="" width="32" height="32">rigeda</a>
+<div class="navlinks">
+<a href="../index.html#features">Features</a>
+<a href="../index.html#simulate">Simulation</a>
+<a href="../index.html#plugins">Plugins</a>
+<a href="Documentation.html">Docs</a>
+<a href="../index.html#roadmap">Roadmap</a>
+<a href="https://github.com/rigeda/rigeda">GitHub</a>
+</div>
+<a class="button primary small" href="../index.html#download">Download</a>
+</nav>
+</header>
+
+<div class="wrap docs">
+<nav class="docnav" aria-label="Documentation">
+<a href="Documentation.html">Documentation</a>
+<span class="navgroup">The core</span>
+<a href="Getting_started.html">Getting started</a>
+<a href="Tutorials.html">Tutorials</a>
+<a href="How_rigeda_is_built.html">How rigeda is built</a>
+<a href="User_guide.html">User guide</a>
+<a href="Components_and_libraries.html">Components and libraries</a>
+<a href="Writing_plugins.html">Writing plugins</a>
+<a href="The_Lua_API.html">The Lua API</a>
+<a href="API_reference.html">API reference</a>
+<span class="navgroup">The plugins</span>
+<a href="All_plugins.html">All plugins</a>
+<a href="Simulation.html">Simulation</a>
+<a href="Connecting_an_AI.html">Connecting an AI</a>
+<span class="navgroup">The project</span>
+<a href="Tests_and_layout.html">Tests and layout</a>
+</nav>
+<main class="doc">
+<h1 class="doctitle">How rigeda is built</h1>
+<p class="docdate">Updated 28 December 2026</p>
+<div id="tiddler"><div class="dcTOC"><a name="dcTOC" class="anchor"></a><h3>On This Page</h3><div><ul><li><span><a href="#L1"> How rigeda is built</a></span></li></ul></div></div><br><br>The core and the plugins: what the core does, what it leaves to libraries and plugins, and how they meet.<br><br><h1><a name="L1" class="anchor"></a> How rigeda is built<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1>rigeda is a small core and plugins. The core is the editor: it knows projects, libraries, components, the parts placed from them, wires and nets, and it draws and edits them. It does not know what a resistor is, how to write a netlist or run a simulator, and it has no window for projects or libraries: libraries and plugins add all of that.<br><br><div style="overflow-y: hidden;"><div style="overflow-x:visible;"><pre>plugins     the project manager, the Properties page, the netlister, ngspice,
+            the waveform viewer, the MCP server, switchcap ...
+            (each in its own folder; the configuration says which ones load)
+libraries   folders of components; each library's code (library.lua) says
+            what its components mean
+--------------------------------------------------------------------------------
+core API    projects, libraries, components, representations, parts (instances),
+            ports, wires, nets, undo, selection, files, configuration, plugin
+            loading, events, background jobs, the window's extension points
+core GUI    the main window: canvas, menus, bars, status bar, log panel, Lua terminal
+lua-gl      the drawing engine: shapes, ports, connectors, routing, zoom, print
+            (wx or headless)
+</pre></div></div><br><strong>What the core does:</strong><br><br><ul><li> reads and writes projects, libraries, components and schematics (folders and files: see <a title="Components and libraries - Milind, 12/28/2026, 2:40:00 PM" href="https://rigeda.org/docs/Components_and_libraries.html">Libraries and components</a>);</li><li> places parts, draws wires, works out the nets and their names, buses and arrays; undo, copy and paste, printing;</li><li> asks a component's library what the component means, and tells the library what happens to its parts;</li><li> loads the plugins the configuration lists, and gives them its API, its events and places in the window (menus, bar buttons, side panels);</li><li> runs long work in the background (<code>rigeda.jobs</code>) and keeps the log.</li></ul><br><strong>What it leaves to libraries and plugins:</strong><br><br><table class="twtable"><tbody><tr class="evenRow"><th>Feature</th><th>Who gives it</th></tr><tr class="oddRow"><td>What a component is: its description, reference prefix, pins, properties</td><td>its library's code (<code>library.lua</code>; most libraries use the standard one, <code>rigeda.libkit</code>)</td></tr><tr class="evenRow"><td>The Project manager window: projects, libraries, components, placing, numbering the references, the hierarchy</td><td>the projectmanager plugin</td></tr><tr class="oddRow"><td>The Properties page</td><td>the properties plugin</td></tr><tr class="evenRow"><td>Netlists</td><td>the netlister plugin, from the libraries' netlist guidance</td></tr><tr class="oddRow"><td>Simulation</td><td>the ngspice plugin (switched capacitor circuits: the switchcap plugin)</td></tr><tr class="evenRow"><td>The waveform viewer, plots on the schematic, simulation values on the parts</td><td>the waves plugin</td></tr><tr class="oddRow"><td>Control from an AI (Claude Code)</td><td>the mcpserver plugin</td></tr></tbody></table><br>rigeda ships these plugins and its configuration loads them, but the core needs none of them. Without the project manager, a project is opened with <code>rigeda.openProject</code> in the Lua terminal (or given on the command line); without the netlister there are no netlists.<br><br><strong>How the pieces meet:</strong><br><br><ul><li> Plugins use only the core API, the same one the Lua terminal and the tests use, and hear about changes through events (<code>projectOpened</code>, <code>placed</code>, <code>simulationDone</code> ...).</li><li> A plugin can add functions to the core's classes; the next plugin uses them as if they were the core's.</li><li> What a component means stays in its library: a plugin finds out by asking the core (<code>comp:description()</code>, <code>inst:pins()</code>), and the core asks the library.</li></ul><br>The sections from <a title="Getting started - Milind, 12/28/2026, 2:39:00 PM" href="https://rigeda.org/docs/Getting_started.html">Run rigeda</a> to <a title="The Lua API - Milind, 12/19/2026, 2:47:00 PM" href="https://rigeda.org/docs/The_Lua_API.html">Use the API</a> and <a title="Writing plugins - Milind, 12/19/2026, 2:47:00 PM" href="https://rigeda.org/docs/Writing_plugins.html">Plugins</a> are about the core; where a step needs the project manager, it says so. <a title="Simulation - Milind, 12/28/2026, 2:39:00 PM" href="https://rigeda.org/docs/Simulation.html">Simulate</a> and <a title="Connecting an AI - Milind, 12/28/2026, 2:39:00 PM" href="https://rigeda.org/docs/Connecting_an_AI.html">Control rigeda from Claude Code</a> are about plugins. The design and its decisions are in <a class="externalLink" href="https://github.com/rigeda/rigeda/blob/master/doc/Plan.md" title="External link to https://github.com/rigeda/rigeda/blob/master/doc/Plan.md" target="_blank">doc/Plan.md</a>.<br><br><hr>Made from rigeda's <a class="externalLink" href="https://github.com/rigeda/rigeda#readme" title="External link to https://github.com/rigeda/rigeda#readme" target="_blank">README</a>. Back to <a title="Documentation - Milind, 12/28/2026, 2:39:00 PM" href="https://rigeda.org/docs/Documentation.html">the documentation</a>.<br></div>
+</main>
+</div>
+
+<footer class="footer">
+<div class="wrap foot">
+<span class="grow">© 2026 Rigeda · MIT License</span>
+<a href="https://github.com/rigeda/rigeda">GitHub</a>
+<a href="https://github.com/rigeda/lua-gl">lua-gl</a>
+<a href="https://github.com/rigeda/switchcap">switchcap</a>
+<a href="https://github.com/rigeda/rigeda/issues">Report an issue</a>
+</div>
+</footer>
+
+<script>
+// Mark this page in the documentation list
+(function () {
+	var page = location.pathname.split("/").pop() || "Documentation.html";
+	var links = document.querySelectorAll(".docnav a");
+	for (var i = 0; i < links.length; i++) {
+		if (links[i].getAttribute("href") === page) { links[i].className = "here"; }
+	}
+})();
+</script>
+</body>
+</html>

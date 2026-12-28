@@ -2328,7 +2328,7 @@ The list is [[plugins/catalog.lua|https://github.com/rigeda/webforRigeda/blob/ma
 Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="Components and libraries" creator="Milind" modifier="Milind" created="202612172043" modified="202612282248" tags="Published rigeda excludeWikiWords" changecount="19">
+<div title="Components and libraries" creator="Milind" modifier="Milind" created="202612172043" modified="202612282347" tags="Published rigeda excludeWikiWords" changecount="20">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 What a library is and how the core uses it (the questions it asks a library's code, rigeda.libkit), then projects, components and the parts placed from them.
@@ -2382,7 +2382,7 @@ end
 return L
 }}}
 
-{{{kit.standard}}} answers {{{description}}}, {{{prefix}}}, {{{pins}}} and {{{propertyDefs}}} from {{{component.lua}}} (see [[Components|Components and libraries]]) and {{{netlist}}} from the component's {{{netlist.&lt;mode&gt;.lua}}}. It gives a placed part its default property values and the reference {{{&lt;prefix&gt;?}}}, and the right click items of {{{menu.lua}}} files (in the library's folder, then in the component's). A library changes or adds to the table before returning it. A new project's {{{library.lua}}} uses it, and so do the basic and sheets libraries. The project manager's Component settings edits the fields it reads.
+{{{kit.standard}}} answers {{{description}}}, {{{prefix}}}, {{{pins}}} and {{{propertyDefs}}} from {{{component.lua}}} (see [[Components|Components and libraries##Components]]) and {{{netlist}}} from the component's {{{netlist.&lt;mode&gt;.lua}}}. It gives a placed part its default property values and the reference {{{&lt;prefix&gt;?}}}, and the right click items of {{{menu.lua}}} files (in the library's folder, then in the component's). A library changes or adds to the table before returning it. A new project's {{{library.lua}}} uses it, and so do the basic and sheets libraries. The project manager's Component settings edits the fields it reads.
 
 !! Projects
 
@@ -2436,7 +2436,7 @@ Placing a representation makes a ''part'' (an instance): its reference, its prop
 
 Every part has a blocking rectangle over its body (View &gt; Show &gt; Blocking rectangles): the guided and auto routers keep wires off it.
 
-Making parts and blocks and editing a library with the project manager's window is in [[Make a part|User guide]], [[Make a block|User guide]], [[Keep files with a component|User guide]] and [[Edit a library|User guide]]. Everything they do is also in the API: the {{{Project}}}, {{{Library}}} and {{{Component}}} classes.
+Making parts and blocks and editing a library with the project manager's window is in [[Make a part|User guide##Make a part (a component with a symbol)]], [[Make a block|User guide##Make a block (a component with a schematic and a symbol)]], [[Keep files with a component|User guide##Keep files with a component]] and [[Edit a library|User guide##Edit a library]]. Everything they do is also in the API: the {{{Project}}}, {{{Library}}} and {{{Component}}} classes.
 
 ----
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
@@ -3993,23 +3993,23 @@ in saveChanges 'hijack', create panel as needed.  Note: if window.event is not a
 2005.10.09 0.0.0 development started
 &lt;&lt;&lt;</pre>
 </div>
-<div title="Getting started" creator="Milind" modifier="Milind" created="202612172043" modified="202612282248" tags="Published rigeda excludeWikiWords" changecount="20">
+<div title="Getting started" creator="Milind" modifier="Milind" created="202612172043" modified="202612282347" tags="Published rigeda excludeWikiWords" changecount="21">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 Install rigeda, start it, and make your first project.
 
 ! Run rigeda
-''On Windows'', install it: run {{{rigeda-&lt;version&gt;-setup.exe}}} and choose to install it for all users (Program Files, needs admin rights) or only for you. Start it from the Start menu. Or unzip {{{rigeda-&lt;version&gt;-win32.zip}}} anywhere and run {{{rigeda.exe}}} in it. Both come with ngspice. (How they are made: [[Windows package|Tests and layout]].)
+''On Windows'', install it: run {{{rigeda-&lt;version&gt;-setup.exe}}} and choose to install it for all users (Program Files, needs admin rights) or only for you. Start it from the Start menu. Or unzip {{{rigeda-&lt;version&gt;-win32.zip}}} anywhere and run {{{rigeda.exe}}} in it. Both come with ngspice. (How they are made: [[Windows package|Tests and layout##Windows package]].)
 
-''On Linux'' (x86_64 or aarch64), download {{{rigeda-&lt;version&gt;-&lt;arch&gt;.AppImage}}}, make it executable ({{{chmod +x rigeda-*.AppImage}}}) and run it. Or unpack {{{rigeda-&lt;version&gt;-linux-&lt;arch&gt;.tar.gz}}} anywhere and run {{{rigeda}}} in its folder. They need GTK 3 (any desktop has it). For simulation install ngspice ({{{sudo apt install ngspice}}}, {{{sudo dnf install ngspice}}} ...). Without FUSE (some containers and WSL), run the AppImage with {{{--appimage-extract-and-run}}}. (How they are made: [[Linux package|Tests and layout]].)
+''On Linux'' (x86_64 or aarch64), download {{{rigeda-&lt;version&gt;-&lt;arch&gt;.AppImage}}}, make it executable ({{{chmod +x rigeda-*.AppImage}}}) and run it. Or unpack {{{rigeda-&lt;version&gt;-linux-&lt;arch&gt;.tar.gz}}} anywhere and run {{{rigeda}}} in its folder. They need GTK 3 (any desktop has it). For simulation install ngspice ({{{sudo apt install ngspice}}}, {{{sudo dnf install ngspice}}} ...). Without FUSE (some containers and WSL), run the AppImage with {{{--appimage-extract-and-run}}}. (How they are made: [[Linux package|Tests and layout##Linux package]].)
 
 ''From the source:''
 
-# Install Lua 5.3 and the modules in [[Dependencies|Getting started]] on the package path (the module repositories in folders beside this one, each with its {{{src}}}).
+# Install Lua 5.3 and the modules in [[Dependencies|Getting started##Dependencies]] on the package path (the module repositories in folders beside this one, each with its {{{src}}}).
 # Start it:&lt;html&gt;&lt;pre&gt;lua &amp;lt;rigeda folder&amp;gt;/src/main.lua [-c &amp;lt;config file&amp;gt;] [project folder]&lt;/pre&gt;&lt;/html&gt;
 # A splash screen shows the version and what is loading. It closes when the main window is up (or on a click).
 
-The version is {{{major.year.month.day.build}}} ({{{1.2026.12.16.01}}}). The log, {{{rigeda.log}}}, is written in the folder rigeda is started from; the installed rigeda ({{{rigeda.exe}}}) writes it in {{{&lt;home&gt;/.rigeda}}}, and so does rigeda when it cannot write in that folder. {{{rigeda.log.file}}} is its name, and the log panel under the drawing shows it (see [[The log|User guide]]).
+The version is {{{major.year.month.day.build}}} ({{{1.2026.12.16.01}}}). The log, {{{rigeda.log}}}, is written in the folder rigeda is started from; the installed rigeda ({{{rigeda.exe}}}) writes it in {{{&lt;home&gt;/.rigeda}}}, and so does rigeda when it cannot write in that folder. {{{rigeda.log.file}}} is its name, and the log panel under the drawing shows it (see [[The log|User guide##The log]]).
 
 !! The configuration
 
@@ -4046,8 +4046,8 @@ The tests also use {{{tools/symbols.lua}}} (in this repository).
 
 ''To build the packages:''
 
-* ''Windows:'' Lua 5.3 (32 bit) with the modules above built, MinGW 32 bit ({{{gcc}}}, {{{windres}}}), Inno Setup 7, 7-Zip and ngspice for Windows. The details, and every DLL that goes in: [[Windows package|Tests and layout]].
-* ''Linux:'' Docker. It downloads and builds Lua, wxWidgets, wxLua, lfs, Lanes and LuaSocket; the module repositories and luagnuplot come from the folders beside rigeda. The versions: [[Linux package|Tests and layout]].
+* ''Windows:'' Lua 5.3 (32 bit) with the modules above built, MinGW 32 bit ({{{gcc}}}, {{{windres}}}), Inno Setup 7, 7-Zip and ngspice for Windows. The details, and every DLL that goes in: [[Windows package|Tests and layout##Windows package]].
+* ''Linux:'' Docker. It downloads and builds Lua, wxWidgets, wxLua, lfs, Lanes and LuaSocket; the module repositories and luagnuplot come from the folders beside rigeda. The versions: [[Linux package|Tests and layout##Linux package]].
 
 ! Make a project
 Projects are made and opened in the project manager's window (the projectmanager plugin), or from the Lua terminal ({{{rigeda.newProject(folder, name)}}}, {{{rigeda.openProject(folder)}}}).
@@ -4081,7 +4081,7 @@ GTKWave is a fully featured GTK+ based wave viewer for Unix, Win32, and Mac OSX 
 ! Introduction
 Gwave can read &quot;raw&quot; files from spice2G6, spice3F5 or ngspice, and a tabular ASCII format suitable for use with GnuCAP or homegrown tools. It can also read several binary and ascii files written by commercial spice-type simulators such as hspice, tspice, and nanosim.</pre>
 </div>
-<div title="How rigeda is built" creator="Milind" modifier="Milind" created="202612282239" modified="202612282335" tags="Published rigeda excludeWikiWords" changecount="8">
+<div title="How rigeda is built" creator="Milind" modifier="Milind" created="202612282239" modified="202612282347" tags="Published rigeda excludeWikiWords" changecount="9">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 The core and the plugins: what the core does, what it leaves to libraries and plugins, and how they meet.
@@ -4106,7 +4106,7 @@ libraries   folders of components; each library's code (library.lua) says
 
 ''What the core does:''
 
-* reads and writes projects, libraries, components and schematics (folders and files: see [[Libraries and components|Components and libraries]]);
+* reads and writes projects, libraries, components and schematics (folders and files: see [[Libraries and components|Components and libraries##Libraries and components]]);
 * places parts, draws wires, works out the nets and their names, buses and arrays; undo, copy and paste, printing;
 * asks a component's library what the component means, and tells the library what happens to its parts;
 * loads the plugins the configuration lists, and gives them its API, its events and places in the window (menus, bar buttons, side panels);
@@ -4127,12 +4127,12 @@ rigeda ships these plugins and its configuration loads them, but the core needs 
 
 ''How the pieces meet:''
 
-* Plugins use only the core API ([[Use the API|The Lua API]], and every function in the [[API reference|API reference]]), the same one the Lua terminal and the tests use.
-* They hear about changes through events ({{{projectOpened}}}, {{{placed}}}, {{{simulationDone}}} ...): the [[list of events|API events]]; [[Your first plugin|Your first plugin]] listens to one (step 4).
-* A plugin can add functions to the core's classes ({{{rigeda.Instance.hello = function(inst) ... end}}}, see [[Use the API|The Lua API]]); the next plugin uses them as if they were the core's.
+* Plugins use only the core API ([[Use the API|The Lua API##Use the API (Lua terminal or plugins)]], and every function in the [[API reference|API reference]]), the same one the Lua terminal and the tests use.
+* They hear about changes through events ({{{projectOpened}}}, {{{placed}}}, {{{simulationDone}}} ...): the [[list of events|API events]], and how a plugin listens to one in [[Your first plugin|Your first plugin##4-init-listen-to-events]].
+* A plugin can add functions to the core's classes ({{{rigeda.Instance.value = function(inst) ... end}}}); the next plugin uses them as if they were the core's. How, in [[Your first plugin|Your first plugin##8-add-a-function-to-rigedas-classes]].
 * What a component means stays in its library: a plugin finds out by asking the core ({{{comp:description()}}}, {{{inst:pins()}}}), and the core asks the library.
 
-The documentation follows that split. [[Run rigeda|Getting started]] to [[Keys and mouse|User guide]] are for using rigeda (where a step needs the project manager, it says so). This section, [[Libraries and components|Components and libraries]], the [[tutorials|Tutorials]], [[Plugins|Writing plugins]] and [[Use the API|The Lua API]] are for building on it: how the core works, libraries, plugins and the API. [[Simulate|Simulation]] and [[Control rigeda from Claude Code|Connecting an AI]] are features of plugins.
+The documentation follows that split. [[Run rigeda|Getting started##Run rigeda]] to [[Keys and mouse|User guide##Keys and mouse]] are for using rigeda (where a step needs the project manager, it says so). This section, [[Libraries and components|Components and libraries##Libraries and components]], the [[tutorials|Tutorials]], [[Plugins|Writing plugins##Plugins]] and [[Use the API|The Lua API##Use the API (Lua terminal or plugins)]] are for building on it: how the core works, libraries, plugins and the API. [[Simulate|Simulation##Simulate]] and [[Control rigeda from Claude Code|Connecting an AI##Control rigeda from Claude Code (MCP)]] are features of plugins.
 
 ----
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
@@ -9314,7 +9314,7 @@ Edit &gt; Preferences:
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="Writing plugins" creator="Milind" modifier="Milind" created="202612172043" modified="202612282248" tags="Published rigeda excludeWikiWords" changecount="17">
+<div title="Writing plugins" creator="Milind" modifier="Milind" created="202612172043" modified="202612282347" tags="Published rigeda excludeWikiWords" changecount="18">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 The plugin manager, the plugins rigeda ships, their menus, and long work in the background.
@@ -9323,7 +9323,7 @@ The plugin manager, the plugins rigeda ships, their menus, and long work in the 
 The [[tutorials|Tutorials]] on the website write a plugin step by step, explain its code as they go, then show how to try it: [[Your first plugin|Your first plugin]] (a bill of materials) and [[Add a simulator|Add a simulator]] (Xyce). Their plugins are in {{{doc/tutorials/bom}}} and {{{doc/tutorials/xyce}}}, and the tests run them (with {{{XYCE=&lt;Xyce program&gt;}}} the real Xyce).
 
 ! Plugins
-To write one, start with the [[tutorials|Writing plugins]].
+To write one, start with the [[tutorials|Writing plugins##Tutorials]].
 
 !! Add, change or reload a plugin
 
@@ -9394,14 +9394,14 @@ local job = rigeda.jobs.start{
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="Your first plugin" creator="Milind" modifier="Milind" created="202612180223" modified="202612190255" tags="Published rigeda excludeWikiWords Tutorial" changecount="5">
+<div title="Your first plugin" creator="Milind" modifier="Milind" created="202612180223" modified="202612282346" tags="Published rigeda excludeWikiWords Tutorial" changecount="6">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 Tutorial: a bill of materials plugin, step by step, and how to try it.
 
 This tutorial writes a small plugin step by step: ''bom'' makes a bill of materials of the open schematic. It lists the parts, one line for each component and value, counts them, and writes the list to a CSV file you can open in a spreadsheet. It also shows the number of parts in the status bar.
 
-You need rigeda running and a schematic with a few parts (see [[Getting started|Getting started]]). The plugin is about 110 lines of Lua, and you can copy the whole of it at the end. It is also in rigeda's folder: {{{doc/tutorials/bom/init.lua}}}.
+You need rigeda running and a schematic with a few parts (see [[Getting started|Getting started]]). The plugin is about 130 lines of Lua, and you can copy the whole of it at the end. It is also in rigeda's folder: {{{doc/tutorials/bom/init.lua}}}.
 
 ! 1. A plugin is a folder
 
@@ -9471,12 +9471,9 @@ rigeda sends ''events'' when things happen: a part was placed, a part was delete
 	end
 	R.events.subscribe(&quot;placed&quot;,count,name)
 	R.events.subscribe(&quot;deleted&quot;,count,name)
-end
-
-return P
 }}}
 
-{{{help(&quot;events&quot;)}}} in the Lua terminal lists every event and what it gives.
+{{{init}}} goes on in step 8. {{{help(&quot;events&quot;)}}} in the Lua terminal lists every event and what it gives.
 
 ! 5. Read a part's value
 
@@ -9566,12 +9563,47 @@ function P.write(sch,file)
 end
 }}}
 
+! 8. Add a function to rigeda's classes
+
+A plugin can add functions to rigeda's own classes: {{{rigeda.Instance}}} (a part), {{{rigeda.Schematic}}}, {{{rigeda.Net}}}, {{{rigeda.Component}}} ... They are plain tables, so a function a plugin puts in {{{rigeda.Instance}}} is a method of every part, old and new. The other plugins and the Lua terminal call it as if it were rigeda's: that is how plugins build on each other.
+
+bom gives every part the method {{{value()}}}: its value, its own or its component's default ({{{valueOf}}}, step 5). The comment above the function is what {{{help(&quot;Instance:value&quot;)}}} shows:
+
+{{{
+-- inst:value(): the part's value, its own or its component's default (the method bom adds to every part)
+local function instValue(inst)
+	return valueOf(inst,settings.property or &quot;VALUE&quot;)
+end
+}}}
+
+The end of {{{init}}} adds it. A name is shared by all plugins, so bom does not overwrite a {{{value}}} another plugin added first. When the plugin is unloaded or reloaded, rigeda takes away its menu items and its listeners, but not what it put in the classes: {{{P.unload}}} (rigeda calls it first) takes the method away again:
+
+{{{
+	-- Every part gets the method value(). rigeda's classes are plain tables: what a plugin adds to rigeda.Instance,
+	-- every instance has, and the other plugins and the Lua terminal can call it. A name another plugin took is left
+	if R.Instance.value == nil then
+		R.Instance.value = instValue
+	elseif R.Instance.value ~= instValue then
+		R.report(&quot;warning&quot;,&quot;bom: rigeda.Instance.value is another plugin's; bom does not add it&quot;)
+	end
+end
+
+-- Unloaded or reloaded: rigeda takes the plugin's menu items and listeners away itself, but not what it added to
+-- the classes
+function P.unload()
+	if R and R.Instance.value == instValue then R.Instance.value = nil end
+end
+
+return P
+}}}
+
 ! Try it out
 
 # ''Add it.'' Tools &gt; Plugin manager &gt; ''Add...'', choose the {{{bom}}} folder, and keep the name {{{bom}}}. It is listed as &quot;not loaded&quot;: select it and click ''Load now''. (At the next start it loads by itself.)
 # ''Use it.'' Open a schematic and click Tools &gt; BOM &gt; Bill of materials. The lines show in the log panel, such as {{{2 x R 1k: R1 R2}}}, and the file {{{&lt;schematic&gt;.bom.csv}}} is beside the schematic.
 # ''See the events.'' Place a part, or delete one: the status bar shows {{{Parts: &lt;n&gt;}}}.
 # ''Change its settings.'' In the plugin manager select bom &gt; ''Settings...'' and type &lt;html&gt;&lt;code&gt;{file = &quot;parts.csv&quot;}&lt;/code&gt;&lt;/html&gt;. The plugin reloads with them; Bill of materials now writes {{{parts.csv}}}. To count another property than VALUE: &lt;html&gt;&lt;code&gt;{property = &quot;PART&quot;}&lt;/code&gt;&lt;/html&gt;.
+# ''Use the method.'' In the Lua terminal (Ctrl+T): &lt;html&gt;&lt;code&gt;for _, inst in ipairs(rigeda.schematic():instances()) do print(inst.ref, inst:value()) end&lt;/code&gt;&lt;/html&gt;. Other plugins can call {{{inst:value()}}} the same way.
 # ''Call it from the Lua terminal:''&lt;html&gt;&lt;pre&gt;bom = rigeda.plugins.get(&quot;bom&quot;)&amp;#10;for _, l in ipairs(bom.list()) do print(l.count, l.comp, l.value) end&amp;#10;help(bom)&lt;/pre&gt;&lt;/html&gt; {{{help(bom)}}} lists the plugin's functions with the comments above them.
 # ''Change the code.'' Edit {{{init.lua}}}, for example the {{{print}}} line, save it and click ''Reload'' in the plugin manager. The plugin's menu item and events are taken away and added again from the new code; no restart.
 
@@ -9595,6 +9627,7 @@ If the plugin has an error, the plugin manager shows it in red with the message,
 -- Plugin functions (rigeda.plugins.get(&quot;bom&quot;)):
 --   list([sch])           the lines of the bill: {{comp=, value=, count=, refs = {...}}, ...}, or nil and why
 --   write([sch[, file]])  writes the bill as a CSV file: the file, or nil and why
+-- It adds a method to every part: inst:value(), the part's value (its own, else its component's default).
 local name = ...		-- the name the plugin manager gave this plugin
 
 local P = {
@@ -9668,6 +9701,11 @@ function P.write(sch,file)
 	return file
 end
 
+-- inst:value(): the part's value, its own or its component's default (the method bom adds to every part)
+local function instValue(inst)
+	return valueOf(inst,settings.property or &quot;VALUE&quot;)
+end
+
 -- The plugin's start: rigeda calls it when the plugin loads, with its settings
 function P.init(rigeda,s)
 	R = rigeda
@@ -9694,6 +9732,20 @@ function P.init(rigeda,s)
 	end
 	R.events.subscribe(&quot;placed&quot;,count,name)
 	R.events.subscribe(&quot;deleted&quot;,count,name)
+
+	-- Every part gets the method value(). rigeda's classes are plain tables: what a plugin adds to rigeda.Instance,
+	-- every instance has, and the other plugins and the Lua terminal can call it. A name another plugin took is left
+	if R.Instance.value == nil then
+		R.Instance.value = instValue
+	elseif R.Instance.value ~= instValue then
+		R.report(&quot;warning&quot;,&quot;bom: rigeda.Instance.value is another plugin's; bom does not add it&quot;)
+	end
+end
+
+-- Unloaded or reloaded: rigeda takes the plugin's menu items and listeners away itself, but not what it added to
+-- the classes
+function P.unload()
+	if R and R.Instance.value == instValue then R.Instance.value = nil end
 end
 
 return P

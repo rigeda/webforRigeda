@@ -67,14 +67,14 @@ end
 
 -- The page of every heading (for README links like (#libraries))
 local anchor = md2tw.anchor
-local pageOfAnchor = {}
+local pageOfAnchor, headingOfAnchor = {}, {}
 for _, p in ipairs(PAGES) do
 	for _, s in ipairs(p.sections) do
 		assert(sections[s], "no section in the README: " .. s)
-		pageOfAnchor[anchor(s)] = p.title
+		pageOfAnchor[anchor(s)], headingOfAnchor[anchor(s)] = p.title, s
 		for _, l in ipairs(sections[s]) do
 			local h = l:match("^###+ (.+)$")
-			if h then pageOfAnchor[anchor(h)] = p.title end
+			if h then pageOfAnchor[anchor(h)], headingOfAnchor[anchor(h)] = p.title, h end
 		end
 	end
 end
@@ -89,8 +89,9 @@ end
 -- Where the README's links go: its headings to their pages, the site's pages and a plugin's README (plugins/<name>/
 -- README.md: its page, "<name> plugin", made by plugins2tw.lua) to wiki links, other files to GitHub
 local conv = md2tw.new{link = function(url)
-	if url:match("^#") then
-		return pageOfAnchor[url:sub(2)]
+	if url:match("^#") then		-- a heading: its page, at the heading (Page##Heading)
+		local a = url:sub(2)
+		return pageOfAnchor[a] and (pageOfAnchor[a] .. "##" .. headingOfAnchor[a])
 	end
 	local plugin = url:match("^plugins/([%w_]+)/README%.md$")
 	if plugin then return plugin .. " plugin" end

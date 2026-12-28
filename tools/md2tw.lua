@@ -19,10 +19,13 @@ function M.anchor(h)
 	return (h:lower():gsub("[^%w%- ]", ""):gsub(" ", "-"))
 end
 
--- A page of this site, or nil
+-- A page of this site, or nil; with a #heading, the page and the heading (Page##heading: SectionLinksPlugin, and
+-- LuaTiddly links it to the heading's anchor)
 function M.sitePage(url)
-	local p = url:match("^https://rigeda%.org/docs/([^#]+)%.html$")
-	return p and (p:gsub("_", " "))
+	local p, h = url:match("^https://rigeda%.org/docs/([^#]+)%.html#?(.*)$")
+	if not p then return nil end
+	p = p:gsub("_", " ")
+	return h ~= "" and (p .. "##" .. h) or p
 end
 
 function M.siteLink(url)

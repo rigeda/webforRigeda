@@ -155,8 +155,7 @@ for _, g in ipairs(GROUPS) do
 	end
 	idx[#idx + 1] = ""
 end
-idx[#idx + 1] = "The source is on [[GitHub|https://github.com/rigeda/rigeda]]; the design is in "
-	.. "[[Plan.md|" .. GITHUB .. "doc/Plan.md]]."
+idx[#idx + 1] = "The source is on [[GitHub|https://github.com/rigeda/rigeda]]."
 writeFile(outDir .. "/Documentation.tw2.txt", table.concat(idx, "\n") .. "\n")
 list[#list + 1] = "Documentation|" .. TAGS
 writeFile(outDir .. "/pages.txt", table.concat(list, "\n") .. "\n")

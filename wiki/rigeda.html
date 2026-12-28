@@ -3016,7 +3016,7 @@ Tiddler.prototype.changed = function()
 };
 //}}}</pre>
 </div>
-<div title="Documentation" creator="Milind" modifier="Milind" created="202612172043" modified="202612282248" tags="Published rigeda excludeWikiWords" changecount="18">
+<div title="Documentation" creator="Milind" modifier="Milind" created="202612172043" modified="202612282335" tags="Published rigeda excludeWikiWords" changecount="19">
 <pre>rigeda's documentation, a page per subject.
 
 !! Using rigeda
@@ -3046,7 +3046,7 @@ Features of the plugins rigeda ships: simulation, waveforms, the AI connection. 
 
 * [[Tests and layout]]: The automatic tests, how to run and add them, how the packages are made, and where things are.
 
-The source is on [[GitHub|https://github.com/rigeda/rigeda]]; the design is in [[Plan.md|https://github.com/rigeda/rigeda/blob/master/doc/Plan.md]].
+The source is on [[GitHub|https://github.com/rigeda/rigeda]].
 </pre>
 </div>
 <div title="ExportTiddlers" modifier="Milind" created="201207271457" tags="MyCore">
@@ -4081,7 +4081,7 @@ GTKWave is a fully featured GTK+ based wave viewer for Unix, Win32, and Mac OSX 
 ! Introduction
 Gwave can read &quot;raw&quot; files from spice2G6, spice3F5 or ngspice, and a tabular ASCII format suitable for use with GnuCAP or homegrown tools. It can also read several binary and ascii files written by commercial spice-type simulators such as hspice, tspice, and nanosim.</pre>
 </div>
-<div title="How rigeda is built" creator="Milind" modifier="Milind" created="202612282239" modified="202612282329" tags="Published rigeda excludeWikiWords" changecount="7">
+<div title="How rigeda is built" creator="Milind" modifier="Milind" created="202612282239" modified="202612282335" tags="Published rigeda excludeWikiWords" changecount="8">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 The core and the plugins: what the core does, what it leaves to libraries and plugins, and how they meet.
@@ -4127,11 +4127,12 @@ rigeda ships these plugins and its configuration loads them, but the core needs 
 
 ''How the pieces meet:''
 
-* Plugins use only the core API, the same one the Lua terminal and the tests use, and hear about changes through events ({{{projectOpened}}}, {{{placed}}}, {{{simulationDone}}} ...).
-* A plugin can add functions to the core's classes; the next plugin uses them as if they were the core's.
+* Plugins use only the core API ([[Use the API|The Lua API]], and every function in the [[API reference|API reference]]), the same one the Lua terminal and the tests use.
+* They hear about changes through events ({{{projectOpened}}}, {{{placed}}}, {{{simulationDone}}} ...): the [[list of events|API events]]; [[Your first plugin|Your first plugin]] listens to one (step 4).
+* A plugin can add functions to the core's classes ({{{rigeda.Instance.hello = function(inst) ... end}}}, see [[Use the API|The Lua API]]); the next plugin uses them as if they were the core's.
 * What a component means stays in its library: a plugin finds out by asking the core ({{{comp:description()}}}, {{{inst:pins()}}}), and the core asks the library.
 
-The documentation follows that split. [[Run rigeda|Getting started]] to [[Keys and mouse|User guide]] are for using rigeda (where a step needs the project manager, it says so). This section, [[Libraries and components|Components and libraries]], the [[tutorials|Writing plugins]], [[Plugins|Writing plugins]] and [[Use the API|The Lua API]] are for building on it: how the core works, libraries, plugins and the API. [[Simulate|Simulation]] and [[Control rigeda from Claude Code|Connecting an AI]] are features of plugins. The design and its decisions are in [[doc/Plan.md|https://github.com/rigeda/rigeda/blob/master/doc/Plan.md]].
+The documentation follows that split. [[Run rigeda|Getting started]] to [[Keys and mouse|User guide]] are for using rigeda (where a step needs the project manager, it says so). This section, [[Libraries and components|Components and libraries]], the [[tutorials|Tutorials]], [[Plugins|Writing plugins]] and [[Use the API|The Lua API]] are for building on it: how the core works, libraries, plugins and the API. [[Simulate|Simulation]] and [[Control rigeda from Claude Code|Connecting an AI]] are features of plugins.
 
 ----
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].

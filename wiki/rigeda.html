@@ -6841,7 +6841,7 @@ onclick=&quot;
 	'$2'!='$'+'2'?'$2':tip;
 }}&gt;&gt;</pre>
 </div>
-<div title="Getting started" creator="Milind" modifier="Milind" created="202612172043" modified="202612282239" tags="Published rigeda excludeWikiWords" changecount="19">
+<div title="Getting started" creator="Milind" modifier="Milind" created="202612172043" modified="202612282248" tags="Published rigeda excludeWikiWords" changecount="20">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 Install rigeda, start it, and make your first project.
@@ -6913,17 +6913,14 @@ The application's libraries (basic and sheets, and the ones you add to them) are
 # With a project open, choose &quot;the application's libraries&quot;. (Without a project it goes there anyway.)
 # To take it out again: right click it &gt; Remove from the application's libraries. Its folder stays.
 
-! Tutorials
-The [[tutorials|Tutorials]] on the website write a plugin step by step, explain its code as they go, then show how to try it: [[Your first plugin|Your first plugin]] (a bill of materials) and [[Add a simulator|Add a simulator]] (Xyce). Their plugins are in {{{doc/tutorials/bom}}} and {{{doc/tutorials/xyce}}}, and the tests run them (with {{{XYCE=&lt;Xyce program&gt;}}} the real Xyce).
-
 ----
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="User guide" creator="Milind" modifier="Milind" created="202612172043" modified="202612192247" tags="Published rigeda excludeWikiWords" changecount="16">
+<div title="User guide" creator="Milind" modifier="Milind" created="202612172043" modified="202612282248" tags="Published rigeda excludeWikiWords" changecount="17">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
-Placing parts, wiring, net names, buses and arrays, properties, saving and printing, the log.
+Placing parts, wiring, net names, buses and arrays, properties, saving and printing; making parts and blocks, keeping files with them, editing a library; the log.
 
 ! Draw a schematic
 !! Place a part
@@ -6989,6 +6986,47 @@ A pin's wire gives every copy the same signal, or each copy its own signal when 
 
 Printing uses the Light colors (white paper). Set {{{print.colors = &quot;screen&quot;}}} in the configuration to print the screen's colors.
 
+! Make a part (a component with a symbol)
+# In the project manager, click ''New component'' (or right click a library &gt; New component).
+# Give it a name and a description. Its empty symbol opens in the main window.
+# Draw the symbol with the shapes of the left bar.
+# Put the pins: press P, type the first pin's name ({{{1}}}, or {{{A1}}}: a number at the end counts up), then click where each pin goes. Press R to turn the pin line before clicking; Edit &gt; Pin &gt; Change the graphic changes the pin's look. Esc ends.
+# To rename a pin later: select it, then Edit &gt; Pin &gt; Rename.
+# Put texts that show the reference and properties: press T and type {{{$(ref)}}} or {{{$(VALUE)}}}. Put annotation slots where annotators may show information (simulation results ...): Draw &gt; Annotation slot..., for the part or for a pin (two per pin).
+# Save (Ctrl+S).
+# In the project manager, right click the component &gt; ''Component settings...'':
+## Type its description and its reference prefix ({{{R}}} gives {{{R?}}}, then {{{R1}}} ...).
+## Add its properties: type a name ({{{VALUE}}}), a default value and a description, tick &quot;Shown on the schematic&quot; if it should show, then click ''Add''. Click a property to change it (then ''Update''), or Remove, Up, Down.
+## Pins: by default they are the symbol's pins, numbered in the order you put them. To give them other numbers or types, untick that box, click a pin, type its number and type, then ''Update pin''.
+## Click ''OK''. It is written to the component's {{{component.lua}}}.
+# Parts placed before take the changes with right click &gt; Update from library.
+
+For the netlist, add a {{{netlist.ngspice.lua}}} (see the netlister plugin).
+
+! Make a block (a component with a schematic and a symbol)
+# Click ''New schematic'' and draw the inside.
+# Put a port where each signal leaves the block: press P, type the port's name (it is the pin's name outside), then click on the wire's end.
+# Save.
+# In the project manager, right click the schematic &gt; ''Make a symbol for the schematic''. You get a box with a pin for each port. Change it as you like and save.
+# Place the block like any part. To go into it: select it and click the down arrow on the right bar (Alt+Down), or right click it &gt; Descend. The title shows where you are, as {{{inverter / schematic (in ringosc &gt; U3)}}}. The up arrow (Alt+Up) goes back to the schematic above, with the block selected. Both arrows are also on the project manager's bar and in Tools &gt; Project manager. If the schematic has unsaved changes, you are asked first: save them, drop them, or stay.
+# The project manager's Hierarchy tab shows the whole design: each schematic of the project with its parts, and a block's parts below it. The schematic open now is selected and bold there (ringosc &gt; U3). Double click a block to open its inside as that copy (back annotation shows that copy's values), or a part to open the schematic it is in with the part selected.
+
+A port {{{D[7:0]}}} is one pin on the symbol and the signals D7 ... D0 inside.
+
+! Keep files with a component
+# In the project manager, open the component in the tree: every file of its folder is listed, the placed one marked &quot;(placed)&quot;.
+# To add files (a datasheet, a model, a spreadsheet): right click the component &gt; ''Add a file...'' and choose them. They are copied into its folder.
+# Double click a drawing or schematic to open it in rigeda; double click any other file to open it in the system's program. Right click a file &gt; ''Open in the system's program'' works for every file.
+# To place a file other than the default (a second symbol, or the schematic itself): right click it &gt; ''Place this one''.
+# Right click the component &gt; ''Open the component's folder'' shows it in the system's file manager.
+
+! Edit a library
+# In the project manager, right click the library &gt; ''Edit the library as a project''.
+# Its components open as the project's: open a symbol, change it, save.
+# Open your project again when done.
+
+The basic and sheets libraries are made by {{{tools/makebasic.lua}}} and {{{tools/makesheets.lua}}}: running those again overwrites your changes.
+
 ! The log
 The log panel under the drawing shows what rigeda reports, what is printed ({{{print}}} in plugins and the Lua terminal) and the simulators' output as they run (ngspice's lines, switchcap's start and end), each line with its time, level and source. Errors are red, warnings orange, debug lines grey.
 
@@ -7040,10 +7078,10 @@ Edit &gt; Preferences:
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="Components and libraries" creator="Milind" modifier="Milind" created="202612172043" modified="202612282240" tags="Published rigeda excludeWikiWords" changecount="18">
+<div title="Components and libraries" creator="Milind" modifier="Milind" created="202612172043" modified="202612282248" tags="Published rigeda excludeWikiWords" changecount="19">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
-What a library is and how the core uses it, then projects, components and the parts placed from them; making parts and blocks with the project manager.
+What a library is and how the core uses it (the questions it asks a library's code, rigeda.libkit), then projects, components and the parts placed from them.
 
 ! Libraries and components
 The core works with five things, each inside the one before: ''libraries'', ''projects'' (a project is a library), ''components'' (folders in a library), their ''representations'' (the drawings and schematics in a component's folder), and the ''parts'' placed from them. This section goes through them in that order.
@@ -7148,48 +7186,7 @@ Placing a representation makes a ''part'' (an instance): its reference, its prop
 
 Every part has a blocking rectangle over its body (View &gt; Show &gt; Blocking rectangles): the guided and auto routers keep wires off it.
 
-The next sections make parts and blocks and edit libraries with the project manager's window (the projectmanager plugin). Everything they do is also in the API: the {{{Project}}}, {{{Library}}} and {{{Component}}} classes.
-
-! Make a part (a component with a symbol)
-# In the project manager, click ''New component'' (or right click a library &gt; New component).
-# Give it a name and a description. Its empty symbol opens in the main window.
-# Draw the symbol with the shapes of the left bar.
-# Put the pins: press P, type the first pin's name ({{{1}}}, or {{{A1}}}: a number at the end counts up), then click where each pin goes. Press R to turn the pin line before clicking; Edit &gt; Pin &gt; Change the graphic changes the pin's look. Esc ends.
-# To rename a pin later: select it, then Edit &gt; Pin &gt; Rename.
-# Put texts that show the reference and properties: press T and type {{{$(ref)}}} or {{{$(VALUE)}}}. Put annotation slots where annotators may show information (simulation results ...): Draw &gt; Annotation slot..., for the part or for a pin (two per pin).
-# Save (Ctrl+S).
-# In the project manager, right click the component &gt; ''Component settings...'':
-## Type its description and its reference prefix ({{{R}}} gives {{{R?}}}, then {{{R1}}} ...).
-## Add its properties: type a name ({{{VALUE}}}), a default value and a description, tick &quot;Shown on the schematic&quot; if it should show, then click ''Add''. Click a property to change it (then ''Update''), or Remove, Up, Down.
-## Pins: by default they are the symbol's pins, numbered in the order you put them. To give them other numbers or types, untick that box, click a pin, type its number and type, then ''Update pin''.
-## Click ''OK''. It is written to the component's {{{component.lua}}}.
-# Parts placed before take the changes with right click &gt; Update from library.
-
-For the netlist, add a {{{netlist.ngspice.lua}}} (see the netlister plugin).
-
-! Make a block (a component with a schematic and a symbol)
-# Click ''New schematic'' and draw the inside.
-# Put a port where each signal leaves the block: press P, type the port's name (it is the pin's name outside), then click on the wire's end.
-# Save.
-# In the project manager, right click the schematic &gt; ''Make a symbol for the schematic''. You get a box with a pin for each port. Change it as you like and save.
-# Place the block like any part. To go into it: select it and click the down arrow on the right bar (Alt+Down), or right click it &gt; Descend. The title shows where you are, as {{{inverter / schematic (in ringosc &gt; U3)}}}. The up arrow (Alt+Up) goes back to the schematic above, with the block selected. Both arrows are also on the project manager's bar and in Tools &gt; Project manager. If the schematic has unsaved changes, you are asked first: save them, drop them, or stay.
-# The project manager's Hierarchy tab shows the whole design: each schematic of the project with its parts, and a block's parts below it. The schematic open now is selected and bold there (ringosc &gt; U3). Double click a block to open its inside as that copy (back annotation shows that copy's values), or a part to open the schematic it is in with the part selected.
-
-A port {{{D[7:0]}}} is one pin on the symbol and the signals D7 ... D0 inside.
-
-! Keep files with a component
-# In the project manager, open the component in the tree: every file of its folder is listed, the placed one marked &quot;(placed)&quot;.
-# To add files (a datasheet, a model, a spreadsheet): right click the component &gt; ''Add a file...'' and choose them. They are copied into its folder.
-# Double click a drawing or schematic to open it in rigeda; double click any other file to open it in the system's program. Right click a file &gt; ''Open in the system's program'' works for every file.
-# To place a file other than the default (a second symbol, or the schematic itself): right click it &gt; ''Place this one''.
-# Right click the component &gt; ''Open the component's folder'' shows it in the system's file manager.
-
-! Edit a library
-# In the project manager, right click the library &gt; ''Edit the library as a project''.
-# Its components open as the project's: open a symbol, change it, save.
-# Open your project again when done.
-
-The basic and sheets libraries are made by {{{tools/makebasic.lua}}} and {{{tools/makesheets.lua}}}: running those again overwrites your changes.
+Making parts and blocks and editing a library with the project manager's window is in [[Make a part|User guide]], [[Make a block|User guide]], [[Keep files with a component|User guide]] and [[Edit a library|User guide]]. Everything they do is also in the API: the {{{Project}}}, {{{Library}}} and {{{Component}}} classes.
 
 ----
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
@@ -7273,13 +7270,16 @@ The switchcap plugin and library ([[rigeda/switchcap|https://github.com/rigeda/s
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="Writing plugins" creator="Milind" modifier="Milind" created="202612172043" modified="202612192247" tags="Published rigeda excludeWikiWords" changecount="16">
+<div title="Writing plugins" creator="Milind" modifier="Milind" created="202612172043" modified="202612282248" tags="Published rigeda excludeWikiWords" changecount="17">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
-The plugin manager, the plugins rigeda ships, and long work in the background.
+The plugin manager, the plugins rigeda ships, their menus, and long work in the background.
+
+! Tutorials
+The [[tutorials|Tutorials]] on the website write a plugin step by step, explain its code as they go, then show how to try it: [[Your first plugin|Your first plugin]] (a bill of materials) and [[Add a simulator|Add a simulator]] (Xyce). Their plugins are in {{{doc/tutorials/bom}}} and {{{doc/tutorials/xyce}}}, and the tests run them (with {{{XYCE=&lt;Xyce program&gt;}}} the real Xyce).
 
 ! Plugins
-To write one, start with the [[tutorials|Getting started]].
+To write one, start with the [[tutorials|Writing plugins]].
 
 !! Add, change or reload a plugin
 
@@ -7521,18 +7521,22 @@ MIT (see {{{LICENSE}}}). lua-gl, which rigeda is built on, is MIT too.
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="Documentation" creator="Milind" modifier="Milind" created="202612172043" modified="202612282239" tags="Published rigeda excludeWikiWords" changecount="17">
+<div title="Documentation" creator="Milind" modifier="Milind" created="202612172043" modified="202612282248" tags="Published rigeda excludeWikiWords" changecount="18">
 <pre>rigeda's documentation, a page per subject.
 
-!! The core
-What rigeda itself does: the editor, libraries and components, plugins and the API (see [[How rigeda is built]]).
+!! Using rigeda
+Install it, draw schematics, make parts and blocks.
 
 * [[Getting started]]: Install rigeda, start it, and make your first project.
-* [[Tutorials]]: write a plugin step by step, with its code explained, and try it.
+* [[User guide]]: Placing parts, wiring, net names, buses and arrays, properties, saving and printing; making parts and blocks, keeping files with them, editing a library; the log.
+
+!! Building on rigeda
+How the core works, libraries and components, writing plugins, the API (start with [[How rigeda is built]]).
+
 * [[How rigeda is built]]: The core and the plugins: what the core does, what it leaves to libraries and plugins, and how they meet.
-* [[User guide]]: Placing parts, wiring, net names, buses and arrays, properties, saving and printing, the log.
-* [[Components and libraries]]: What a library is and how the core uses it, then projects, components and the parts placed from them; making parts and blocks with the project manager.
-* [[Writing plugins]]: The plugin manager, the plugins rigeda ships, and long work in the background.
+* [[Components and libraries]]: What a library is and how the core uses it (the questions it asks a library's code, rigeda.libkit), then projects, components and the parts placed from them.
+* [[Tutorials]]: write a plugin step by step, with its code explained, and try it.
+* [[Writing plugins]]: The plugin manager, the plugins rigeda ships, their menus, and long work in the background.
 * [[The Lua API]]: Projects, schematics, instances and nets, from plugins or the Lua terminal.
 * [[API reference]]: every function, class and event, from the source (help() in the Lua terminal shows the same).
 
@@ -10587,7 +10591,7 @@ The list is [[plugins/catalog.lua|https://github.com/rigeda/webforRigeda/blob/ma
 Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="How rigeda is built" creator="Milind" modifier="Milind" created="202612282239" modified="202612282240" tags="Published rigeda excludeWikiWords" changecount="2">
+<div title="How rigeda is built" creator="Milind" modifier="Milind" created="202612282239" modified="202612282248" tags="Published rigeda excludeWikiWords" changecount="3">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 The core and the plugins: what the core does, what it leaves to libraries and plugins, and how they meet.
@@ -10637,7 +10641,7 @@ rigeda ships these plugins and its configuration loads them, but the core needs 
 * A plugin can add functions to the core's classes; the next plugin uses them as if they were the core's.
 * What a component means stays in its library: a plugin finds out by asking the core ({{{comp:description()}}}, {{{inst:pins()}}}), and the core asks the library.
 
-The sections from [[Run rigeda|Getting started]] to [[Use the API|The Lua API]] and [[Plugins|Writing plugins]] are about the core; where a step needs the project manager, it says so. [[Simulate|Simulation]] and [[Control rigeda from Claude Code|Connecting an AI]] are about plugins. The design and its decisions are in [[doc/Plan.md|https://github.com/rigeda/rigeda/blob/master/doc/Plan.md]].
+The documentation follows that split. [[Run rigeda|Getting started]] to [[Keys and mouse|User guide]] are for using rigeda (where a step needs the project manager, it says so). This section, [[Libraries and components|Components and libraries]], the [[tutorials|Writing plugins]], [[Plugins|Writing plugins]] and [[Use the API|The Lua API]] are for building on it: how the core works, libraries, plugins and the API. [[Simulate|Simulation]] and [[Control rigeda from Claude Code|Connecting an AI]] are features of plugins. The design and its decisions are in [[doc/Plan.md|https://github.com/rigeda/rigeda/blob/master/doc/Plan.md]].
 
 ----
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].

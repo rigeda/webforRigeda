@@ -1,6 +1,5 @@
--- plugins2tw.lua: makes the wiki's All plugins page (not "Plugins": the wiki's own plugins are tagged so) and a
--- page per plugin ("<name> plugin") from plugins/catalog.lua and
--- each plugin's README.
+-- plugins2tw.lua: makes a page per plugin ("<name> plugin") from plugins/catalog.lua and each plugin's README. The
+-- pages of the catalog's groups (Editor plugins, Simulation ...), which list the plugins, are made by readme2tw.lua.
 -- > lua tools/plugins2tw.lua <output folder> [<repository>=<its folder> ...]
 -- Each plugin's repository is read from a checkout: by default the folder of the repository's name beside this
 -- site's folder (../rigeda, ../switchcap); <repository>=<folder> gives another (switchcap=D:/src/switchcap).
@@ -31,11 +30,14 @@ local function exists(path)
 	return f ~= nil
 end
 local function pageOf(p) return p.name .. " plugin" end
+-- The page a plugin's page goes back to: its group's (the documentation's Bundled plugins)
+local GROUPPAGE = {project = "Documentation", editor = "Editor plugins", simulation = "Simulation", mcp = "MCP server"}
 local byName = {}
 for _, p in ipairs(catalog) do
 	assert(p.name and p.kind and p.repo and p.folder and p.readme and p.summary, "an entry lacks a field: "
 		.. tostring(p.name))
 	assert(p.kind == "bundled" or p.kind == "recommended", p.name .. ": kind is bundled or recommended")
+	assert(GROUPPAGE[p.group], p.name .. ": group is project, editor, simulation or mcp")
 	assert(not byName[p.name], p.name .. ": in the catalog twice")
 	byName[p.name] = p
 end
@@ -96,8 +98,10 @@ for _, p in ipairs(catalog) do
 	end
 	local info = about(p)
 	local facts = {}
-	facts[#facts + 1] = "|''Comes with''|" .. (p.kind == "bundled" and "rigeda (loaded by default)"
-		or "its own repository (recommended)") .. "|"
+	local comes = p.kind ~= "bundled" and "its own repository (recommended)"
+		or repoName(p.repo) == "rigeda" and "rigeda (loaded by default)"
+		or "rigeda's Windows and Linux packages (loaded by default); with rigeda from its source, get its repository"
+	facts[#facts + 1] = "|''Comes with''|" .. comes .. "|"
 	facts[#facts + 1] = "|''Repository''|[[" .. p.repo:gsub("^https://", "") .. "|" .. p.repo .. "]]|"
 	facts[#facts + 1] = "|''Plugin folder''|[[" .. p.folder .. "|" .. tree(p, p.folder) .. "]]|"
 	if p.library then
@@ -117,50 +121,10 @@ for _, p in ipairs(catalog) do
 	parts[#parts + 1] = conv.convert(lines)
 	parts[#parts + 1] = ""
 	parts[#parts + 1] = "----"
-	parts[#parts + 1] = "Made from the plugin's [[README|" .. blob(p, p.readme) .. "]]. Back to [[All plugins]]."
+	parts[#parts + 1] = "Made from the plugin's [[README|" .. blob(p, p.readme) .. "]]. Back to [["
+		.. GROUPPAGE[p.group] .. "]]."
 	page(pageOf(p), table.concat(parts, "\n"))
 end
-
--- The Plugins page
-local idx = {
-	"rigeda is a small core and plugins: the plugins give the windows, the netlists, the simulators and the "
-		.. "rest. Here are the ones rigeda ships and the ones we recommend, each with its page: what it does, its "
-		.. "menus, its settings and its functions.",
-	"",
-	"! Add or manage a plugin",
-	"Tools > Plugin manager: add a plugin's folder, turn plugins on or off, change their order and settings, reload "
-		.. "one after changing it. A plugin's menus are in Tools > <its name>. More: [[Writing plugins]] and the "
-		.. "[[Tutorials]].",
-	"",
-	"! The plugins rigeda ships",
-	"They come with rigeda and are loaded by default (the configuration's {{{plugins}}} list).",
-	"",
-	"|!Plugin|!What it does|",
-}
-local function rows(kind)
-	for _, p in ipairs(catalog) do
-		if p.kind == kind then
-			idx[#idx + 1] = "|[[" .. p.name .. "|" .. pageOf(p) .. "]]|" .. p.summary .. "|"
-		end
-	end
-end
-rows("bundled")
-idx[#idx + 1] = ""
-idx[#idx + 1] = "! Recommended plugins"
-idx[#idx + 1] = "Each is in its own repository, with its tests and license. Get it, then add its folder in the Plugin "
-	.. "manager (its page says which)."
-idx[#idx + 1] = ""
-idx[#idx + 1] = "|!Plugin|!What it does|"
-rows("recommended")
-idx[#idx + 1] = ""
-idx[#idx + 1] = "! Suggest a plugin"
-idx[#idx + 1] = "The list is [[plugins/catalog.lua|https://github.com/rigeda/webforRigeda/blob/master/plugins/"
-	.. "catalog.lua]] in the website's repository: a pull request adding an entry suggests a plugin. It should "
-	.. "have a README (what it does, how to use it, its settings and functions), a license and tests."
-idx[#idx + 1] = ""
-idx[#idx + 1] = "----"
-idx[#idx + 1] = "Back to [[the documentation|Documentation]]."
-page("All plugins", table.concat(idx, "\n"))
 
 md2tw.writeFile(outDir .. "/pages.txt", table.concat(list, "\n") .. "\n")
 print(#list .. " pages written to " .. outDir)

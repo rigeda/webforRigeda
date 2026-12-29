@@ -2287,38 +2287,6 @@ return P
 Back to [[the tutorials|Tutorials]] or [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="All plugins" creator="Milind" modifier="Milind" created="202612192209" modified="202612192247" tags="Published rigeda excludeWikiWords" changecount="2">
-<pre>rigeda is a small core and plugins: the plugins give the windows, the netlists, the simulators and the rest. Here are the ones rigeda ships and the ones we recommend, each with its page: what it does, its menus, its settings and its functions.
-
-! Add or manage a plugin
-Tools &gt; Plugin manager: add a plugin's folder, turn plugins on or off, change their order and settings, reload one after changing it. A plugin's menus are in Tools &gt; &lt;its name&gt;. More: [[Writing plugins]] and the [[Tutorials]].
-
-! The plugins rigeda ships
-They come with rigeda and are loaded by default (the configuration's {{{plugins}}} list).
-
-|!Plugin|!What it does|
-|[[projectmanager|projectmanager plugin]]|The Project manager window: projects, libraries, components, preview and placing; the hierarchy and going up and down it; numbering the references.|
-|[[properties|properties plugin]]|The Properties page: the properties of whatever is selected, editable.|
-|[[netlister|netlister plugin]]|Netlists from the libraries' netlist guidance (ngspice), hierarchical, with checks.|
-|[[ngspice|ngspice plugin]]|Simulate with ngspice in the background and read the results.|
-|[[waves|waves plugin]]|The waveform viewer, plots and probes on the schematic, and back annotation of results.|
-|[[mcpserver|mcpserver plugin]]|An MCP server: AI clients such as Claude Code control rigeda.|
-|[[connections|connections plugin]]|An annotator: each pin shows how many pins of other parts its net reaches.|
-|[[instances|instances plugin]]|The Instances page, and a small example of a plugin.|
-
-! Recommended plugins
-Each is in its own repository, with its tests and license. Get it, then add its folder in the Plugin manager (its page says which).
-
-|!Plugin|!What it does|
-|[[switchcap|switchcap plugin]]|Switched capacitor circuits: AC response and transient from the charges, phase by phase, without a SPICE run. With its own library.|
-
-! Suggest a plugin
-The list is [[plugins/catalog.lua|https://github.com/rigeda/webforRigeda/blob/master/plugins/catalog.lua]] in the website's repository: a pull request adding an entry suggests a plugin. It should have a README (what it does, how to use it, its settings and functions), a license and tests.
-
-----
-Back to [[the documentation|Documentation]].
-</pre>
-</div>
 <div title="Components and libraries" creator="Milind" modifier="Milind" created="202612172043" modified="202612290350" tags="Published rigeda excludeWikiWords" changecount="24">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
@@ -2494,25 +2462,6 @@ So everything the core and the plugins learn about R comes from the files of {{{
 Every part has a blocking rectangle over its body (View &gt; Show &gt; Blocking rectangles): the guided and auto routers keep wires off it.
 
 Making parts and blocks and editing a library with the project manager's window is in [[Make a part|User guide##Make a part (a component with a symbol)]], [[Make a block|User guide##Make a block (a component with a schematic and a symbol)]], [[Keep files with a component|User guide##Keep files with a component]] and [[Edit a library|User guide##Edit a library]]. Everything they do is also in the API: the {{{Library}}} and {{{Component}}} classes.
-
-----
-Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
-</pre>
-</div>
-<div title="Connecting an AI" creator="Milind" modifier="Milind" created="202612172043" modified="202612282239" tags="Published rigeda excludeWikiWords" changecount="17">
-<pre>&lt;&lt;showtoc&gt;&gt;
-
-A plugin, not the core: the mcpserver plugin. Connect Claude Code, the tools and the admin token.
-
-! Control rigeda from Claude Code (MCP)
-This is the mcpserver plugin (rigeda ships it and its configuration loads it). It gives an AI client the core API through MCP tools, and the other plugins' work (simulation, waveforms) through theirs.
-
-# The mcpserver plugin starts a server on {{{http://127.0.0.1:8765/mcp}}} (this computer only) when rigeda starts.
-# Open Tools &gt; MCP server &gt; Start, stop, connect and copy the {{{claude mcp add ...}}} command.
-# Run the command in a terminal. Claude Code can now open schematics, place parts, wire, label, simulate (ngspice, or switchcap for switched capacitor circuits), read waveforms and take screenshots. Each change is one undo step.
-# The second command (the admin token) also gives {{{run_lua}}}: Lua with the whole API, files included. Use it only when you want that.
-
-That window also has a Start/Stop button and the list of calls. A simulation asked over MCP runs in the background; the call is answered when it ends.
 
 ----
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
@@ -3073,7 +3022,7 @@ Tiddler.prototype.changed = function()
 };
 //}}}</pre>
 </div>
-<div title="Documentation" creator="Milind" modifier="Milind" created="202612172043" modified="202612290204" tags="Published rigeda excludeWikiWords" changecount="20">
+<div title="Documentation" creator="Milind" modifier="Milind" created="202612172043" modified="202612291814" tags="Published rigeda excludeWikiWords" changecount="21">
 <pre>rigeda's documentation, a page per subject.
 
 !! Using rigeda
@@ -3092,12 +3041,13 @@ How the core works, libraries and components, writing plugins, the API (start wi
 * [[The Lua API]]: Projects, schematics, instances and nets, from plugins or the Lua terminal.
 * [[API reference]]: every function, class and event, from the source (help() in the Lua terminal shows the same).
 
-!! The plugins
-Features of the plugins rigeda ships: simulation, waveforms, the AI connection. Not part of the core: each one can be left out or replaced.
+!! Bundled plugins
+The plugins rigeda ships, by what they are for. Not part of the core: each one can be left out or replaced (Tools &gt; Plugin manager, see [[Writing plugins]]).
 
-* [[All plugins]]: what each plugin does, its menus, settings and functions: the ones rigeda ships and the ones we recommend.
+* [[Project manager|projectmanager plugin]]: The projectmanager plugin: the Project manager window, with projects, libraries, components and placing; the hierarchy, and numbering the references.
+* [[Editor plugins]]: Plugins that add to the editor: the Properties page, the Instances page, and an annotator that shows on each pin how many pins of other parts its net reaches.
 * [[Simulation]]: Plugins, not the core: the netlister, ngspice and waves plugins (and switchcap for switched capacitor circuits). Netlists, ngspice in the background, the waveform viewer and back annotation.
-* [[Connecting an AI]]: A plugin, not the core: the mcpserver plugin. Connect Claude Code, the tools and the admin token.
+* [[MCP server]]: The mcpserver plugin: AI clients such as Claude Code control rigeda. Connect Claude Code, the tools and the admin token.
 
 !! The project
 
@@ -4050,15 +4000,15 @@ in saveChanges 'hijack', create panel as needed.  Note: if window.event is not a
 2005.10.09 0.0.0 development started
 &lt;&lt;&lt;</pre>
 </div>
-<div title="Getting started" creator="Milind" modifier="Milind" created="202612172043" modified="202612290328" tags="Published rigeda excludeWikiWords" changecount="23">
+<div title="Getting started" creator="Milind" modifier="Milind" created="202612172043" modified="202612291814" tags="Published rigeda excludeWikiWords" changecount="24">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 Install rigeda, start it, and make your first project.
 
 ! Run rigeda
-''On Windows'', install it: run {{{rigeda-&lt;version&gt;-setup.exe}}} and choose to install it for all users (Program Files, needs admin rights) or only for you. Start it from the Start menu. Or unzip {{{rigeda-&lt;version&gt;-win32.zip}}} anywhere and run {{{rigeda.exe}}} in it. Both come with ngspice. (How they are made: [[Windows package|Tests and layout##Windows package]].)
+''On Windows'', install it: run {{{rigeda-&lt;version&gt;-setup.exe}}} and choose to install it for all users (Program Files, needs admin rights) or only for you. Start it from the Start menu. Or unzip {{{rigeda-&lt;version&gt;-win32.zip}}} anywhere and run {{{rigeda.exe}}} in it. Both come with ngspice and the switchcap plugin. (How they are made: [[Windows package|Tests and layout##Windows package]].)
 
-''On Linux'' (x86_64 or aarch64), download {{{rigeda-&lt;version&gt;-&lt;arch&gt;.AppImage}}}, make it executable ({{{chmod +x rigeda-*.AppImage}}}) and run it. Or unpack {{{rigeda-&lt;version&gt;-linux-&lt;arch&gt;.tar.gz}}} anywhere and run {{{rigeda}}} in its folder. They need GTK 3 (any desktop has it). For simulation install ngspice ({{{sudo apt install ngspice}}}, {{{sudo dnf install ngspice}}} ...). Without FUSE (some containers and WSL), run the AppImage with {{{--appimage-extract-and-run}}}. (How they are made: [[Linux package|Tests and layout##Linux package]].)
+''On Linux'' (x86_64 or aarch64), download {{{rigeda-&lt;version&gt;-&lt;arch&gt;.AppImage}}}, make it executable ({{{chmod +x rigeda-*.AppImage}}}) and run it. Or unpack {{{rigeda-&lt;version&gt;-linux-&lt;arch&gt;.tar.gz}}} anywhere and run {{{rigeda}}} in its folder. They come with the switchcap plugin, and need GTK 3 (any desktop has it). For simulation install ngspice ({{{sudo apt install ngspice}}}, {{{sudo dnf install ngspice}}} ...). Without FUSE (some containers and WSL), run the AppImage with {{{--appimage-extract-and-run}}}. (How they are made: [[Linux package|Tests and layout##Linux package]].)
 
 ''From the source:''
 
@@ -4138,7 +4088,7 @@ GTKWave is a fully featured GTK+ based wave viewer for Unix, Win32, and Mac OSX 
 ! Introduction
 Gwave can read &quot;raw&quot; files from spice2G6, spice3F5 or ngspice, and a tabular ASCII format suitable for use with GnuCAP or homegrown tools. It can also read several binary and ascii files written by commercial spice-type simulators such as hspice, tspice, and nanosim.</pre>
 </div>
-<div title="How rigeda is built" creator="Milind" modifier="Milind" created="202612282239" modified="202612290328" tags="Published rigeda excludeWikiWords" changecount="11">
+<div title="How rigeda is built" creator="Milind" modifier="Milind" created="202612282239" modified="202612291814" tags="Published rigeda excludeWikiWords" changecount="12">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 The core and the plugins: what the core does, what it leaves to libraries and plugins, and how they meet.
@@ -4189,7 +4139,7 @@ rigeda ships these plugins and its configuration loads them, but the core needs 
 * A plugin can add functions to the core's classes ({{{rigeda.Instance.value = function(inst) ... end}}}); the next plugin uses them as if they were the core's. How, in [[Your first plugin|Your first plugin##8-add-a-function-to-rigedas-classes]].
 * A component describes itself: a plugin asks the core ({{{comp:description()}}}, {{{inst:pins()}}}), which answers from the component's {{{component.lua}}}.
 
-The documentation follows that split. [[Run rigeda|Getting started##Run rigeda]] to [[Keys and mouse|User guide##Keys and mouse]] are for using rigeda (where a step needs the project manager, it says so). This section, [[Libraries and components|Components and libraries##Libraries and components]], the [[tutorials|Tutorials]], [[Plugins|Writing plugins##Plugins]] and [[Use the API|The Lua API##Use the API (Lua terminal or plugins)]] are for building on it: how the core works, libraries, plugins and the API. [[Simulate|Simulation##Simulate]] and [[Control rigeda from Claude Code|Connecting an AI##Control rigeda from Claude Code (MCP)]] are features of plugins.
+The documentation follows that split. [[Run rigeda|Getting started##Run rigeda]] to [[Keys and mouse|User guide##Keys and mouse]] are for using rigeda (where a step needs the project manager, it says so). This section, [[Libraries and components|Components and libraries##Libraries and components]], the [[tutorials|Tutorials]], [[Plugins|Writing plugins##Plugins]] and [[Use the API|The Lua API##Use the API (Lua terminal or plugins)]] are for building on it: how the core works, libraries, plugins and the API. [[Simulate|Simulation##Simulate]] and [[Control rigeda from Claude Code|MCP server##Control rigeda from Claude Code (MCP)]] are features of plugins.
 
 ----
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
@@ -8091,10 +8041,19 @@ numbered items: {{{&lt;&lt;showReferences &quot;# [[%0]]\n&quot; [[GettingStarte
 2006.09.04 1.0.0 original release (transclusion)
 &lt;&lt;&lt;</pre>
 </div>
-<div title="Simulation" creator="Milind" modifier="Milind" created="202612172043" modified="202612282239" tags="Published rigeda excludeWikiWords" changecount="18">
+<div title="Simulation" creator="Milind" modifier="Milind" created="202612172043" modified="202612291814" tags="Published rigeda excludeWikiWords" changecount="19">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 Plugins, not the core: the netlister, ngspice and waves plugins (and switchcap for switched capacitor circuits). Netlists, ngspice in the background, the waveform viewer and back annotation.
+
+! The plugins
+Each one's page has what it does, its menus, its settings and its functions.
+
+|!Plugin|!What it does|
+|[[netlister|netlister plugin]]|Netlists from the libraries' netlist guidance (ngspice), hierarchical, with checks.|
+|[[ngspice|ngspice plugin]]|Simulate with ngspice in the background and read the results.|
+|[[waves|waves plugin]]|The waveform viewer, plots and probes on the schematic, and back annotation of results.|
+|[[switchcap|switchcap plugin]]|Switched capacitor circuits: AC response and transient from the charges, phase by phase, without a SPICE run. With its own library.|
 
 ! Simulate
 Simulation is not part of the core: plugins do it. rigeda ships them and its configuration loads them:
@@ -8103,7 +8062,7 @@ Simulation is not part of the core: plugins do it. rigeda ships them and its con
 * ''ngspice'': runs ngspice in the background (F9);
 * ''waves'': the waveform viewer, plots on the schematic and back annotation (results shown on the parts).
 
-Switched capacitor circuits have their own plugin and library, switchcap. Each plugin's page has its menus, settings and functions ([[All plugins|All plugins]]).
+Switched capacitor circuits have their own plugin and library, switchcap. Each plugin's README has its menus, settings and functions: [[netlister|netlister plugin]], [[ngspice|ngspice plugin]], [[waves|waves plugin]], [[switchcap|https://github.com/rigeda/switchcap/blob/master/rigeda/README.md]].
 
 ''How the netlister finds a part's netlist'' (its setting {{{traversal}}}, per netlist mode, default {{{(placed)}}}, {{{schematic.sch}}}, {{{*.sch}}}): it goes through those files of the component's folder in order. The first one the component's netlist guidance covers gives the part's line; else the first schematic makes it a block. If nothing resolves, it reports it.
 
@@ -8163,7 +8122,7 @@ From Lua: {{{waves.annotate(true)}}}, &lt;html&gt;&lt;code&gt;waves.annotateAt{k
 
 !! Switched capacitor circuits
 
-The switchcap plugin and library ([[rigeda/switchcap|https://github.com/rigeda/switchcap]]) analyse switched capacitor circuits from their charges, AC and transient. See its {{{rigeda/README.md}}}.
+The switchcap plugin and library ([[rigeda/switchcap|https://github.com/rigeda/switchcap]]) analyse switched capacitor circuits from their charges, AC and transient. See its {{{rigeda/README.md}}}. The packages come with it: the plugin is loaded and the project manager offers its library.
 
 ----
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
@@ -8683,7 +8642,7 @@ Story.prototype.chooseTemplateForTiddler = function(title,template)
 }
 //}}}</pre>
 </div>
-<div title="Tests and layout" creator="Milind" modifier="Milind" created="202612172043" modified="202612290203" tags="Published rigeda excludeWikiWords" changecount="17">
+<div title="Tests and layout" creator="Milind" modifier="Milind" created="202612172043" modified="202612291814" tags="Published rigeda excludeWikiWords" changecount="18">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 The automatic tests, how to run and add them, how the packages are made, and where things are.
@@ -8733,7 +8692,7 @@ What they need:
 {{{
 lua tools/windows/package.lua
 }}}
-It writes to {{{build/windows/}}} (git ignores it): the folder {{{rigeda/}}} (the package as it is installed), {{{rigeda-&lt;version&gt;-win32.zip}}} and {{{rigeda-&lt;version&gt;-setup.exe}}}. It checks that every module rigeda needs loads from the package alone (a Lua run with only the package's DLLs). The version is rigeda's {{{_VERSION}}}.
+It writes to {{{build/windows/}}} (git ignores it): the folder {{{rigeda/}}} (the package as it is installed), {{{rigeda-&lt;version&gt;-win32.zip}}} and {{{rigeda-&lt;version&gt;-setup.exe}}}. It checks that every module rigeda needs loads from the package alone (a Lua run with only the package's DLLs), and that every plugin and library the shipped {{{config.lua}}} names is in it. The version is rigeda's {{{_VERSION}}}.
 
 ''What it needs.'' Where each is (the defaults are this computer's) can be set with the environment variable named.
 
@@ -8744,13 +8703,14 @@ It writes to {{{build/windows/}}} (git ignores it): the folder {{{rigeda/}}} (th
 |7-Zip ({{{7z.exe}}})|the zip|{{{RIGEDA_7ZIP}}}|
 |ngspice for Windows ({{{bin/ngspice_con.exe}}})|goes in the package ({{{ngspice/}}})|{{{RIGEDA_NGSPICE}}}|
 |The module repositories beside rigeda: lua-gl, LuaTerminal, logging (LuaLogging), tableUtils, subModSearcher, bit, dkjson|their {{{src}}} folders go in the package|{{{RIGEDA_REPOS}}} (default {{{..}}})|
+|The switchcap repository beside rigeda|its {{{src}}}, {{{rigeda/plugin}}}, {{{rigeda/library}}}, READMEs and LICENSE go in {{{switchcap/}}}|{{{RIGEDA_REPOS}}}|
 
 From the Lua folder it takes (the lists are at the top of {{{package.lua}}}):
 
 * C modules: {{{wx.dll}}} (wxLua, the GUI), {{{lfs.dll}}} (LuaFileSystem), {{{lanes_core.dll}}} and {{{lanes.lua}}} (Lanes, background Lua jobs), {{{gnuplot.dll}}} and {{{libgnuplot.dll}}} (luagnuplot: the waveform plots), {{{socket/core.dll}}}, {{{mime/core.dll}}} and {{{socket.lua}}}, {{{socket/*.lua}}}, {{{mime.lua}}}, {{{ltn12.lua}}} (LuaSocket: the MCP server);
 * the DLLs those load (found with {{{objdump -p}}}, recursively): the MinGW runtime ({{{libgcc_s_dw2-1}}}, {{{libstdc++-6}}}, {{{libwinpthread-1}}}) and gnuplot's: libgd, fontconfig, freetype, harfbuzz, graphite2, glib, libintl, libiconv, pcre2, expat, brotli, bzip2, zlib, libpng, libjpeg, libtiff, libwebp, sharpyuv, Lerc, libdeflate, jbig, liblzma, zstd, readline, termcap. A new DLL in a module means a new line in {{{DLLS}}}; the check finds a missing one.
 
-''The package'' ({{{build/windows/rigeda}}}): {{{rigeda.exe}}}, the DLLs, {{{lua/}}} (the modules: a repository's {{{src}}} as {{{lua/&lt;repository&gt;/src}}}, the layout subModSearcher expects), {{{src/}}}, {{{plugins/}}}, {{{libs/}}}, {{{doc/tutorials/}}}, {{{config.lua}}} (the shipped one, with {{{ngspice = &quot;ngspice&quot;}}}), {{{ngspice/}}}, {{{LICENSE}}}, {{{README.md}}} and {{{THIRD-PARTY.txt}}} (the licenses of what comes with it).
+''The package'' ({{{build/windows/rigeda}}}): {{{rigeda.exe}}}, the DLLs, {{{lua/}}} (the modules: a repository's {{{src}}} as {{{lua/&lt;repository&gt;/src}}}, the layout subModSearcher expects), {{{src/}}}, {{{plugins/}}}, {{{libs/}}}, {{{doc/tutorials/}}}, {{{config.lua}}} (the shipped one, made by {{{tools/shipconfig.lua}}}: with the switchcap plugin and its library, and {{{ngspice = &quot;ngspice&quot;}}}), {{{switchcap/}}} (its plugin finds switchcap at {{{../../src}}}), {{{ngspice/}}}, {{{LICENSE}}}, {{{README.md}}} and {{{THIRD-PARTY.txt}}} (the licenses of what comes with it).
 
 ''rigeda.exe'' ({{{tools/rigeda.c}}}, its icon and version in {{{rigeda.rc}}}) runs {{{src/main.lua}}} with Lua and the modules of its own folder only: it sets {{{package.path}}} and {{{package.cpath}}} to the package, {{{arg}}} as {{{lua.exe}}} would, and {{{RIGEDA_EXE}}}. It has no console: an error that stops rigeda shows in a message box. The Lua code stays as files, so help() has its comments, plugins and background jobs load modules as they do from the source, and the installed rigeda can be changed like the source.
 
@@ -8763,7 +8723,7 @@ bash tools/linux/package.sh [x86_64|aarch64]
 }}}
 It builds the image of {{{tools/linux/Dockerfile}}} (Ubuntu 22.04, so the package runs on its glibc and newer) and runs {{{tools/linux/build.sh}}} in it, which writes to {{{build/linux/&lt;arch&gt;/}}}: the folder {{{rigeda/}}}, {{{rigeda-&lt;version&gt;-&lt;arch&gt;.AppImage}}} and {{{rigeda-&lt;version&gt;-linux-&lt;arch&gt;.tar.gz}}}. The default architecture is x86_64; Docker emulates an architecture that is not the computer's (slower: the first x86_64 build on an ARM computer takes hours, wxWidgets most of it). What is downloaded and built is kept in the Docker volume {{{rigeda-linux-cache-&lt;arch&gt;}}}, so the next builds take minutes ({{{docker volume rm rigeda-linux-cache-&lt;arch&gt;}}} builds it all again). Like the Windows package, it checks that every module loads from the package alone, and lists what the package needs from the system.
 
-''What it needs:'' Docker, the module repositories beside rigeda (lua-gl, LuaTerminal, logging, tableUtils, subModSearcher, bit, dkjson: {{{RIGEDA_REPOS}}}, default {{{..}}}) and luagnuplot's source ({{{RIGEDA_LUAGNUPLOT}}}, default {{{../../C_C++/luagnuplot}}}). The rest it downloads, the versions of the Windows package:
+''What it needs:'' Docker, the module repositories beside rigeda (lua-gl, LuaTerminal, logging, tableUtils, subModSearcher, bit, dkjson, and switchcap: {{{RIGEDA_REPOS}}}, default {{{..}}}) and luagnuplot's source ({{{RIGEDA_LUAGNUPLOT}}}, default {{{../../C_C++/luagnuplot}}}). The rest it downloads, the versions of the Windows package:
 
 |!What|!Version|!Built as|
 |Lua|5.3.6|{{{liblua53.so}}}: {{{rigeda}}} and every C module link to it (as {{{lua53.dll}}})|
@@ -8794,6 +8754,7 @@ doc/Plan.md              the plan
 doc/Tasks.md             the task stack (what is next)
 doc/tutorials/           the tutorials' plugins (bom, xyce; the tutorials are on the website)
 tools/rigeda.c           the program of the packages (rigeda.exe, rigeda)
+tools/shipconfig.lua     the packages' config.lua, made from config.lua (adds switchcap)
 tools/windows/           the Windows package: package.lua, rigeda.rc, rigeda.iss
 tools/linux/             the Linux package: package.sh, Dockerfile, build.sh, THIRD-PARTY.txt
 build/                   what the packages are made in (not in git)
@@ -9371,7 +9332,7 @@ Edit &gt; Preferences:
 Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="Writing plugins" creator="Milind" modifier="Milind" created="202612172043" modified="202612282347" tags="Published rigeda excludeWikiWords" changecount="18">
+<div title="Writing plugins" creator="Milind" modifier="Milind" created="202612172043" modified="202612291814" tags="Published rigeda excludeWikiWords" changecount="19">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 The plugin manager, the plugins rigeda ships, their menus, and long work in the background.
@@ -9392,7 +9353,7 @@ To write one, start with the [[tutorials|Writing plugins##Tutorials]].
 
 !! The plugins
 
-Each plugin's folder has a README: what it does, its menus and settings, and its API (that section is made from the comments in the source by {{{tools/pluginreadme.lua}}}, run from {{{src}}}; the tests check it is up to date). The website has them all, with the plugins we recommend beside rigeda's: [[All plugins|All plugins]].
+Each plugin's folder has a README: what it does, its menus and settings, and its API (that section is made from the comments in the source by {{{tools/pluginreadme.lua}}}, run from {{{src}}}; the tests check it is up to date). The website has a page for each, listed by what they are for ([[Bundled plugins|Documentation##bundled-plugins]]: the project manager, the editor plugins, simulation, the MCP server), with the plugins we recommend beside rigeda's. To suggest a plugin, add it to the website's [[plugin catalog|https://github.com/rigeda/webforRigeda/blob/master/plugins/catalog.lua]] with a pull request; it should have a README (what it does, how to use it, its settings and functions), a license and tests.
 
 |!Plugin|!What it does|
 |[[projectmanager|projectmanager plugin]]|The Project manager window (Ctrl+M): projects, libraries, components, search, preview, placing; the hierarchy and going up and down it; numbering the references.|
@@ -9404,10 +9365,10 @@ Each plugin's folder has a README: what it does, its menus and settings, and its
 |[[connections|connections plugin]]|An annotator: a pin's annotation slot shows how many pins of other parts its net reaches.|
 |[[instances|instances plugin]]|The Instances page: one line per part (reference, component, properties). Also an example of a plugin.|
 
-Recommended plugins live in their own repositories:
+Plugins in their own repositories:
 
 |!Plugin|!What it does|
-|[[switchcap|https://github.com/rigeda/switchcap]]|Switched capacitor circuits analysed from their charges, AC and transient, with its own library. Add {{{switchcap/rigeda/plugin}}} in the Plugin manager.|
+|[[switchcap|https://github.com/rigeda/switchcap]]|Switched capacitor circuits analysed from their charges, AC and transient, with its own library. The Windows and Linux packages come with it, loaded, and its library offered to every project; from the source, add {{{switchcap/rigeda/plugin}}} in the Plugin manager and the library {{{switchcap/rigeda/library}}}.|
 
 !! Their menus
 
@@ -9812,7 +9773,7 @@ return P
 Back to [[the tutorials|Tutorials]] or [[the documentation|Documentation]].
 </pre>
 </div>
-<div title="connections plugin" creator="Milind" modifier="Milind" created="202612192209" modified="202612192247" tags="Published rigeda excludeWikiWords" changecount="2">
+<div title="connections plugin" creator="Milind" modifier="Milind" created="202612192209" modified="202612291814" tags="Published rigeda excludeWikiWords" changecount="3">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 An annotator: each pin shows how many pins of other parts its net reaches.
@@ -9853,10 +9814,10 @@ local connections = rigeda.plugins.get(&quot;connections&quot;)
 * {{{connections.count(port)}}}: how many pins of other parts the net of a port (Instance:port) reaches
 
 ----
-Made from the plugin's [[README|https://github.com/rigeda/rigeda/blob/master/plugins/connections/README.md]]. Back to [[All plugins]].
+Made from the plugin's [[README|https://github.com/rigeda/rigeda/blob/master/plugins/connections/README.md]]. Back to [[Editor plugins]].
 </pre>
 </div>
-<div title="instances plugin" creator="Milind" modifier="Milind" created="202612192209" modified="202612192247" tags="Published rigeda excludeWikiWords" changecount="2">
+<div title="instances plugin" creator="Milind" modifier="Milind" created="202612192209" modified="202612291814" tags="Published rigeda excludeWikiWords" changecount="3">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 The Instances page, and a small example of a plugin.
@@ -9893,10 +9854,10 @@ local instances = rigeda.plugins.get(&quot;instances&quot;)
 }}}
 
 ----
-Made from the plugin's [[README|https://github.com/rigeda/rigeda/blob/master/plugins/instances/README.md]]. Back to [[All plugins]].
+Made from the plugin's [[README|https://github.com/rigeda/rigeda/blob/master/plugins/instances/README.md]]. Back to [[Editor plugins]].
 </pre>
 </div>
-<div title="mcpserver plugin" creator="Milind" modifier="Milind" created="202612192209" modified="202612192247" tags="Published rigeda excludeWikiWords" changecount="2">
+<div title="mcpserver plugin" creator="Milind" modifier="Milind" created="202612192209" modified="202612291814" tags="Published rigeda excludeWikiWords" changecount="3">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 An MCP server: AI clients such as Claude Code control rigeda.
@@ -9951,7 +9912,7 @@ mcp.command()                         -- the claude mcp add command
 mcp.call(&quot;get_schematic&quot;, {})         -- a tool, without a client
 }}}
 
-Every function: the API below. More: [[Connecting an AI|Connecting an AI]].
+Every function: the API below. More: [[MCP server|MCP server]].
 
 ! API
 
@@ -9974,10 +9935,10 @@ local mcpserver = rigeda.plugins.get(&quot;mcpserver&quot;)
 * {{{mcpserver.url()}}}: The server's address: http://127.0.0.1:&lt;port&gt;/mcp
 
 ----
-Made from the plugin's [[README|https://github.com/rigeda/rigeda/blob/master/plugins/mcpserver/README.md]]. Back to [[All plugins]].
+Made from the plugin's [[README|https://github.com/rigeda/rigeda/blob/master/plugins/mcpserver/README.md]]. Back to [[MCP server]].
 </pre>
 </div>
-<div title="netlister plugin" creator="Milind" modifier="Milind" created="202612192209" modified="202612192247" tags="Published rigeda excludeWikiWords" changecount="2">
+<div title="netlister plugin" creator="Milind" modifier="Milind" created="202612192209" modified="202612291814" tags="Published rigeda excludeWikiWords" changecount="3">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 Netlists from the libraries' netlist guidance (ngspice), hierarchical, with checks.
@@ -10046,10 +10007,10 @@ local netlister = rigeda.plugins.get(&quot;netlister&quot;)
 * {{{netlister.write([target[, mode[, file]]])}}}: writes the netlist (default file: &lt;component folder&gt;/&lt;name&gt;.&lt;ext&gt;); returns the file and the problems
 
 ----
-Made from the plugin's [[README|https://github.com/rigeda/rigeda/blob/master/plugins/netlister/README.md]]. Back to [[All plugins]].
+Made from the plugin's [[README|https://github.com/rigeda/rigeda/blob/master/plugins/netlister/README.md]]. Back to [[Simulation]].
 </pre>
 </div>
-<div title="ngspice plugin" creator="Milind" modifier="Milind" created="202612192209" modified="202612290203" tags="Published rigeda excludeWikiWords" changecount="4">
+<div title="ngspice plugin" creator="Milind" modifier="Milind" created="202612192209" modified="202612291814" tags="Published rigeda excludeWikiWords" changecount="5">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 Simulate with ngspice in the background and read the results.
@@ -10120,10 +10081,10 @@ local ngspice = rigeda.plugins.get(&quot;ngspice&quot;)
 * {{{ngspice.start([sch][, onDone])}}}: runs a simulation in the background (a rigeda.jobs program job: the window stays live, Tools &gt; Stop background jobs kills ngspice): the job, or nil and the problems. onDone(results) or onDone(nil, problems) when it ends. Tools &gt; ngspice &gt; Simulate (F9) uses it
 
 ----
-Made from the plugin's [[README|https://github.com/rigeda/rigeda/blob/master/plugins/ngspice/README.md]]. Back to [[All plugins]].
+Made from the plugin's [[README|https://github.com/rigeda/rigeda/blob/master/plugins/ngspice/README.md]]. Back to [[Simulation]].
 </pre>
 </div>
-<div title="projectmanager plugin" creator="Milind" modifier="Milind" created="202612192209" modified="202612290328" tags="Published rigeda excludeWikiWords" changecount="5">
+<div title="projectmanager plugin" creator="Milind" modifier="Milind" created="202612192209" modified="202612291814" tags="Published rigeda excludeWikiWords" changecount="6">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 The Project manager window: projects, libraries, components, preview and placing; the hierarchy and going up and down it; numbering the references.
@@ -10215,10 +10176,10 @@ local projectmanager = rigeda.plugins.get(&quot;projectmanager&quot;)
 * {{{projectmanager.usedLibraries()}}}: The libraries the project links its components from: those of the project (not the project itself) that are linked. A library whose components are embedded is not listed: its components are copied into the project
 
 ----
-Made from the plugin's [[README|https://github.com/rigeda/rigeda/blob/master/plugins/projectmanager/README.md]]. Back to [[All plugins]].
+Made from the plugin's [[README|https://github.com/rigeda/rigeda/blob/master/plugins/projectmanager/README.md]]. Back to [[Documentation]].
 </pre>
 </div>
-<div title="properties plugin" creator="Milind" modifier="Milind" created="202612192209" modified="202612192247" tags="Published rigeda excludeWikiWords" changecount="2">
+<div title="properties plugin" creator="Milind" modifier="Milind" created="202612192209" modified="202612291814" tags="Published rigeda excludeWikiWords" changecount="3">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 The Properties page: the properties of whatever is selected, editable.
@@ -10275,23 +10236,21 @@ local properties = rigeda.plugins.get(&quot;properties&quot;)
 * {{{properties.setValue(inst, name, value)}}}: &quot;&quot; removes the property (&quot;ref&quot;: the reference)
 
 ----
-Made from the plugin's [[README|https://github.com/rigeda/rigeda/blob/master/plugins/properties/README.md]]. Back to [[All plugins]].
+Made from the plugin's [[README|https://github.com/rigeda/rigeda/blob/master/plugins/properties/README.md]]. Back to [[Editor plugins]].
 </pre>
 </div>
-<div title="switchcap plugin" creator="Milind" modifier="Milind" created="202612192209" modified="202612230235" tags="Published rigeda excludeWikiWords" changecount="3">
+<div title="switchcap plugin" creator="Milind" modifier="Milind" created="202612192209" modified="202612291814" tags="Published rigeda excludeWikiWords" changecount="4">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 Switched capacitor circuits: AC response and transient from the charges, phase by phase, without a SPICE run. With its own library.
 
-|''Comes with''|its own repository (recommended)|
+|''Comes with''|rigeda's Windows and Linux packages (loaded by default); with rigeda from its source, get its repository|
 |''Repository''|[[github.com/rigeda/switchcap|https://github.com/rigeda/switchcap]]|
 |''Plugin folder''|[[rigeda/plugin|https://github.com/rigeda/switchcap/tree/master/rigeda/plugin]]|
 |''Its library''|[[rigeda/library|https://github.com/rigeda/switchcap/tree/master/rigeda/library]]|
 |''Version''|0.1|
 |''Needs rigeda''|1.2026.12.19.01 or later|
 |''License''|MIT|
-
-''Install:'' get the repository ({{{git clone https://github.com/rigeda/switchcap}}}), then in rigeda Tools &gt; Plugin manager &gt; Add the folder {{{switchcap/rigeda/plugin}}} with the name {{{switchcap}}}, and add its library {{{switchcap/rigeda/library}}} to your project.
 
 Draw a switched capacitor circuit in [[rigeda|https://github.com/rigeda/rigeda]] and analyse it with switchcap. switchcap works from the charges on the capacitors, one clock phase at a time. It needs no SPICE: the parts are ideal, and each phase ends with its charge fully settled.
 
@@ -10302,6 +10261,8 @@ This folder has three parts:
 * {{{test.lua}}}: the tests.
 
 ! Setting up
+
+The Windows and Linux packages of rigeda come with switchcap set up: the plugin is loaded and the project manager offers its library, so steps 1 and 2 are done (placing a part from the library adds it to the project). With rigeda from its source:
 
 # In rigeda, open Tools &gt; Plugin manager and add the folder {{{switchcap/rigeda/plugin}}} with the name {{{switchcap}}}. You can also add it in the configuration: &lt;html&gt;&lt;code&gt;{name = &quot;switchcap&quot;, path = &quot;.../switchcap/rigeda/plugin&quot;}&lt;/code&gt;&lt;/html&gt;. The waveform viewer plugin ({{{waves}}}) shows the results.
 # Add the library {{{switchcap/rigeda/library}}} to the project. Its name must be {{{switchcap}}}, or the plugin's setting {{{library}}} must name it.
@@ -10522,10 +10483,10 @@ local switchcap = rigeda.plugins.get(&quot;switchcap&quot;)
 * {{{switchcap.waveform(text)}}}: The function of time t (and n, the clock period, and fs) of a TRAN text, or nil and the problem. Empty: a 1 V step at t = 0. A value, SIN, PULSE, PWL, EXP, or a Lua expression of t with the math functions (sin, pi ...)
 
 ----
-Made from the plugin's [[README|https://github.com/rigeda/switchcap/blob/master/rigeda/README.md]]. Back to [[All plugins]].
+Made from the plugin's [[README|https://github.com/rigeda/switchcap/blob/master/rigeda/README.md]]. Back to [[Simulation]].
 </pre>
 </div>
-<div title="waves plugin" creator="Milind" modifier="Milind" created="202612192209" modified="202612230235" tags="Published rigeda excludeWikiWords" changecount="5">
+<div title="waves plugin" creator="Milind" modifier="Milind" created="202612192209" modified="202612291814" tags="Published rigeda excludeWikiWords" changecount="6">
 <pre>&lt;&lt;showtoc&gt;&gt;
 
 The waveform viewer, plots and probes on the schematic, and back annotation of results.
@@ -10763,7 +10724,49 @@ The objects it makes ({{{waves.Plot.new()}}}) have these methods.
 * {{{plot:zoomY(y1, y2)}}}: Show y from y1 to y2 (nil: fit what is shown), the x range kept
 
 ----
-Made from the plugin's [[README|https://github.com/rigeda/rigeda/blob/master/plugins/waves/README.md]]. Back to [[All plugins]].
+Made from the plugin's [[README|https://github.com/rigeda/rigeda/blob/master/plugins/waves/README.md]]. Back to [[Simulation]].
+</pre>
+</div>
+<div title="Editor plugins" creator="Milind" modifier="Milind" created="202612291814" modified="202612291814" tags="Published rigeda excludeWikiWords" changecount="1">
+<pre>&lt;&lt;showtoc&gt;&gt;
+
+Plugins that add to the editor: the Properties page, the Instances page, and an annotator that shows on each pin how many pins of other parts its net reaches.
+
+! The plugins
+Each one's page has what it does, its menus, its settings and its functions.
+
+|!Plugin|!What it does|
+|[[properties|properties plugin]]|The Properties page: the properties of whatever is selected, editable.|
+|[[connections|connections plugin]]|An annotator: each pin shows how many pins of other parts its net reaches.|
+|[[instances|instances plugin]]|The Instances page, and a small example of a plugin.|
+
+----
+Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
+</pre>
+</div>
+<div title="MCP server" creator="Milind" modifier="Milind" created="202612291814" modified="202612291814" tags="Published rigeda excludeWikiWords" changecount="1">
+<pre>&lt;&lt;showtoc&gt;&gt;
+
+The mcpserver plugin: AI clients such as Claude Code control rigeda. Connect Claude Code, the tools and the admin token.
+
+! The plugins
+Each one's page has what it does, its menus, its settings and its functions.
+
+|!Plugin|!What it does|
+|[[mcpserver|mcpserver plugin]]|An MCP server: AI clients such as Claude Code control rigeda.|
+
+! Control rigeda from Claude Code (MCP)
+This is the mcpserver plugin (rigeda ships it and its configuration loads it). It gives an AI client the core API through MCP tools, and the other plugins' work (simulation, waveforms) through theirs.
+
+# The mcpserver plugin starts a server on {{{http://127.0.0.1:8765/mcp}}} (this computer only) when rigeda starts.
+# Open Tools &gt; MCP server &gt; Start, stop, connect and copy the {{{claude mcp add ...}}} command.
+# Run the command in a terminal. Claude Code can now open schematics, place parts, wire, label, simulate (ngspice, or switchcap for switched capacitor circuits), read waveforms and take screenshots. Each change is one undo step.
+# The second command (the admin token) also gives {{{run_lua}}}: Lua with the whole API, files included. Use it only when you want that.
+
+That window also has a Start/Stop button and the list of calls. A simulation asked over MCP runs in the background; the call is answered when it ends.
+
+----
+Made from rigeda's [[README|https://github.com/rigeda/rigeda#readme]]. Back to [[the documentation|Documentation]].
 </pre>
 </div>
 </div>

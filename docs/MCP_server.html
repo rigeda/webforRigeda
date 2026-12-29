@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP server · rigeda documentation</title>
+<meta name="keywords" content="rigeda">
+<link rel="canonical" href="https://rigeda.org/docs/MCP_server.html">
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css?v=2026121701">
+<link rel="stylesheet" href="../css/docs.css?v=2026121802">
+</head>
+<body>
+
+<header class="topbar">
+<nav class="wrap nav" aria-label="Main">
+<a class="brand" href="../index.html"><img src="../images/icon64.png" alt="" width="32" height="32">rigeda</a>
+<div class="navlinks">
+<a href="../index.html#features">Features</a>
+<a href="../index.html#simulate">Simulation</a>
+<a href="../index.html#plugins">Plugins</a>
+<a href="Documentation.html">Docs</a>
+<a href="../index.html#roadmap">Roadmap</a>
+<a href="https://github.com/rigeda/rigeda">GitHub</a>
+</div>
+<a class="button primary small" href="../index.html#download">Download</a>
+</nav>
+</header>
+
+<div class="wrap docs">
+<nav class="docnav" aria-label="Documentation">
+<a href="Documentation.html">Documentation</a>
+<span class="navgroup">Using rigeda</span>
+<a href="Getting_started.html">Getting started</a>
+<a href="User_guide.html">User guide</a>
+<span class="navgroup">Building on rigeda</span>
+<a href="How_rigeda_is_built.html">How rigeda is built</a>
+<a href="Components_and_libraries.html">Components and libraries</a>
+<a href="Tutorials.html">Tutorials</a>
+<a href="Writing_plugins.html">Writing plugins</a>
+<a href="The_Lua_API.html">The Lua API</a>
+<a href="API_reference.html">API reference</a>
+<span class="navgroup">Bundled plugins</span>
+<a href="projectmanager_plugin.html">Project manager</a>
+<a href="Editor_plugins.html">Editor plugins</a>
+<a href="Simulation.html">Simulation</a>
+<a href="MCP_server.html">MCP server</a>
+<span class="navgroup">The project</span>
+<a href="Tests_and_layout.html">Tests and layout</a>
+</nav>
+<main class="doc">
+<h1 class="doctitle">MCP server</h1>
+<p class="docdate">Updated 29 December 2026</p>
+<div id="tiddler"><div class="dcTOC"><a name="dcTOC" class="anchor"></a><h3><a name="on-this-page" class="anchor"></a>On This Page</h3><div><ul><li><span><a href="#L1"> The plugins</a></span></li><li><span><a href="#L2"> Control rigeda from Claude Code (MCP)</a></span></li></ul></div></div><br><br>The mcpserver plugin: AI clients such as Claude Code control rigeda. Connect Claude Code, the tools and the admin token.<br><br><h1><a name="the-plugins" class="anchor"></a><a name="L1" class="anchor"></a> The plugins<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1>Each one's page has what it does, its menus, its settings and its functions.<br><br><table class="twtable"><tbody><tr class="evenRow"><th>Plugin</th><th>What it does</th></tr><tr class="oddRow"><td><a title="mcpserver plugin - Milind, 12/29/2026, 10:14:00 AM" href="https://rigeda.org/docs/mcpserver_plugin.html">mcpserver</a></td><td>An MCP server: AI clients such as Claude Code control rigeda.</td></tr></tbody></table><br><h1><a name="control-rigeda-from-claude-code-mcp" class="anchor"></a><a name="L2" class="anchor"></a> Control rigeda from Claude Code (MCP)<div style="font-size: 0.5em; color: blue;"><a href="#dcTOC" title="Go to Contents"> [top]</a></div></h1>This is the mcpserver plugin (rigeda ships it and its configuration loads it). It gives an AI client the core API through MCP tools, and the other plugins' work (simulation, waveforms) through theirs.<br><br><ol><li> The mcpserver plugin starts a server on <code>http://127.0.0.1:8765/mcp</code> (this computer only) when rigeda starts.</li><li> Open Tools &gt; MCP server &gt; Start, stop, connect and copy the <code>claude mcp add ...</code> command.</li><li> Run the command in a terminal. Claude Code can now open schematics, place parts, wire, label, simulate (ngspice, or switchcap for switched capacitor circuits), read waveforms and take screenshots. Each change is one undo step.</li><li> The second command (the admin token) also gives <code>run_lua</code>: Lua with the whole API, files included. Use it only when you want that.</li></ol><br>That window also has a Start/Stop button and the list of calls. A simulation asked over MCP runs in the background; the call is answered when it ends.<br><br><hr>Made from rigeda's <a class="externalLink" href="https://github.com/rigeda/rigeda#readme" title="External link to https://github.com/rigeda/rigeda#readme" target="_blank">README</a>. Back to <a title="Documentation - Milind, 12/29/2026, 10:14:00 AM" href="https://rigeda.org/docs/Documentation.html">the documentation</a>.<br></div>
+</main>
+</div>
+
+<footer class="footer">
+<div class="wrap foot">
+<span class="grow">© 2026 Rigeda · MIT License</span>
+<a href="https://github.com/rigeda/rigeda">GitHub</a>
+<a href="https://github.com/rigeda/lua-gl">lua-gl</a>
+<a href="https://github.com/rigeda/switchcap">switchcap</a>
+<a href="https://github.com/rigeda/rigeda/issues">Report an issue</a>
+</div>
+</footer>
+
+<script>
+// Mark this page in the documentation list
+(function () {
+	var page = location.pathname.split("/").pop() || "Documentation.html";
+	var links = document.querySelectorAll(".docnav a");
+	for (var i = 0; i < links.length; i++) {
+		if (links[i].getAttribute("href") === page) { links[i].className = "here"; }
+	}
+})();
+</script>
+</body>
+</html>

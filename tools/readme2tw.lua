@@ -4,13 +4,17 @@
 -- Add them to wiki/rigeda.html with tw_classic.py add, then publish with LuaTiddly (see README.md).
 
 local readmePath, outDir = arg[1], arg[2]
-local md2tw = dofile((arg[0]:match("^(.*)[/\\]") or ".") .. "/md2tw.lua")
+local toolDir = arg[0]:match("^(.*)[/\\]") or "."
+local md2tw = dofile(toolDir .. "/md2tw.lua")
+local catalog = dofile(toolDir .. "/../plugins/catalog.lua")	-- the plugins, each with its group
 assert(readmePath and outDir, "usage: lua readme2tw.lua <README.md> <output folder>")
 
 local GITHUB = "https://github.com/rigeda/rigeda/blob/master/"
 local TAGS = "Published rigeda excludeWikiWords"
 
--- The pages, in order, and the README's ## sections each one holds
+-- The pages, in order, and the README's ## sections each one holds. plugins = <a catalog group>: the page lists
+-- that group's plugins (each links to its page, made by plugins2tw.lua); link = <page>: no page of its own, the
+-- index links to that one
 local PAGES = {
 	-- using rigeda
 	{title = "Getting started", group = "use", sections = {"Run rigeda", "Dependencies", "Make a project"},
@@ -30,12 +34,19 @@ local PAGES = {
 		intro = "The plugin manager, the plugins rigeda ships, their menus, and long work in the background."},
 	{title = "The Lua API", group = "build", sections = {"Use the API (Lua terminal or plugins)"},
 		intro = "Projects, schematics, instances and nets, from plugins or the Lua terminal."},
-	-- features of the plugins rigeda ships
-	{title = "Simulation", group = "plugins", sections = {"Simulate"},
+	-- the plugins rigeda ships, by what they are for (the catalog's groups)
+	{title = "Project manager", group = "plugins", link = "projectmanager plugin",
+		intro = "The projectmanager plugin: the Project manager window, with projects, libraries, components and "
+			.. "placing; the hierarchy, and numbering the references."},
+	{title = "Editor plugins", group = "plugins", plugins = "editor", sections = {},
+		intro = "Plugins that add to the editor: the Properties page, the Instances page, and an annotator that shows "
+			.. "on each pin how many pins of other parts its net reaches."},
+	{title = "Simulation", group = "plugins", plugins = "simulation", sections = {"Simulate"},
 		intro = "Plugins, not the core: the netlister, ngspice and waves plugins (and switchcap for switched capacitor "
 			.. "circuits). Netlists, ngspice in the background, the waveform viewer and back annotation."},
-	{title = "Connecting an AI", group = "plugins", sections = {"Control rigeda from Claude Code (MCP)"},
-		intro = "A plugin, not the core: the mcpserver plugin. Connect Claude Code, the tools and the admin token."},
+	{title = "MCP server", group = "plugins", plugins = "mcp", sections = {"Control rigeda from Claude Code (MCP)"},
+		intro = "The mcpserver plugin: AI clients such as Claude Code control rigeda. Connect Claude Code, the tools "
+			.. "and the admin token."},
 	-- the project
 	{title = "Tests and layout", group = "project", sections = {"Tests", "Windows package", "Linux package", "Layout",
 		"License"},
@@ -69,7 +80,7 @@ end
 local anchor = md2tw.anchor
 local pageOfAnchor, headingOfAnchor = {}, {}
 for _, p in ipairs(PAGES) do
-	for _, s in ipairs(p.sections) do
+	for _, s in ipairs(p.sections or {}) do
 		assert(sections[s], "no section in the README: " .. s)
 		pageOfAnchor[anchor(s)], headingOfAnchor[anchor(s)] = p.title, s
 		for _, l in ipairs(sections[s]) do
@@ -81,7 +92,7 @@ end
 for _, s in ipairs(order) do
 	local used
 	for _, p in ipairs(PAGES) do
-		for _, ps in ipairs(p.sections) do used = used or ps == s end
+		for _, ps in ipairs(p.sections or {}) do used = used or ps == s end
 	end
 	if not used then io.stderr:write("note: README section not on any page: " .. s .. "\n") end
 end
@@ -102,9 +113,30 @@ local conv = md2tw.new{link = function(url)
 end}
 local inline, convert, writeFile = conv.inline, conv.convert, md2tw.writeFile
 
+-- The table of a catalog group's plugins
+local function pluginTable(group)
+	local rows = {"|!Plugin|!What it does|"}
+	for _, q in ipairs(catalog) do
+		if q.group == group then
+			rows[#rows + 1] = "|[[" .. q.name .. "|" .. q.name .. " plugin]]|" .. q.summary
+				.. (q.kind == "recommended" and " //Not shipped with rigeda: in its own repository (its page says how "
+					.. "to add it).//" or "") .. "|"
+		end
+	end
+	assert(#rows > 1, "no plugin in the catalog's group " .. group)
+	return table.concat(rows, "\n")
+end
+
 local list = {}
-for _, p in ipairs(PAGES) do
+for _, p in ipairs(PAGES) do if not p.link then
 	local parts = {"<<showtoc>>", "", p.intro, ""}
+	if p.plugins then
+		parts[#parts + 1] = "! The plugins"
+		parts[#parts + 1] = "Each one's page has what it does, its menus, its settings and its functions."
+		parts[#parts + 1] = ""
+		parts[#parts + 1] = pluginTable(p.plugins)
+		parts[#parts + 1] = ""
+	end
 	for _, s in ipairs(p.sections) do
 		parts[#parts + 1] = "! " .. inline(s)
 		parts[#parts + 1] = convert(sections[s])
@@ -115,7 +147,7 @@ for _, p in ipairs(PAGES) do
 		.. "Back to [[the documentation|Documentation]]."
 	writeFile(outDir .. "/" .. p.title .. ".tw2.txt", table.concat(parts, "\n") .. "\n")
 	list[#list + 1] = p.title .. "|" .. TAGS
-end
+end end
 
 -- The index page: the core's pages, the plugins', the project's
 local EXTRA = {	-- pages not made from the README, by group: {after = <page>, line}
@@ -123,15 +155,13 @@ local EXTRA = {	-- pages not made from the README, by group: {after = <page>, li
 			.. "explained, and try it."},
 		{"[[API reference]]: every function, class and event, from the source (help() in the Lua terminal shows the "
 			.. "same)."}},
-	plugins = {{first = true, "[[All plugins]]: what each plugin does, its menus, settings and functions: the ones "
-		.. "rigeda ships and the ones we recommend."}},
 }
 local GROUPS = {
 	{"use", "!! Using rigeda", "Install it, draw schematics, make parts and blocks."},
 	{"build", "!! Building on rigeda", "How the core works, libraries and components, writing plugins, the API "
 		.. "(start with [[How rigeda is built]])."},
-	{"plugins", "!! The plugins", "Features of the plugins rigeda ships: simulation, waveforms, the AI connection. "
-		.. "Not part of the core: each one can be left out or replaced."},
+	{"plugins", "!! Bundled plugins", "The plugins rigeda ships, by what they are for. Not part of the core: each one "
+		.. "can be left out or replaced (Tools > Plugin manager, see [[Writing plugins]])."},
 	{"project", "!! The project", nil},
 }
 local idx = {"rigeda's documentation, a page per subject.", ""}
@@ -145,7 +175,7 @@ for _, g in ipairs(GROUPS) do
 	end
 	for _, p in ipairs(PAGES) do
 		if p.group == g[1] then
-			idx[#idx + 1] = "* [[" .. p.title .. "]]: " .. p.intro
+			idx[#idx + 1] = "* [[" .. p.title .. (p.link and ("|" .. p.link) or "") .. "]]: " .. p.intro
 			for _, e in ipairs(extra) do
 				if e.after == p.title then idx[#idx + 1] = "* " .. e[1] end
 			end

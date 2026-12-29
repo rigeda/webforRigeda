@@ -24,8 +24,8 @@ local PAGES = {
 	{title = "How rigeda is built", group = "build", sections = {"How rigeda is built"},
 		intro = "The core and the plugins: what the core does, what it leaves to libraries and plugins, and how they meet."},
 	{title = "Components and libraries", group = "build", sections = {"Libraries and components"},
-		intro = "What a library is and how the core uses it (the questions it asks a library's code, rigeda.libkit), "
-			.. "then projects, components and the parts placed from them."},
+		intro = "What a library is and how the core uses it, then projects, components (each describes itself in its "
+			.. "component.lua) and the parts placed from them."},
 	{title = "Writing plugins", group = "build", sections = {"Tutorials", "Plugins"},
 		intro = "The plugin manager, the plugins rigeda ships, their menus, and long work in the background."},
 	{title = "The Lua API", group = "build", sections = {"Use the API (Lua terminal or plugins)"},

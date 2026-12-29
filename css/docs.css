@@ -7,6 +7,7 @@
 .docnav .navgroup { margin: 14px 12px 2px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); opacity: .8; }
 
 .doc { flex: 1 1 auto; min-width: 0; max-width: 860px; font-size: 16px; line-height: 1.65; }
+.doc p, .doc li, .doc td, .doc th, .doc h1, .doc h2, .doc h3, .doc h4, .doc :not(pre) > code { overflow-wrap: anywhere; }	/* long names (tools/pluginreadme.lua, API signatures) wrap on small screens */
 .doc .doctitle { margin: 0; padding-top: 0; border-top: none; font-size: 40px; font-weight: 800; letter-spacing: -1px; }
 .docdate { color: var(--muted); font-size: 14px; margin: 6px 0 20px; }
 .doc h1, .doc h2, .doc h3, .doc h4 { margin: 34px 0 10px; line-height: 1.2; }
@@ -34,7 +35,8 @@
 .doc .dcTOC a { text-decoration: none; }
 
 @media (max-width: 900px) {
-	.docs { flex-direction: column; gap: 20px; padding-top: 24px; }
+	.docs { flex-direction: column; align-items: stretch; gap: 20px; padding-top: 24px; }
+	.doc { width: 100%; max-width: 100%; }	/* the page's width, not its widest code block: those scroll inside */
 	.docnav { position: static; flex-basis: auto; flex-direction: row; flex-wrap: wrap; }
 	.docnav .navgroup { flex-basis: 100%; margin: 8px 12px 0; }
 	.doc .dcTOC { float: none; width: auto; margin: 0 0 20px; }

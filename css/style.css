@@ -70,6 +70,8 @@ span.button.ghost { color: var(--sky); }
 .lead { font-size: 19px; line-height: 1.55; color: var(--sky); max-width: 760px; }
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding-top: 6px; }
 .version { font-size: 13px; color: #9FB4C8; font-family: "JetBrains Mono", Consolas, monospace; }
+.version a { color: inherit; text-decoration: none; }
+.version a:hover { text-decoration: underline; }
 .hero-shot img { display: block; width: 100%; border-radius: 14px; }
 
 .eyebrow { font-size: 14px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--mint); }

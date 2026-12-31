@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=2026123101">
+<link rel="stylesheet" href="css/style.css?v=2026123102">
 </head>
 <body>
 
@@ -35,7 +35,7 @@
 
 <section class="hero">
 <div class="wrap hero-text">
-<p class="eyebrow">Open source · MIT · Windows and Linux</p>
+<p class="eyebrow">Open source · MIT · Windows, Linux and macOS</p>
 <h1>The schematic editor you can make your own.</h1>
 <p class="lead">rigeda is a cross-platform, fully customizable schematic editor. Everything is customizable using Lua scripting and plugins. Add a new simulator or create a new circuit calculator or connect your own AI to do it for you!</p>
 <div class="actions">
@@ -168,6 +168,7 @@ Tools: status  get_schematic  place  wire  label
 <li><span class="state done">DONE</span>A log panel: rigeda's log, print and the simulators' output</li>
 <li><span class="state done">DONE</span>Documentation: the API reference, help() in the Lua terminal, tutorials</li>
 <li><span class="state done">DONE</span>Installers for Windows, AppImages for Linux (x86_64 and ARM)</li>
+<li><span class="state done">DONE</span>A macOS app for Apple silicon and Intel, built on GitHub (not yet tried on a Mac)</li>
 <li><span class="state done">DONE</span>Plots placed on the schematic, attached to nets as probes; shapes resized by their handles</li>
 <li><span class="state done">DONE</span>Back annotation: symbols offer annotation slots and an annotator fills them: simulation results (vth, gm, vdsat, pin voltages and currents) at the operating point, a time or the waveform cursor, or any other information, such as connection counts</li>
 <li><span class="state done">DONE</span>Moving through the hierarchy: down into a block and up again, a Hierarchy view that shows where you are; menus with a submenu per plugin; a Properties panel for anything selected</li>
@@ -186,6 +187,7 @@ Tools: status  get_schematic  place  wire  label
 <div class="cards">
 <div class="card dark"><h3>Windows</h3><p>An installer for 64-bit Windows 10 and 11, or a zip to run from any folder. Both come with ngspice.</p><a class="button primary" href="https://github.com/rigeda/rigeda/releases/latest">Download for Windows</a></div>
 <div class="card dark"><h3>Linux</h3><p>An AppImage for x86_64 or ARM (aarch64): make it executable and run it. Install ngspice to simulate.</p><a class="button primary" href="https://github.com/rigeda/rigeda/releases/latest">Download for Linux</a></div>
+<div class="card dark"><h3>macOS</h3><p>An app for Apple silicon and Intel, macOS 13.3 or newer. Not yet tried on a Mac: it is signed ad hoc, so the first time open it from System Settings, Privacy &amp; Security, Open Anyway. <code>brew install ngspice</code> to simulate.</p><a class="button primary" href="https://github.com/rigeda/rigeda/releases/latest">Download for macOS</a></div>
 <div class="card dark"><h3>From source</h3><p>Lua 5.3 with wxLua and lua-gl, then run <code>src/main.lua</code>. Every platform wxLua runs on.</p><a class="button primary" href="https://github.com/rigeda/rigeda#run-rigeda">github.com/rigeda/rigeda</a></div>
 </div>
 </div>

@@ -83,7 +83,7 @@ h2.big { font-size: 38px; letter-spacing: -0.8px; max-width: 760px; }
 .card { flex: 1 1 250px; background: #FFFFFF; border: 1px solid var(--card-line); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
 .card p { font-size: 15px; line-height: 1.55; color: var(--muted); }
 .card .mark { width: 40px; height: 40px; border-radius: 10px; background: var(--navy); color: var(--mint); display: flex; align-items: center; justify-content: center; font-family: "JetBrains Mono", Consolas, monospace; font-size: 15px; font-weight: 500; }
-.card.dark { flex-basis: 300px; background: transparent; border-color: var(--line); color: #FFFFFF; }
+.card.dark { flex-basis: 220px; background: transparent; border-color: var(--line); color: #FFFFFF; }
 .card.dark h3 { font-size: 20px; }
 .card.dark p { color: var(--sky); }
 .card.dark .button { align-self: flex-start; margin-top: 4px; }
